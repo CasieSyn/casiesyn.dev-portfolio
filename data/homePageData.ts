@@ -5,9 +5,9 @@ export const homePageData: HomePageData = {
     imgUrl: '/images/home-banner.png',
     name: 'Casey Sinoy',
     heading: 'HIRE SOFTWARE DEVELOPER',
-    typingText: ['PHP Developer', 1500, 'Web Developer', 1500, 'BAU Manager', 1500],
+    typingText: ['PHP Developer', 1500, 'WordPress Expert', 1500, 'Full Stack Developer', 1500],
     description:
-      'Computer Science graduate currently working as Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. Specialized in PHP development, system implementation, and digital marketing solutions.',
+      'I build high-performance websites that drive business results. With proven experience delivering client projects for Australian businesses and expertise in PHP, WordPress, and modern JavaScript frameworks, I transform ideas into scalable web solutions. Currently managing dual roles while actively seeking new opportunities.',
     statusBadge: '',
     buttons: [
       {
@@ -103,44 +103,45 @@ export const homePageData: HomePageData = {
   ],
   about: {
     imgSrc: '/images/about-banner.png',
-    miniTitle: 'About Me',
-    title: 'I AM AVAILABLE FOR <span>WEB DEVELOPMENT</span> PROJECTS',
+    miniTitle: 'Why Hire Me',
+    title: 'READY TO <span>ADD VALUE</span> TO YOUR TEAM',
     description:
-      'I am a Computer Science graduate from STI College with a GWA of 1.37 and Cum Laude honors, currently working as Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. I develop web applications using PHP, JavaScript, Next.js, and VB.NET. With hands-on experience from my internship at TSP Marine Industries and a Best Thesis nomination for DermoCura, I am continuously expanding my technical capabilities and committed to delivering quality solutions.',
+      'As a Cum Laude Computer Science graduate (GWA 1.37), I bring both academic excellence and real-world delivery. I have successfully delivered live client websites for Australian businesses, managing end-to-end development from requirements to deployment. My experience spans PHP/WordPress development, enterprise systems with VB.NET and SQL Server, and modern frameworks like React and Next.js. I thrive in fast-paced environments—currently balancing two professional roles while consistently meeting deadlines. What sets me apart: I do not just write code, I solve business problems.',
     funfacts: [
       {
-        title: 'GWA | Cum Laude Graduate',
-        number: '1.37',
-        showPlus: false,
-      },
-      {
-        title: 'Roles | Currently Employed',
+        title: 'Client Projects Delivered',
         number: 2,
-        showPlus: false,
+        showPlus: true,
       },
       {
-        title: 'Certs | Continuous Learning',
-        number: 8,
+        title: 'Years of Coding Experience',
+        number: 3,
+        showPlus: true,
+      },
+      {
+        title: 'Technologies Mastered',
+        number: 15,
+        showPlus: true,
       },
     ],
-    btnText: 'Get in touch',
+    btnText: 'Let\'s Talk',
     btnUrl: 'contactus',
   },
   projects: {
     sectionHeading: {
-      miniTitle: 'My Work',
-      title: 'RECENT PROJECT',
+      miniTitle: 'Live Client Work',
+      title: 'DELIVERED <span>PROJECTS</span>',
     },
     allProjects: [
       {
         thumbUrl: '/images/CarrierStreetChiropractic.png',
         title: 'Carrier Street Chiropractic',
-        subTitle: 'Healthcare, Web Development',
+        subTitle: 'Healthcare • Australia • Live',
         details: {
-          title: 'Carrier Street Chiropractic Website',
+          title: 'Healthcare Website - Carrier Street Chiropractic',
           description:
-            'Developed a professional website for Carrier Street Chiropractic, a healthcare clinic in Benalla, Victoria, Australia. The website showcases their comprehensive chiropractic services including spinal health assessments, pregnancy and pediatric care, sporting injury treatment, and healthy aging programs. <br><br>Features include an intuitive service showcase, team profiles highlighting Dr. Michelle Lloyd\'s 28+ years of experience, patient testimonials integration, and multiple booking options for enhanced user experience.',
-          type: 'Website',
+            '<strong>Client:</strong> Healthcare clinic in Victoria, Australia<br><strong>Challenge:</strong> Create a professional online presence to attract new patients and showcase services<br><br><strong>Solution Delivered:</strong><br>• Built a fully responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages for local search visibility<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and testimonials section for trust building<br><br><strong>Result:</strong> Delivered a professional healthcare website that effectively communicates the clinic\'s 28+ years of expertise.',
+          type: 'Client Website',
           langages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
@@ -150,12 +151,12 @@ export const homePageData: HomePageData = {
       {
         thumbUrl: '/images/MattPapaCoaching.png',
         title: 'Matt Papa Coaching',
-        subTitle: 'Fitness, Web Development',
+        subTitle: 'Fitness • Australia • Live',
         details: {
-          title: 'Matt Papa Coaching Website',
+          title: 'Fitness Business Website - Matt Papa Coaching',
           description:
-            'Built a dynamic website for Matt Papa Coaching, a personal training and fitness coaching business in Australia. The platform highlights Matt\'s credentials as a Certified Personal Trainer and Pro Natural Bodybuilder with 2x Pro Card achievements. <br><br>Key features include client transformation gallery with before/after showcases, coaching package tiers, testimonial sections, and integration for online coaching programs with mobile app access and progress tracking capabilities.',
-          type: 'Website',
+            '<strong>Client:</strong> Personal training business in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to attract coaching clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site showcasing trainer credentials<br>• Built client transformation gallery with before/after showcases<br>• Created tiered pricing pages for different coaching packages<br>• Integrated testimonial sections and call-to-action elements<br><br><strong>Result:</strong> Delivered a professional fitness website designed to convert visitors into coaching clients.',
+          type: 'Client Website',
           langages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
@@ -214,7 +215,7 @@ export const homePageData: HomePageData = {
   experience: {
     sectionHeading: {
       miniTitle: 'Experience',
-      title: 'My Work <span>Experience</span>',
+      title: 'Proven <span>Track Record</span>',
     },
     allExperience: [
       {
@@ -222,36 +223,36 @@ export const homePageData: HomePageData = {
         company: 'SIMPLY EXPANDING | ON-SITE',
         duration: 'AUG 2024 - PRESENT',
         jobType: 'Full Time',
-        companyTitle: 'About Simply Expanding Digital Marketing Services',
+        companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          'Simply Expanding is a digital marketing agency based in General Santos City specializing in web development, SEO, and digital solutions for businesses. As Software Developer, I develop web applications and digital marketing solutions using PHP, JavaScript, and modern web technologies. My responsibilities include implementing technical SEO strategies, managing WordPress sites with ManageWP, and collaborating with the team to deliver client projects that enhance online presence and business performance.',
+          '• Delivered 2+ live client websites for Australian businesses (healthcare, fitness industries)<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Collaborated with cross-functional teams to translate business requirements into technical solutions<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL',
       },
       {
         designation: 'BAU Unit Manager',
         company: 'FALCON MEDIA AUSTRALIA | REMOTE',
         duration: 'SEP 2024 - PRESENT',
         jobType: 'Full Time',
-        companyTitle: 'About Falcon Media Australia',
+        companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          "Falcon Media Australia is a digital media company delivering business solutions and operational management services. As BAU Unit Manager, I oversee Business-As-Usual operations, ensuring smooth workflows and operational efficiency. My role involves coordinating with team members, monitoring processes, maintaining service quality standards, and implementing improvements to support the company's operational objectives. This position has strengthened my project management and organizational capabilities.",
+          '• Lead Business-As-Usual operations for an Australian digital media company<br>• Coordinate remote team workflows across different time zones<br>• Monitor and optimize operational processes to ensure service quality standards<br>• Implement process improvements that support company objectives<br>• Demonstrate strong communication skills working with international clients<br>• Skills: Project Management, Team Coordination, Remote Collaboration, Process Optimization',
       },
       {
-        designation: 'Management Information System Intern',
+        designation: 'MIS Developer Intern',
         company: 'TSP MARINE INDUSTRIES | ON-SITE',
-        duration: 'JAN 2025 - MAY 2025',
+        duration: 'JAN 2024 - MAY 2024',
         jobType: 'Internship',
-        companyTitle: 'About TSP Marine Industries',
+        companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          'TSP Marine Industries is a leading marine and industrial company in General Santos City. During my internship, I gained valuable experience in Management Information Systems and business operations. I developed internal systems using VB.NET and Next.js, implementing MVC architecture. I enhanced UI/UX with DevExpress components and improved database management using SQL Express and SQL Server. This role provided hands-on experience in system development, troubleshooting technical issues, and collaborating with development teams in a professional environment.',
+          '• Developed internal business systems using VB.NET with MVC architecture<br>• Built modern web interfaces using Next.js and React<br>• Enhanced UI/UX using DevExpress components for improved user experience<br>• Managed databases using SQL Server and SQL Express<br>• Collaborated with senior developers on enterprise-level applications<br>• Technologies: VB.NET, Next.js, React, SQL Server, DevExpress',
       },
       {
-        designation: 'Secretariat / IT Assistant',
+        designation: 'IT Support & Event Coordinator',
         company: 'NATIONAL CONFERENCES | ON-SITE',
         duration: 'SEP 2023 - FEB 2025',
         jobType: 'Seasonal',
-        companyTitle: 'About National Conferences (NTC, MINBIZCON, PIFTC)',
+        companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          'I assisted as part of the Secretariat Team for major national and international conferences including the National Tuna Congress, Mindanao Business Conference, and Philippine International Farm Tourism Conference in General Santos City. I delivered critical administrative and logistical support for events with 500+ participants. My responsibilities included handling registration processes, encoding participant data, monitoring attendance, preparing event kits and certificates, and providing technical assistance during sessions. This experience strengthened my organizational skills, technical support capabilities, and ability to work under pressure.',
+          '• Provided technical support for 3 major national conferences (500+ participants each)<br>• Managed registration systems and real-time attendance tracking<br>• Handled high-pressure situations during live events with minimal supervision<br>• Created event materials including certificates and documentation<br>• Demonstrated ability to work under tight deadlines and changing requirements<br>• Skills: Technical Support, Event Management, Problem-Solving, Time Management',
       },
     ],
   },
@@ -286,14 +287,14 @@ export const homePageData: HomePageData = {
   },
   contact: {
     sectionHeading: {
-      title: "Let's Discuss Your Project",
+      title: 'Ready to Hire? Let\'s Connect',
       subTitle:
-        'Always available for freelancing if the right project comes along, Feel free to contact me.',
+        'Open to full-time positions, contract work, and freelance projects. Available for remote work globally or on-site in the Philippines. Response within 24 hours guaranteed.',
     },
     contactImg: '/images/contact-us.png',
     contactInfo: [
-      { title: 'Write an e-mail', email: 'casey.sinoy323@gmail.com' },
-      { title: 'Call me', tel: '+63 975 831 9390' },
+      { title: 'Email Me', email: 'casey.sinoy323@gmail.com' },
+      { title: 'Call/WhatsApp', tel: '+63 975 831 9390' },
     ],
   },
 }
