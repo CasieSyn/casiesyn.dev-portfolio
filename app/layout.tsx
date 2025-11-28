@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Space_Grotesk } from 'next/font/google'
 import AOSProvider from '@/components/providers/AOSProvider'
+import JsonLd from '@/components/seo/JsonLd'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'slick-carousel/slick/slick.css'
 import './globals.scss'
@@ -23,17 +24,18 @@ export const metadata: Metadata = {
   description:
     'Hire Casey Sinoy - Software Developer | PHP Developer | Web Developer | BAU Manager. Computer Science graduate specialized in PHP development, system implementation, and digital marketing solutions.',
   keywords: [
-    'Hire Software Developer',
-    'PHP Developer',
-    'Web Developer',
-    'Software Developer',
-    'Portfolio',
+    'Hire PHP Developer',
+    'PHP Developer Philippines',
+    'WordPress Developer',
+    'Full Stack Developer',
+    'Laravel Developer',
+    'MySQL Developer',
+    'JavaScript Developer',
+    'Remote Web Developer',
     'Casey Sinoy',
-    'BAU Manager',
-    'Next.js',
-    'React',
-    'Freelance Developer',
+    'Freelance PHP Developer',
     'Web Development Services',
+    'Next.js Developer',
   ],
   authors: [{ name: 'Casey Sinoy' }],
   creator: 'Casey Sinoy',
@@ -93,6 +95,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={spaceGrotesk.variable} suppressHydrationWarning>
+      <head>
+        <JsonLd />
+      </head>
       <body suppressHydrationWarning>
         <AOSProvider>{children}</AOSProvider>
       </body>

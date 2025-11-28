@@ -162,66 +162,6 @@ export const homePageData: HomePageData = {
           url: 'mattpapacoaching.com.au',
         },
       },
-      {
-        thumbUrl: '/images/popup-project-3.jpg',
-        title: 'Dashboard Design',
-        subTitle: 'Web Design, App Design',
-        details: {
-          title: 'Website Design for Marketing Agency Startup',
-          description:
-            'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. <br><br>xcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-          type: 'Website',
-          langages: 'PHP, HTML, CSS, JS',
-          platform: 'WordPress',
-          country: 'USA',
-          url: 'www.example.com',
-        },
-      },
-      {
-        thumbUrl: '/images/popup-project-4.jpg',
-        title: 'Mobile App Design',
-        subTitle: 'Web Design, App Design',
-        details: {
-          title: 'Website Design for Marketing Agency Startup',
-          description:
-            'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. <br><br>xcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-          type: 'Website',
-          langages: 'PHP, HTML, CSS, JS',
-          platform: 'WordPress',
-          country: 'USA',
-          url: 'www.example.com',
-        },
-      },
-      {
-        thumbUrl: '/images/popup-project-5.jpg',
-        title: 'Website Design',
-        subTitle: 'Web Design, App Design',
-        details: {
-          title: 'Website Design for Marketing Agency Startup',
-          description:
-            'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. <br><br>xcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-          type: 'Website',
-          langages: 'PHP, HTML, CSS, JS',
-          platform: 'WordPress',
-          country: 'USA',
-          url: 'www.example.com',
-        },
-      },
-      {
-        thumbUrl: '/images/popup-project-6.jpg',
-        title: 'Website Design',
-        subTitle: 'Web Design, App Design',
-        details: {
-          title: 'Website Design for Marketing Agency Startup',
-          description:
-            'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. <br><br>xcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-          type: 'Website',
-          langages: 'PHP, HTML, CSS, JS',
-          platform: 'WordPress',
-          country: 'USA',
-          url: 'www.example.com',
-        },
-      },
     ],
   },
   certificates: {
@@ -229,73 +169,44 @@ export const homePageData: HomePageData = {
       miniTitle: 'Credentials',
       title: 'Certifications & <span>Achievements</span>',
     },
-    allCertificates: [
-      {
-        title: 'Sample Certificate 1',
-        issuer: 'Certification Provider',
-        date: 'January 2024',
-        credentialId: 'CERT-2024-001',
-        credentialUrl: 'https://example.com/verify',
-        thumbUrl: '/images/certificates/cert-1.jpg',
-        description:
-          'This certificate demonstrates proficiency in web development technologies and best practices.',
-      },
-      {
-        title: 'Sample Certificate 2',
-        issuer: 'Professional Organization',
-        date: 'December 2023',
-        credentialId: 'CERT-2023-002',
-        credentialUrl: 'https://example.com/verify',
-        thumbUrl: '/images/certificates/cert-2.jpg',
-        description: 'Completed advanced training in software development methodologies.',
-      },
-      {
-        title: 'Sample Certificate 3',
-        issuer: 'Online Learning Platform',
-        date: 'November 2023',
-        credentialId: 'CERT-2023-003',
-        credentialUrl: 'https://example.com/verify',
-        thumbUrl: '/images/certificates/cert-3.jpg',
-        description: 'Successfully completed comprehensive course in modern web technologies.',
-      },
-    ],
+    allCertificates: [],
   },
   service: {
     sectionHeading: {
       miniTitle: 'SERVICES',
-      title: 'Design <span>services</span> I am providing',
+      title: 'Web Development <span>Services</span> I Provide',
     },
     allService: [
       {
         imgUrl: '/images/service-01.jpg',
-        title: 'Website Design',
+        title: 'WordPress Development',
         subTitle:
-          'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
-        icon: 'bi:brush-fill',
+          'Custom WordPress websites with responsive design, plugin customization, and theme development tailored to your business needs.',
+        icon: 'bi:wordpress',
         ratings: 5,
       },
       {
         imgUrl: '/images/service-02.jpg',
-        title: 'Website Design',
+        title: 'Full Stack Development',
         subTitle:
-          'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
+          'End-to-end web application development using PHP, JavaScript, React, Next.js, and MySQL for robust, scalable solutions.',
         icon: 'bi:code-square',
-        ratings: 4.5,
+        ratings: 5,
       },
       {
         imgUrl: '/images/service-03.jpg',
-        title: 'SEO Marketing',
+        title: 'Technical SEO',
         subTitle:
-          'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
+          'Optimize your website for search engines with technical SEO implementation, schema markup, and performance optimization.',
         icon: 'bi:speedometer2',
         ratings: 5,
       },
       {
         imgUrl: '/images/service-04.jpg',
-        title: 'Graphic Design',
+        title: 'Website Maintenance',
         subTitle:
-          'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.',
-        icon: 'bi:palette',
+          'Ongoing website support including updates, security monitoring, backups, and performance optimization to keep your site running smoothly.',
+        icon: 'bi:tools',
         ratings: 5,
       },
     ],
