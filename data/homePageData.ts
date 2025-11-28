@@ -4,7 +4,7 @@ export const homePageData: HomePageData = {
   hero: {
     imgUrl: '/images/home-banner.png',
     name: 'Casey Sinoy',
-    heading: "Hey! I'm Casey",
+    heading: 'HIRE SOFTWARE DEVELOPER',
     typingText: ['PHP Developer', 1500, 'Web Developer', 1500, 'BAU Manager', 1500],
     description:
       'Computer Science graduate currently working as Junior Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. Specialized in PHP development, system implementation, and digital marketing solutions.',
