@@ -56,7 +56,7 @@ export default function Modal({ modalData }: ModalProps) {
                 {url && (
                   <li className="d-flex">
                     <span className="col-4 col-lg-3">Live URL:</span>
-                    <span>{url}</span>
+                    <a href={url.startsWith('http') ? url : `https://${url}`} target="_blank" rel="noopener noreferrer">{url}</a>
                   </li>
                 )}
               </ul>
