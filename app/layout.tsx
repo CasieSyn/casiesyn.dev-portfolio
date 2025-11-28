@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: '%s | Casey Sinoy',
   },
   description:
-    'Hire Casey Sinoy - Junior Software Developer | PHP Developer | Web Developer | BAU Manager. Computer Science graduate specialized in PHP development, system implementation, and digital marketing solutions.',
+    'Hire Casey Sinoy - Software Developer | PHP Developer | Web Developer | BAU Manager. Computer Science graduate specialized in PHP development, system implementation, and digital marketing solutions.',
   keywords: [
     'Hire Software Developer',
     'PHP Developer',
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     'Software Developer',
     'Portfolio',
     'Casey Sinoy',
-    'Junior Developer',
     'BAU Manager',
     'Next.js',
     'React',
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     siteName: 'Casey Sinoy Portfolio',
     title: 'Hire Software Developer | Casey Sinoy - PHP & Web Developer',
     description:
-      'Hire Casey Sinoy - Computer Science graduate working as Junior Software Developer and BAU Unit Manager. Specialized in PHP, JavaScript, and modern web technologies.',
+      'Hire Casey Sinoy - Computer Science graduate working as Software Developer and BAU Unit Manager. Specialized in PHP, JavaScript, and modern web technologies.',
     images: [
       {
         url: '/images/home-banner.png',
@@ -67,7 +66,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Hire Software Developer | Casey Sinoy',
     description:
-      'Hire Casey Sinoy - Computer Science graduate working as Junior Software Developer and BAU Unit Manager.',
+      'Hire Casey Sinoy - Computer Science graduate working as Software Developer and BAU Unit Manager.',
     images: ['/images/home-banner.png'],
   },
   robots: {

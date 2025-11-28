@@ -7,8 +7,8 @@ export const homePageData: HomePageData = {
     heading: 'HIRE SOFTWARE DEVELOPER',
     typingText: ['PHP Developer', 1500, 'Web Developer', 1500, 'BAU Manager', 1500],
     description:
-      'Computer Science graduate currently working as Junior Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. Specialized in PHP development, system implementation, and digital marketing solutions.',
-    statusBadge: '✅ Currently Employed | Open to New Opportunities',
+      'Computer Science graduate currently working as Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. Specialized in PHP development, system implementation, and digital marketing solutions.',
+    statusBadge: '',
     buttons: [
       {
         text: 'Download Resume',
@@ -106,7 +106,7 @@ export const homePageData: HomePageData = {
     miniTitle: 'About Me',
     title: 'I AM AVAILABLE FOR <span>WEB DEVELOPMENT</span> PROJECTS',
     description:
-      'I am a Computer Science graduate from STI College with a GWA of 1.37 and Cum Laude honors, currently working as Junior Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. I develop web applications using PHP, JavaScript, Next.js, and VB.NET. With hands-on experience from my internship at TSP Marine Industries and a Best Thesis nomination for DermoCura, I am continuously expanding my technical capabilities and committed to delivering quality solutions.',
+      'I am a Computer Science graduate from STI College with a GWA of 1.37 and Cum Laude honors, currently working as Software Developer at Simply Expanding Digital Marketing Services and BAU Unit Manager at Falcon Media Australia. I develop web applications using PHP, JavaScript, Next.js, and VB.NET. With hands-on experience from my internship at TSP Marine Industries and a Best Thesis nomination for DermoCura, I am continuously expanding my technical capabilities and committed to delivering quality solutions.',
     funfacts: [
       {
         title: 'GWA | Cum Laude Graduate',
@@ -307,13 +307,13 @@ export const homePageData: HomePageData = {
     },
     allExperience: [
       {
-        designation: 'Junior Software Developer',
+        designation: 'Software Developer',
         company: 'SIMPLY EXPANDING | ON-SITE',
         duration: 'AUG 2024 - PRESENT',
         jobType: 'Full Time',
         companyTitle: 'About Simply Expanding Digital Marketing Services',
         companyDescription:
-          'Simply Expanding is a digital marketing agency based in General Santos City specializing in web development, SEO, and digital solutions for businesses. As Junior Software Developer, I develop web applications and digital marketing solutions using PHP, JavaScript, and modern web technologies. My responsibilities include implementing technical SEO strategies, managing WordPress sites with ManageWP, and collaborating with the team to deliver client projects that enhance online presence and business performance.',
+          'Simply Expanding is a digital marketing agency based in General Santos City specializing in web development, SEO, and digital solutions for businesses. As Software Developer, I develop web applications and digital marketing solutions using PHP, JavaScript, and modern web technologies. My responsibilities include implementing technical SEO strategies, managing WordPress sites with ManageWP, and collaborating with the team to deliver client projects that enhance online presence and business performance.',
       },
       {
         designation: 'BAU Unit Manager',
