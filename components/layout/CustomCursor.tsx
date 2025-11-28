@@ -1,0 +1,91 @@
+'use client'
+
+import { useRef, useEffect } from 'react'
+
+interface PositionRef {
+  mouseX: number
+  mouseY: number
+  destinationX: number
+  destinationY: number
+  distanceX: number
+  distanceY: number
+  key: number
+}
+
+export default function CustomCursor() {
+  const cursorSm = useRef<HTMLDivElement>(null)
+  const cursorLg = useRef<HTMLDivElement>(null)
+  const positionRef = useRef<PositionRef>({
+    mouseX: 0,
+    mouseY: 0,
+    destinationX: 0,
+    destinationY: 0,
+    distanceX: 0,
+    distanceY: 0,
+    key: -1,
+  })
+
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      const { clientX, clientY } = event
+
+      if (cursorSm.current && cursorLg.current) {
+        positionRef.current.mouseX = clientX - cursorSm.current.clientWidth / 2
+        positionRef.current.mouseY = clientY - cursorSm.current.clientHeight / 2
+      }
+    }
+
+    document.addEventListener('mousemove', handleMouseMove)
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove)
+    }
+  }, [])
+
+  useEffect(() => {
+    const followMouse = () => {
+      positionRef.current.key = requestAnimationFrame(followMouse)
+      const { mouseX, mouseY, destinationX, destinationY, distanceX, distanceY } =
+        positionRef.current
+
+      if (!destinationX || !destinationY) {
+        positionRef.current.destinationX = mouseX
+        positionRef.current.destinationY = mouseY
+      } else {
+        positionRef.current.distanceX = (mouseX - destinationX) * 0.1
+        positionRef.current.distanceY = (mouseY - destinationY) * 0.1
+        if (
+          Math.abs(positionRef.current.distanceX) + Math.abs(positionRef.current.distanceY) <
+          0.1
+        ) {
+          positionRef.current.destinationX = mouseX
+          positionRef.current.destinationY = mouseY
+        } else {
+          positionRef.current.destinationX += distanceX
+          positionRef.current.destinationY += distanceY
+        }
+      }
+
+      if (cursorSm.current && cursorLg.current) {
+        cursorSm.current.style.transform = `translate3d(${positionRef.current.destinationX}px, ${positionRef.current.destinationY}px, 0)`
+        cursorLg.current.style.transform = `translate3d(${positionRef.current.destinationX}px, ${positionRef.current.destinationY}px, 0)`
+      }
+    }
+
+    followMouse()
+
+    // Store ref value in variable for cleanup
+    const currentPosition = positionRef.current
+
+    return () => {
+      cancelAnimationFrame(currentPosition.key)
+    }
+  }, [])
+
+  return (
+    <>
+      <div className="cs-cursor_lg" ref={cursorLg}></div>
+      <div className="cs-cursor_sm" ref={cursorSm}></div>
+    </>
+  )
+}

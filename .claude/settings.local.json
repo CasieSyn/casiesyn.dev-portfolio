@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "Bash(timeout /t 3)",
+      "Bash(npm start)",
+      "Bash(npx eslint:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(cd:*)",
+      "Bash(dir /s /b \"e:\\Personal Projects\\sinoy-personal-portfolio\\sinoy-react\\src\")",
+      "Bash(dir /s /b 'e:\\Personal Projects\\sinoy-personal-portfolio\\sinoy-react')",
+      "Bash(findstr:*)",
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "Bash(npm run lint)",
+      "Bash(npm install:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git rm:*)",
+      "Bash(git init:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

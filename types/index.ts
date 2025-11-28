@@ -1,0 +1,179 @@
+// Hero Section Types
+export interface HeroButton {
+  text: string
+  url: string
+  type: 'primary' | 'secondary'
+  isDownload?: boolean
+}
+
+export interface HeroData {
+  imgUrl: string
+  name: string
+  heading: string
+  typingText: (string | number)[]
+  description: string
+  statusBadge?: string
+  buttons: HeroButton[]
+}
+
+// Social Button Types
+export interface SocialButton {
+  icon: string
+  iconBgClass: string
+  href: string
+}
+
+// Brand Types
+export interface Brand {
+  src: string
+  alt: string
+}
+
+// About Section Types
+export interface FunFact {
+  title: string
+  number: number | string
+  showPlus?: boolean
+}
+
+export interface AboutData {
+  imgSrc: string
+  miniTitle: string
+  title: string
+  description: string
+  funfacts: FunFact[]
+  btnText: string
+  btnUrl: string
+}
+
+// Project Types
+export interface ProjectDetail {
+  title: string
+  description: string
+  type: string
+  langages: string
+  platform: string
+  country: string
+  url: string
+}
+
+export interface Project {
+  thumbUrl: string
+  title: string
+  subTitle: string
+  details: ProjectDetail
+}
+
+export interface ProjectsData {
+  sectionHeading: SectionHeading
+  allProjects: Project[]
+}
+
+// Certificate Types
+export interface Certificate {
+  title: string
+  issuer: string
+  date: string
+  credentialId?: string
+  credentialUrl?: string
+  thumbUrl: string
+  description?: string
+}
+
+export interface CertificatesData {
+  sectionHeading: SectionHeading
+  allCertificates: Certificate[]
+}
+
+// Service Types
+export interface Service {
+  imgUrl: string
+  title: string
+  subTitle: string
+  icon: string
+  ratings: number
+}
+
+export interface ServiceData {
+  sectionHeading: SectionHeading
+  allService: Service[]
+}
+
+// Experience Types
+export interface Experience {
+  designation: string
+  company: string
+  duration: string
+  jobType: string
+  companyTitle: string
+  companyDescription: string
+}
+
+export interface ExperienceData {
+  sectionHeading: SectionHeading
+  allExperience: Experience[]
+}
+
+// Testimonial Types
+export interface Testimonial {
+  reviewText: string
+  avatarImg: string
+  avatarName: string
+  avatarCompany: string
+}
+
+export interface TestimonialData {
+  sectionHeading: SectionHeading
+  allTestimonial: Testimonial[]
+}
+
+// Contact Types
+export interface ContactInfo {
+  title: string
+  email?: string
+  tel?: string
+}
+
+export interface ContactSectionHeading {
+  title: string
+  subTitle: string
+}
+
+export interface ContactData {
+  sectionHeading: ContactSectionHeading
+  contactImg: string
+  contactInfo: ContactInfo[]
+}
+
+// Common Types
+export interface SectionHeading {
+  miniTitle: string
+  title: string
+}
+
+// Root Data Type
+export interface HomePageData {
+  hero: HeroData
+  socialBtns: SocialButton[]
+  brands: Brand[]
+  about: AboutData
+  projects: ProjectsData
+  certificates: CertificatesData
+  service: ServiceData
+  experience: ExperienceData
+  testimonial: TestimonialData
+  contact: ContactData
+}
+
+// Form Types
+export interface ContactFormData {
+  name: string
+  email: string
+  subject: string
+  message: string
+}
+
+export interface FormSubmitResult {
+  success: boolean
+  message?: string
+}

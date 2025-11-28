@@ -1,0 +1,38 @@
+/*------------------------------------------------------------------
+Project: Casey Sinoy Portfolio - Next.js
+Version: 2.0
+-------------------------------------------------------------------*/
+
+@import "../styles/scss/variable";
+@import "../styles/scss/mixin";
+@import "../styles/scss/root";
+@import "../styles/scss/header";
+@import "../styles/scss/footer";
+@import "../styles/scss/button";
+@import "../styles/scss/base";
+@import "../styles/scss/style";
+
+/*------------------------------------------------------------------
+AOS Animation Optimization
+- Prevents content from being hidden before AOS initializes
+- Ensures immediate visibility on page load
+-------------------------------------------------------------------*/
+
+// Override AOS default behavior to show content immediately
+// until AOS is fully initialized and ready to animate
+[data-aos] {
+  // Ensure elements are interactive even before animation
+  pointer-events: auto !important;
+}
+
+// Before AOS initializes, show content without animation
+html:not(.aos-animate) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+// Reduce default AOS animation duration globally
+[data-aos] {
+  transition-duration: 0.4s !important;
+}

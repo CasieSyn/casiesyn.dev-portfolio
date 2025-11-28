@@ -1,0 +1,38 @@
+import Brands from "../components/Brands";
+import Projects from "../components/Projects";
+import Testimonial from "../components/Testimonial";
+import Hero from "../components/Hero";
+import About from "../components/About";
+import Service from "../components/Service";
+import HomePagdData from "../data/HomePagdData.json";
+import Experience from "../components/Experience";
+import Contact from "../components/Contact";
+import Certificates from "../components/Certificates";
+
+export default function Home() {
+  const {
+    hero,
+    socialBtns,
+    brands,
+    about,
+    projects,
+    certificates,
+    service,
+    experience,
+    testimonial,
+    contact,
+  } = HomePagdData;
+  return (
+    <>
+      <Hero data={hero} socialData={socialBtns} />
+      <Brands data={brands} />
+      <About data={about} />
+      <Projects data={projects} />
+      <Certificates data={certificates} />
+      <Service data={service} />
+      <Experience data={experience} />
+      <Testimonial data={testimonial} />
+      <Contact data={contact} socialData={socialBtns} />
+    </>
+  );
+}
