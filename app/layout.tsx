@@ -12,14 +12,18 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 })
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn.dev'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
   title: {
-    default: 'Casey Sinoy - Personal Portfolio',
+    default: 'Hire Software Developer | Casey Sinoy - PHP & Web Developer',
     template: '%s | Casey Sinoy',
   },
   description:
-    'Casey Sinoy - Junior Software Developer | PHP Developer | Web Developer | BAU Manager. Computer Science graduate specialized in PHP development, system implementation, and digital marketing solutions.',
+    'Hire Casey Sinoy - Junior Software Developer | PHP Developer | Web Developer | BAU Manager. Computer Science graduate specialized in PHP development, system implementation, and digital marketing solutions.',
   keywords: [
+    'Hire Software Developer',
     'PHP Developer',
     'Web Developer',
     'Software Developer',
@@ -29,9 +33,15 @@ export const metadata: Metadata = {
     'BAU Manager',
     'Next.js',
     'React',
+    'Freelance Developer',
+    'Web Development Services',
   ],
   authors: [{ name: 'Casey Sinoy' }],
   creator: 'Casey Sinoy',
+  publisher: 'Casey Sinoy',
+  alternates: {
+    canonical: '/',
+  },
   icons: {
     icon: '/images/cs-logo.png',
     apple: '/images/cs-logo.png',
@@ -39,30 +49,41 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: process.env.NEXT_PUBLIC_SITE_URL,
+    url: baseUrl,
     siteName: 'Casey Sinoy Portfolio',
-    title: 'Casey Sinoy - Junior Software Developer',
+    title: 'Hire Software Developer | Casey Sinoy - PHP & Web Developer',
     description:
-      'Computer Science graduate working as Junior Software Developer and BAU Unit Manager. Specialized in PHP, JavaScript, and modern web technologies.',
+      'Hire Casey Sinoy - Computer Science graduate working as Junior Software Developer and BAU Unit Manager. Specialized in PHP, JavaScript, and modern web technologies.',
     images: [
       {
         url: '/images/home-banner.png',
         width: 1200,
         height: 630,
-        alt: 'Casey Sinoy Portfolio',
+        alt: 'Casey Sinoy - Hire Software Developer Portfolio',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Casey Sinoy - Junior Software Developer',
+    title: 'Hire Software Developer | Casey Sinoy',
     description:
-      'Computer Science graduate working as Junior Software Developer and BAU Unit Manager.',
+      'Hire Casey Sinoy - Computer Science graduate working as Junior Software Developer and BAU Unit Manager.',
     images: ['/images/home-banner.png'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    // Add your Google Search Console verification code here when you have it
+    // google: 'your-google-verification-code',
   },
 }
 
