@@ -27,7 +27,7 @@ export default function Projects({ data }: ProjectsProps) {
   const settings = {
     dots: true,
     arrows: false,
-    infinite: allProjects && allProjects.length > 2,
+    infinite: allProjects && allProjects.length > 3,
     autoplay: false,
     autoplaySpeed: 4000,
     speed: 1000,
@@ -35,6 +35,15 @@ export default function Projects({ data }: ProjectsProps) {
     slidesToScroll: 1,
     initialSlide: 0,
     variableWidth: true,
+    responsive: [
+      {
+        breakpoint: 576,
+        settings: {
+          variableWidth: false,
+          slidesToShow: 1,
+        },
+      },
+    ],
   }
 
   return (
@@ -49,7 +58,7 @@ export default function Projects({ data }: ProjectsProps) {
           >
             <Slider {...settings} className="slider-gap-24">
               {allProjects?.map((item, index) => (
-                <div key={index} style={{ width: '416px' }}>
+                <div key={index} className="project-slide">
                   <div className="project-box">
                     <div className="project-media">
                       <Image

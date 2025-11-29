@@ -163,6 +163,21 @@ export const homePageData: HomePageData = {
           url: 'mattpapacoaching.com.au',
         },
       },
+      {
+        thumbUrl: '/images/Alpha Rides.png',
+        title: 'Alpha Rides',
+        subTitle: 'Scooter Rental • Australia • In Development',
+        details: {
+          title: 'Scooter Rental Platform - Alpha Rides',
+          description:
+            '<strong>Client:</strong> Scooter rental business in Australia<br><strong>Status:</strong> Ongoing Development (Mockup Phase)<br><br><strong>Features in Development:</strong><br>• Modern booking system for scooter rentals<br>• Fleet management dashboard<br>• User-friendly reservation interface<br>• Mobile-responsive design for on-the-go bookings<br><br><strong>Current Deliverables:</strong><br>• Landing page mockup with brand identity<br>• Responsive layout implementation',
+          type: 'Brand Website',
+          langages: 'HTML, Tailwind CSS, JS',
+          platform: 'Static Mockup',
+          country: 'Australia',
+          url: '',
+        },
+      },
     ],
   },
   certificates: {

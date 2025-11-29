@@ -472,6 +472,12 @@ a {
     overflow: inherit;
   }
 }
+.project-slide {
+  width: 416px;
+  @media (max-width: $px-media-xsm) {
+    width: 100%;
+  }
+}
 .project-box {
   padding: 14px;
   border-radius: 10px;
