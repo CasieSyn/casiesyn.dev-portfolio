@@ -49,7 +49,7 @@ export default function Brands({ data }: BrandsProps) {
   }
 
   return (
-    <div className="py-4 py-md-5 brand-section gray-bg">
+    <div className="py-4 py-md-5 brand-section gray-bg" style={{ position: 'relative', zIndex: 10 }}>
       <div
         className="container"
         data-aos="fade-up"

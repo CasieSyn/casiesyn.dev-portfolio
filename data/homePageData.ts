@@ -2,7 +2,7 @@ import type { HomePageData } from '@/types'
 
 export const homePageData: HomePageData = {
   hero: {
-    imgUrl: '/images/home-banner.png',
+    imgUrl: '/images/home-banner-full.png',
     name: 'Casey Sinoy',
     heading: 'HIRE SOFTWARE DEVELOPER',
     typingText: ['PHP Developer', 1500, 'WordPress Expert', 1500, 'Full Stack Developer', 1500],
