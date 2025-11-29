@@ -102,8 +102,7 @@ export const metadata: Metadata = {
     'og:profile:last_name': 'Sinoy',
   },
   verification: {
-    // Add your Google Search Console verification code here when you have it
-    // google: 'your-google-verification-code',
+    google: 'zOZfTwMHe4uEymqcFpDTZRCndTJTW6-AUteTnEyh7xs',
   },
 }
 
