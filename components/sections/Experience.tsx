@@ -1,3 +1,4 @@
+import parser from 'html-react-parser'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { ExperienceData } from '@/types'
 
@@ -33,7 +34,7 @@ export default function Experience({ data }: ExperienceProps) {
                   <div className="col-md-8 col-lg-9">
                     <div className="ex-right">
                       <h5>{item.companyTitle}</h5>
-                      <p className="m-0">{item.companyDescription}</p>
+                      <p className="m-0">{parser(item.companyDescription)}</p>
                     </div>
                   </div>
                 </div>
