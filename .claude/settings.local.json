@@ -22,7 +22,10 @@
       "Bash(git rm:*)",
       "Bash(git init:*)",
       "Bash(curl -L -o \"e:\\Personal Projects\\sinoy-react\\public\\images\\popup-project-1.jpg\" \"https://dev.carrierstreetchiro.com.au/\")",
-      "Bash(npx tsc:*)"
+      "Bash(npx tsc:*)",
+      "Bash(curl:*)",
+      "Bash(timeout /t 10)",
+      "Bash(dir:*)"
     ],
     "deny": [],
     "ask": []
