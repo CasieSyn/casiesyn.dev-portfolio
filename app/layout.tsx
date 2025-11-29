@@ -13,7 +13,7 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 })
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.com'
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
