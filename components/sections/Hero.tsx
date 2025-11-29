@@ -21,16 +21,19 @@ export default function Hero({ data, socialData }: HeroProps) {
         <div className="row align-items-center">
           <div className="col-lg-6">
             <div className="hs-text-box">
+              {/* SEO H1 - Hidden visually but crawlable by search engines */}
+              <h1 className="sr-only">{heading}</h1>
+
               <h6 data-aos="fade-up" data-aos-duration="400">
                 <span>{name}</span>
               </h6>
 
-              <h1 data-aos="fade-up" data-aos-duration="400">
-                {heading}
-              </h1>
-              <h2 data-aos="fade-up" data-aos-duration="400">
+              <p className="hero-headline" aria-hidden="true" data-aos="fade-up" data-aos-duration="400">
+                Hire me as
+              </p>
+              <p className="hero-typing" aria-hidden="true" data-aos="fade-up" data-aos-duration="400">
                 <TypeAnimation sequence={typingText} speed={1} repeat={Infinity} />
-              </h2>
+              </p>
               <p
                 className="text"
                 data-aos="fade-up"
@@ -58,7 +61,7 @@ export default function Hero({ data, socialData }: HeroProps) {
                 </div>
               )}
               <div
-                className="btn-bar d-flex align-items-sm-center flex-column flex-sm-row flex-wrap gap-3"
+                className="btn-bar d-flex align-items-sm-center flex-column flex-sm-row flex-wrap gap-2"
                 data-aos="fade-up"
                 data-aos-duration="400"
               >
@@ -95,7 +98,7 @@ export default function Hero({ data, socialData }: HeroProps) {
                   )}
               </div>
               <div
-                className="mt-4"
+                className="mt-3"
                 data-aos="fade-up"
                 data-aos-duration="400"
               >
@@ -108,6 +111,12 @@ export default function Hero({ data, socialData }: HeroProps) {
           </div>
           <div className="col-lg-6">
             <div className="hs-banner">
+              {/* Animated glow effect behind image */}
+              <div className="hero-glow">
+                <div className="glow-ring glow-ring-1"></div>
+                <div className="glow-ring glow-ring-2"></div>
+                <div className="glow-ring glow-ring-3"></div>
+              </div>
               <Image
                 src={imgUrl}
                 alt="Casey Sinoy"
@@ -115,6 +124,7 @@ export default function Hero({ data, socialData }: HeroProps) {
                 height={600}
                 priority
                 style={{ width: '100%', height: 'auto' }}
+                className="hero-image"
               />
             </div>
           </div>

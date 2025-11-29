@@ -3,8 +3,17 @@
 import type { FormSubmitResult } from '@/types'
 
 export async function submitContactForm(formData: FormData): Promise<FormSubmitResult> {
+  const formspreeId = process.env.FORMSPREE_ID
+
+  if (!formspreeId) {
+    console.error('FORMSPREE_ID is not set')
+    return {
+      success: false,
+      message: 'Server configuration error. Please try again later.',
+    }
+  }
+
   const data = {
-    access_key: process.env.WEB3FORMS_KEY,
     name: formData.get('name'),
     email: formData.get('email'),
     subject: formData.get('subject'),
@@ -12,7 +21,7 @@ export async function submitContactForm(formData: FormData): Promise<FormSubmitR
   }
 
   try {
-    const response = await fetch('https://api.web3forms.com/submit', {
+    const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -21,13 +30,20 @@ export async function submitContactForm(formData: FormData): Promise<FormSubmitR
       body: JSON.stringify(data),
     })
 
-    const result = await response.json()
-
-    return {
-      success: result.success,
-      message: result.message || (result.success ? 'Message sent successfully!' : 'Failed to send message'),
+    if (response.ok) {
+      return {
+        success: true,
+        message: 'Message sent successfully! I will get back to you soon.',
+      }
+    } else {
+      const result = await response.json()
+      return {
+        success: false,
+        message: result.error || 'Failed to send message. Please try again.',
+      }
     }
-  } catch {
+  } catch (error) {
+    console.error('Contact form submission error:', error)
     return {
       success: false,
       message: 'An error occurred while sending the message',
