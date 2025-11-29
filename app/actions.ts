@@ -27,6 +27,7 @@ export async function submitContactForm(formData: FormData): Promise<FormSubmitR
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
+        'User-Agent': 'Mozilla/5.0 (compatible; ContactForm/1.0)',
       },
       body: JSON.stringify(data),
     })

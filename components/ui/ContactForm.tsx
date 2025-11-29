@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect, FormEvent } from 'react'
-import { submitContactForm } from '@/app/actions'
 import type { FormSubmitResult } from '@/types'
+
+const WEB3FORMS_KEY = '0f9c1a30-2be7-4f0e-a234-1920f2756864'
 
 export default function ContactForm() {
   const [mounted, setMounted] = useState(false)
@@ -35,15 +36,45 @@ export default function ContactForm() {
     setLoading(true)
     setResult(null)
 
-    const form = new FormData(event.currentTarget)
-    const response = await submitContactForm(form)
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      })
 
-    setResult(response)
-    setLoading(false)
+      const data = await response.json()
 
-    if (response.success) {
-      setFormData({ name: '', email: '', subject: '', message: '' })
+      if (data.success) {
+        setResult({
+          success: true,
+          message: 'Message sent successfully! I will get back to you soon.',
+        })
+        setFormData({ name: '', email: '', subject: '', message: '' })
+      } else {
+        setResult({
+          success: false,
+          message: data.message || 'Failed to send message. Please try again.',
+        })
+      }
+    } catch (error) {
+      console.error('Contact form error:', error)
+      setResult({
+        success: false,
+        message: 'An error occurred. Please try again.',
+      })
     }
+
+    setLoading(false)
   }
 
   // Show placeholder during SSR and initial mount to avoid hydration mismatch
