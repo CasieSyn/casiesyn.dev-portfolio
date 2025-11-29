@@ -119,8 +119,8 @@ export const homePageData: HomePageData = {
         showPlus: true,
       },
       {
-        title: 'Technologies Mastered',
-        number: 15,
+        title: 'Technologies Used',
+        number: 20,
         showPlus: true,
       },
     ],
@@ -249,7 +249,7 @@ export const homePageData: HomePageData = {
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Lead Business-As-Usual operations for an Australian digital media company<br>• Coordinate remote team workflows across different time zones<br>• Monitor and optimize operational processes to ensure service quality standards<br>• Implement process improvements that support company objectives<br>• Demonstrate strong communication skills working with international clients<br>• Skills: Project Management, Team Coordination, Remote Collaboration, Process Optimization',
+          '• Bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinate remote team workflows across different time zones<br>• Technologies: WordPress, PHP, HTML, CSS, JavaScript, SEO Tools',
       },
       {
         designation: 'MIS Developer Intern',
