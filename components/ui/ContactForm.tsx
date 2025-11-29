@@ -45,9 +45,11 @@ export default function ContactForm() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
+          from_name: 'Casey Sinoy Portfolio',
+          subject: `New Contact: ${formData.subject}`,
+          replyto: formData.email,
           name: formData.name,
           email: formData.email,
-          subject: formData.subject,
           message: formData.message,
         }),
       })
