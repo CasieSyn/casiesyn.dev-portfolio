@@ -13,31 +13,37 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap',
 })
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn.dev'
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Hire Software Developer | Casey Sinoy - PHP & Web Developer',
+    default: 'Hire Software Developer | Casey Sinoy - PHP & WordPress Developer for Hire',
     template: '%s | Casey Sinoy',
   },
   description:
-    'Hire Casey Sinoy - Software Developer | PHP Developer | Web Developer | BAU Manager. Computer Science graduate specialized in PHP development, system implementation, and digital marketing solutions.',
+    'Hire Casey Sinoy - Software Developer available for remote work. PHP Developer | WordPress Expert | Full Stack Developer. Computer Science graduate with experience delivering projects for Australian businesses. Open to freelance, contract, and full-time positions.',
   keywords: [
     'Hire PHP Developer',
-    'PHP Developer Philippines',
-    'WordPress Developer',
-    'Full Stack Developer',
-    'Laravel Developer',
-    'MySQL Developer',
-    'JavaScript Developer',
-    'Remote Web Developer',
-    'Casey Sinoy',
+    'Hire WordPress Developer',
+    'PHP Developer for Hire',
+    'WordPress Developer for Hire',
     'Freelance PHP Developer',
-    'Web Development Services',
+    'Freelance WordPress Developer',
+    'Remote Web Developer',
+    'PHP Developer Philippines',
+    'Full Stack Developer for Hire',
+    'Laravel Developer',
+    'React Developer',
     'Next.js Developer',
+    'Casey Sinoy',
+    'Web Developer Available',
+    'Hire Software Developer',
+    'Remote Developer Philippines',
+    'Upwork PHP Developer',
+    'Contract Web Developer',
   ],
-  authors: [{ name: 'Casey Sinoy' }],
+  authors: [{ name: 'Casey Sinoy', url: 'https://www.linkedin.com/in/sinoycs/' }],
   creator: 'Casey Sinoy',
   publisher: 'Casey Sinoy',
   alternates: {
@@ -48,39 +54,52 @@ export const metadata: Metadata = {
     apple: '/images/cs-logo.png',
   },
   openGraph: {
-    type: 'website',
+    type: 'profile',
     locale: 'en_US',
     url: baseUrl,
-    siteName: 'Casey Sinoy Portfolio',
-    title: 'Hire Software Developer | Casey Sinoy - PHP & Web Developer',
+    siteName: 'Casey Sinoy - Software Developer Portfolio',
+    title: 'Hire Casey Sinoy | PHP & WordPress Developer Available for Remote Work',
     description:
-      'Hire Casey Sinoy - Computer Science graduate working as Software Developer and BAU Unit Manager. Specialized in PHP, JavaScript, and modern web technologies.',
+      'Looking to hire a Software Developer? Casey Sinoy is available for freelance, contract, and full-time remote positions. Specialized in PHP, WordPress, JavaScript, React, and Next.js development.',
     images: [
       {
-        url: '/images/home-banner.png',
+        url: '/images/home-banner-full.png',
         width: 1200,
         height: 630,
-        alt: 'Casey Sinoy - Hire Software Developer Portfolio',
+        alt: 'Casey Sinoy - Hire Software Developer',
       },
     ],
+    firstName: 'Casey',
+    lastName: 'Sinoy',
+    username: 'casiesyn',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hire Software Developer | Casey Sinoy',
+    title: 'Hire Casey Sinoy | Software Developer Available',
     description:
-      'Hire Casey Sinoy - Computer Science graduate working as Software Developer and BAU Unit Manager.',
-    images: ['/images/home-banner.png'],
+      'PHP Developer, WordPress Expert, Full Stack Developer available for remote work. Open to freelance and full-time opportunities.',
+    images: ['/images/home-banner-full.png'],
   },
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
+      noimageindex: false,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
+  },
+  other: {
+    // Additional meta tags for recruiter platforms
+    'profile:first_name': 'Casey',
+    'profile:last_name': 'Sinoy',
+    'profile:username': 'casiesyn',
+    'og:profile:first_name': 'Casey',
+    'og:profile:last_name': 'Sinoy',
   },
   verification: {
     // Add your Google Search Console verification code here when you have it

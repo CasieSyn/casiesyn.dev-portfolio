@@ -1,4 +1,4 @@
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn.dev'
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.com'
 
 export function PersonSchema() {
   return {
@@ -8,11 +8,12 @@ export function PersonSchema() {
     name: 'Casey Sinoy',
     givenName: 'Casey',
     familyName: 'Sinoy',
+    additionalName: 'CasieSyn',
     jobTitle: 'Software Developer',
     description:
-      'Computer Science graduate and Software Developer specialized in PHP, JavaScript, WordPress, and modern web technologies. Available for freelance and full-time opportunities.',
+      'Hire Casey Sinoy - Computer Science graduate and Software Developer specialized in PHP, JavaScript, WordPress, and modern web technologies. Available for freelance, contract, and full-time remote opportunities worldwide.',
     url: baseUrl,
-    image: `${baseUrl}/images/home-banner.png`,
+    image: `${baseUrl}/images/home-banner-full.png`,
     email: 'casey.sinoy323@gmail.com',
     telephone: '+63-975-831-9390',
     sameAs: [
@@ -21,21 +22,23 @@ export function PersonSchema() {
       'https://www.facebook.com/casiesyn',
     ],
     knowsAbout: [
-      'PHP',
+      'PHP Development',
       'JavaScript',
-      'WordPress',
-      'MySQL',
-      'Laravel',
-      'React',
+      'WordPress Development',
+      'MySQL Database',
+      'Laravel Framework',
+      'React.js',
       'Next.js',
       'Tailwind CSS',
       'HTML5',
       'CSS3',
-      'Git',
+      'Git Version Control',
       'SQL Server',
       'VB.NET',
-      'Web Development',
-      'SEO',
+      'Full Stack Web Development',
+      'Technical SEO',
+      'RESTful APIs',
+      'Responsive Web Design',
     ],
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -65,11 +68,28 @@ export function PersonSchema() {
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'General Santos City',
+      addressRegion: 'South Cotabato',
       addressCountry: 'PH',
     },
     nationality: {
       '@type': 'Country',
       name: 'Philippines',
+    },
+    // Job seeker specific fields for recruiter platforms
+    seeks: {
+      '@type': 'Demand',
+      name: 'Software Development Opportunities',
+      description:
+        'Seeking full-time, contract, or freelance software development positions. Open to remote work globally.',
+    },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Software Developer',
+      occupationalCategory: '15-1252.00',
+      skills: 'PHP, WordPress, JavaScript, React, Next.js, Laravel, MySQL, Tailwind CSS',
+      responsibilities:
+        'Full stack web development, WordPress customization, PHP application development, database management, technical SEO implementation',
+      qualifications: 'Bachelor of Science in Computer Science',
     },
   }
 }
