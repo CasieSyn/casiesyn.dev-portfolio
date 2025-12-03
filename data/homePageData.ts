@@ -164,6 +164,21 @@ export const homePageData: HomePageData = {
         },
       },
       {
+        thumbUrl: '/images/Athru Creative.png',
+        title: 'Athru Creative',
+        subTitle: 'Creative Agency • Australia • In Development',
+        details: {
+          title: 'Creative Agency Website - Athru Creative',
+          description:
+            '<strong>Client:</strong> Creative agency in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• Modern creative portfolio showcase<br>• Service offerings and case studies<br>• Client testimonials and brand identity<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and development<br>• Brand-aligned visual elements',
+          type: 'Agency Website',
+          langages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress',
+          country: 'Australia',
+          url: 'athrucreative.com.au',
+        },
+      },
+      {
         thumbUrl: '/images/Alpha Rides.png',
         title: 'Alpha Rides',
         subTitle: 'Scooter Rental • Australia • In Development',
