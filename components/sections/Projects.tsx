@@ -27,7 +27,7 @@ export default function Projects({ data }: ProjectsProps) {
   const settings = {
     dots: true,
     arrows: false,
-    infinite: false,
+    infinite: allProjects && allProjects.length > 4,
     autoplay: false,
     autoplaySpeed: 4000,
     speed: 1000,
