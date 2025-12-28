@@ -193,4 +193,24 @@ img {
     color: #111;
     border-bottom: 1px solid var(--bs-border-color);
   }
+  .row {
+    align-items: stretch;
+  }
+  .col-lg-5 {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 5px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 5px;
+    }
+  }
 }

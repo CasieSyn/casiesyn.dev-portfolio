@@ -6,7 +6,7 @@ import Hero from '@/components/sections/Hero'
 import Brands from '@/components/sections/Brands'
 import About from '@/components/sections/About'
 import Projects from '@/components/sections/Projects'
-import Certificates from '@/components/sections/Certificates'
+// import Certificates from '@/components/sections/Certificates'
 import Service from '@/components/sections/Service'
 import Experience from '@/components/sections/Experience'
 import Testimonial from '@/components/sections/Testimonial'
@@ -19,7 +19,7 @@ export default function Home() {
     brands,
     about,
     projects,
-    certificates,
+    // certificates,
     service,
     experience,
     testimonial,
@@ -34,7 +34,7 @@ export default function Home() {
         <Brands data={brands} />
         <About data={about} />
         <Projects data={projects} />
-        <Certificates data={certificates} />
+        {/* <Certificates data={certificates} /> */}
         <Service data={service} />
         <Experience data={experience} />
         <Testimonial data={testimonial} />

@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import parser from 'html-react-parser'
 import type { Project } from '@/types'
@@ -9,20 +12,48 @@ interface ModalProps {
 export default function Modal({ modalData }: ModalProps) {
   const { thumbUrl, details } = modalData
   const { title, description, type, langages, platform, country, url } = details
+  const [iframeLoaded, setIframeLoaded] = useState(false)
+
+  const fullUrl = url ? (url.startsWith('http') ? url : `https://${url}`) : ''
 
   return (
     <div className="px-modal">
       <div className="single-project-box">
         <div className="row align-items-start">
           <div className="col-lg-7">
-            <Image
-              className="border"
-              src={thumbUrl}
-              alt="Thumbnail"
-              width={600}
-              height={400}
-              style={{ width: '100%', height: 'auto' }}
-            />
+            {fullUrl ? (
+              <div className="live-preview-container">
+                {!iframeLoaded && (
+                  <div className="iframe-loading">
+                    <Image
+                      className="border"
+                      src={thumbUrl}
+                      alt="Thumbnail"
+                      width={600}
+                      height={400}
+                      style={{ width: '100%', height: 'auto', opacity: 0.5 }}
+                    />
+                    <div className="loading-overlay">Loading live preview...</div>
+                  </div>
+                )}
+                <iframe
+                  src={fullUrl}
+                  title={title}
+                  className="live-preview-iframe"
+                  onLoad={() => setIframeLoaded(true)}
+                  style={{ display: iframeLoaded ? 'block' : 'none' }}
+                />
+              </div>
+            ) : (
+              <Image
+                className="border"
+                src={thumbUrl}
+                alt="Thumbnail"
+                width={600}
+                height={400}
+                style={{ width: '100%', height: 'auto' }}
+              />
+            )}
           </div>
           <div className="col-lg-5 pt-4 pt-lg-0">
             {title && <h4>{parser(title)}</h4>}

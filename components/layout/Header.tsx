@@ -82,7 +82,7 @@ export default function Header() {
               Projects
             </ScrollLink>
           </li>
-          <li>
+          {/* <li>
             <ScrollLink
               to="certificates"
               spy={true}
@@ -93,7 +93,7 @@ export default function Header() {
             >
               Certificates
             </ScrollLink>
-          </li>
+          </li> */}
           <li>
             <ScrollLink
               to="services"
