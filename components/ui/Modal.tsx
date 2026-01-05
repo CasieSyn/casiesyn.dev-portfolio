@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import parser from 'html-react-parser'
 import type { Project } from '@/types'
@@ -13,6 +13,16 @@ export default function Modal({ modalData }: ModalProps) {
   const { thumbUrl, details } = modalData
   const { title, description, type, langages, platform, country, url } = details
   const [iframeLoaded, setIframeLoaded] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 992)
+    }
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   const fullUrl = url ? (url.startsWith('http') ? url : `https://${url}`) : ''
 
@@ -22,7 +32,7 @@ export default function Modal({ modalData }: ModalProps) {
         <div className="row align-items-start">
           <div className="col-lg-7">
             {fullUrl ? (
-              <div className="live-preview-container">
+              <div className={`live-preview-container ${isMobile ? 'mobile-view' : 'desktop-view'}`}>
                 {!iframeLoaded && (
                   <div className="iframe-loading">
                     <Image

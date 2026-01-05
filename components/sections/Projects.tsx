@@ -27,7 +27,7 @@ export default function Projects({ data }: ProjectsProps) {
   const settings = {
     dots: true,
     arrows: false,
-    infinite: allProjects && allProjects.length > 4,
+    infinite: true,
     autoplay: false,
     autoplaySpeed: 4000,
     speed: 1000,
@@ -66,11 +66,11 @@ export default function Projects({ data }: ProjectsProps) {
                         alt={item.title}
                         width={400}
                         height={300}
-                        style={{ width: '100%', height: 'auto' }}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                       <span
                         className="gallery-link"
-                        onClick={() => handleProjectDetails(item, 'image')}
+                        onClick={() => handleProjectDetails(item, 'details')}
                       >
                         <i>
                           <Icon icon="bi:plus" />

@@ -193,6 +193,51 @@ export const homePageData: HomePageData = {
           url: '',
         },
       },
+      {
+        thumbUrl: '/images/Aero.png',
+        title: 'Aero',
+        subTitle: 'Fitness Supplements • Australia • In Development',
+        details: {
+          title: 'E-Commerce Website - Aero Supplements',
+          description:
+            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• E-commerce platform for supplement sales<br>• Product catalog with categories and filtering<br>• Shopping cart and checkout system<br>• Customer account management<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and branding<br>• Product page layouts',
+          type: 'E-Commerce Website',
+          langages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress/WooCommerce',
+          country: 'Australia',
+          url: '',
+        },
+      },
+      {
+        thumbUrl: '/images/Miranda Bar.png',
+        title: 'Miranda Bar',
+        subTitle: 'Nightclub & Bar • Australia • Live',
+        details: {
+          title: 'Nightclub Website - Miranda Bar',
+          description:
+            '<strong>Client:</strong> Nightclub and bar in Australia<br><strong>Challenge:</strong> Create a vibrant online presence to attract nightlife customers<br><br><strong>Solution Delivered:</strong><br>• Modern website showcasing venue atmosphere and nightlife vibe<br>• Events calendar and DJ lineup features<br>• VIP booking and table reservations<br>• Gallery showcasing venue photos<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a dynamic nightclub website that captures the venue\'s energy and nightlife experience.',
+          type: 'Nightclub Website',
+          langages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress',
+          country: 'Australia',
+          url: 'mirandabar.thefeatherapp.com.au',
+        },
+      },
+      {
+        thumbUrl: '/images/Touch Point Massage.png',
+        title: 'TouchPoint Massage',
+        subTitle: 'Massage & Wellness • Australia • In Development',
+        details: {
+          title: 'Wellness Website - TouchPoint Massage',
+          description:
+            '<strong>Client:</strong> Massage therapy business in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• Service offerings and pricing display<br>• Online booking integration<br>• Therapist profiles and qualifications<br>• Client testimonials section<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and branding<br>• Service page layouts',
+          type: 'Wellness Website',
+          langages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress',
+          country: 'Australia',
+          url: '',
+        },
+      },
     ],
   },
   certificates: {

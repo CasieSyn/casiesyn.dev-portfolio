@@ -212,5 +212,10 @@ img {
       background: #ccc;
       border-radius: 5px;
     }
+
+    @media (max-width: 991px) {
+      max-height: none;
+      overflow-y: visible;
+    }
   }
 }
