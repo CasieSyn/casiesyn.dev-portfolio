@@ -226,16 +226,16 @@ export const homePageData: HomePageData = {
       {
         thumbUrl: '/images/Touch Point Massage.png',
         title: 'TouchPoint Massage',
-        subTitle: 'Massage & Wellness • Australia • In Development',
+        subTitle: 'Massage & Wellness • Australia • Live',
         details: {
           title: 'Wellness Website - TouchPoint Massage',
           description:
-            '<strong>Client:</strong> Massage therapy business in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• Service offerings and pricing display<br>• Online booking integration<br>• Therapist profiles and qualifications<br>• Client testimonials section<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and branding<br>• Service page layouts',
+            '<strong>Client:</strong> Massage therapy business in Australia<br><strong>Challenge:</strong> Create a calming online presence to attract wellness clients<br><br><strong>Solution Delivered:</strong><br>• Service offerings and pricing display<br>• Online booking integration<br>• Therapist profiles and qualifications<br>• Client testimonials section<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a professional wellness website that showcases services and enables easy client bookings.',
           type: 'Wellness Website',
           langages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
-          url: '',
+          url: 'touchpointmassage.thefeatherapp.com.au',
         },
       },
     ],
