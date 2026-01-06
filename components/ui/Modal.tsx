@@ -11,7 +11,7 @@ interface ModalProps {
 
 export default function Modal({ modalData }: ModalProps) {
   const { thumbUrl, details } = modalData
-  const { title, description, type, langages, platform, country, url } = details
+  const { title, description, type, languages, platform, country, url } = details
   const [iframeLoaded, setIframeLoaded] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
 
@@ -76,10 +76,10 @@ export default function Modal({ modalData }: ModalProps) {
                     <span>{type}</span>
                   </li>
                 )}
-                {langages && (
+                {languages && (
                   <li className="d-flex">
-                    <span className="col-4 col-lg-3">Langages:</span>
-                    <span>{langages}</span>
+                    <span className="col-4 col-lg-3">Languages:</span>
+                    <span>{languages}</span>
                   </li>
                 )}
                 {platform && (

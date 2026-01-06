@@ -134,6 +134,7 @@ export const homePageData: HomePageData = {
     },
     allProjects: [
       {
+        id: 'carrier-street-chiropractic',
         thumbUrl: '/images/CarrierStreetChiropractic.png',
         title: 'Carrier Street Chiropractic',
         subTitle: 'Healthcare • Australia • Live',
@@ -142,13 +143,14 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Healthcare clinic in Victoria, Australia<br><strong>Challenge:</strong> Create a professional online presence to attract new patients and showcase services<br><br><strong>Solution Delivered:</strong><br>• Built a fully responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages for local search visibility<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and testimonials section for trust building<br><br><strong>Result:</strong> Delivered a professional healthcare website that effectively communicates the clinic\'s 28+ years of expertise.',
           type: 'Client Website',
-          langages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
           url: 'dev.carrierstreetchiro.com.au',
         },
       },
       {
+        id: 'matt-papa-coaching',
         thumbUrl: '/images/MattPapaCoaching.png',
         title: 'Matt Papa Coaching',
         subTitle: 'Fitness • Australia • Live',
@@ -157,13 +159,14 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Personal training business in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to attract coaching clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site showcasing trainer credentials<br>• Built client transformation gallery with before/after showcases<br>• Created tiered pricing pages for different coaching packages<br>• Integrated testimonial sections and call-to-action elements<br><br><strong>Result:</strong> Delivered a professional fitness website designed to convert visitors into coaching clients.',
           type: 'Client Website',
-          langages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
           url: 'mattpapacoaching.com.au',
         },
       },
       {
+        id: 'athru-creative',
         thumbUrl: '/images/Athru Creative.png',
         title: 'Athru Creative',
         subTitle: 'Creative Agency • Australia • In Development',
@@ -172,13 +175,14 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Creative agency in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• Modern creative portfolio showcase<br>• Service offerings and case studies<br>• Client testimonials and brand identity<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and development<br>• Brand-aligned visual elements',
           type: 'Agency Website',
-          langages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
           url: 'athrucreative.com.au',
         },
       },
       {
+        id: 'alpha-rides',
         thumbUrl: '/images/Alpha Rides.png',
         title: 'Alpha Rides',
         subTitle: 'Scooter Rental • Australia • In Development',
@@ -187,13 +191,14 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Scooter rental business in Australia<br><strong>Status:</strong> Ongoing Development (Mockup Phase)<br><br><strong>Features in Development:</strong><br>• Modern booking system for scooter rentals<br>• Fleet management dashboard<br>• User-friendly reservation interface<br>• Mobile-responsive design for on-the-go bookings<br><br><strong>Current Deliverables:</strong><br>• Landing page mockup with brand identity<br>• Responsive layout implementation',
           type: 'Brand Website',
-          langages: 'HTML, Tailwind CSS, JS',
+          languages: 'HTML, Tailwind CSS, JS',
           platform: 'Static Mockup',
           country: 'Australia',
           url: '',
         },
       },
       {
+        id: 'aero-supplements',
         thumbUrl: '/images/Aero.png',
         title: 'Aero',
         subTitle: 'Fitness Supplements • Australia • In Development',
@@ -202,13 +207,14 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• E-commerce platform for supplement sales<br>• Product catalog with categories and filtering<br>• Shopping cart and checkout system<br>• Customer account management<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and branding<br>• Product page layouts',
           type: 'E-Commerce Website',
-          langages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress/WooCommerce',
           country: 'Australia',
           url: '',
         },
       },
       {
+        id: 'miranda-bar',
         thumbUrl: '/images/Miranda Bar.png',
         title: 'Miranda Bar',
         subTitle: 'Nightclub & Bar • Australia • Live',
@@ -217,13 +223,14 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Nightclub and bar in Australia<br><strong>Challenge:</strong> Create a vibrant online presence to attract nightlife customers<br><br><strong>Solution Delivered:</strong><br>• Modern website showcasing venue atmosphere and nightlife vibe<br>• Events calendar and DJ lineup features<br>• VIP booking and table reservations<br>• Gallery showcasing venue photos<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a dynamic nightclub website that captures the venue\'s energy and nightlife experience.',
           type: 'Nightclub Website',
-          langages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
           url: 'mirandabar.thefeatherapp.com.au',
         },
       },
       {
+        id: 'touchpoint-massage',
         thumbUrl: '/images/Touch Point Massage.png',
         title: 'TouchPoint Massage',
         subTitle: 'Massage & Wellness • Australia • Live',
@@ -232,7 +239,7 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Massage therapy business in Australia<br><strong>Challenge:</strong> Create a calming online presence to attract wellness clients<br><br><strong>Solution Delivered:</strong><br>• Service offerings and pricing display<br>• Online booking integration<br>• Therapist profiles and qualifications<br>• Client testimonials section<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a professional wellness website that showcases services and enables easy client bookings.',
           type: 'Wellness Website',
-          langages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
           url: 'touchpointmassage.thefeatherapp.com.au',

@@ -57,38 +57,57 @@ export default function Projects({ data }: ProjectsProps) {
             data-aos-duration="400"
           >
             <Slider {...settings} className="slider-gap-24">
-              {allProjects?.map((item, index) => (
-                <div key={index} className="project-slide">
-                  <div className="project-box">
-                    <div className="project-media">
+              {allProjects?.map((item) => (
+                <div key={item.id} className="project-slide">
+                  <div className="project-card">
+                    <div className="project-card-media">
                       <Image
                         src={item.thumbUrl}
                         alt={item.title}
                         width={400}
-                        height={300}
+                        height={200}
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
-                      <span
-                        className="gallery-link"
-                        onClick={() => handleProjectDetails(item, 'details')}
-                      >
-                        <i>
-                          <Icon icon="bi:plus" />
-                        </i>
-                      </span>
+                      <span className="project-card-badge">{item.details?.platform || 'Web'}</span>
                     </div>
-                    <div className="project-body">
-                      <div className="text">
+                    <div className="project-card-body">
+                      <div className="project-card-header">
                         <h5>{item.title}</h5>
-                        <span>{item.subTitle}</span>
+                        <button
+                          type="button"
+                          className="project-card-link"
+                          onClick={() => handleProjectDetails(item, 'details')}
+                          aria-label={`View details for ${item.title}`}
+                        >
+                          <Icon icon="bi:box-arrow-up-right" />
+                        </button>
                       </div>
-                      <div className="link">
-                        <span
-                          className="p-link"
+                      <p className="project-card-desc">{item.subTitle}</p>
+                      <div className="project-card-tags">
+                        {item.details?.languages?.split(', ').slice(0, 3).map((tech) => (
+                          <span key={tech} className="project-card-tag">
+                            <Icon icon="bi:code-slash" /> {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="project-card-footer">
+                        <button
+                          type="button"
+                          className="project-card-action"
                           onClick={() => handleProjectDetails(item, 'details')}
                         >
-                          <Icon icon="bi:arrow-right" />
-                        </span>
+                          <Icon icon="bi:eye" /> View Details
+                        </button>
+                        {item.details?.url && (
+                          <a
+                            href={item.details.url.startsWith('http') ? item.details.url : `https://${item.details.url}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-card-action"
+                          >
+                            <Icon icon="bi:box-arrow-up-right" /> Live Demo
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -99,11 +118,16 @@ export default function Projects({ data }: ProjectsProps) {
         </div>
       </section>
       {modal && modalData && (
-        <div className="mfp-wrap">
+        <div className="mfp-wrap" role="dialog" aria-modal="true" aria-labelledby="modal-title">
           <div className="mfp-container">
-            <div className="mfp-bg" onClick={() => setModal(!modal)}></div>
+            <button
+              type="button"
+              className="mfp-bg"
+              onClick={() => setModal(false)}
+              aria-label="Close modal"
+            />
             <div className="mfp-content">
-              <button type="button" className="mfp-close" onClick={() => setModal(!modal)}>
+              <button type="button" className="mfp-close" onClick={() => setModal(false)} aria-label="Close">
                 ×
               </button>
               {modalType === 'image' ? (

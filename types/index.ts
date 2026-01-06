@@ -51,13 +51,14 @@ export interface ProjectDetail {
   title: string
   description: string
   type: string
-  langages: string
+  languages: string
   platform: string
   country: string
   url: string
 }
 
 export interface Project {
+  id: string
   thumbUrl: string
   title: string
   subTitle: string

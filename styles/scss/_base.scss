@@ -13,8 +13,15 @@ img {
   max-width: 100%;
 }
 
-* {
-  outline: none !important;
+// Focus styles for accessibility - visible outline on keyboard focus only
+*:focus-visible {
+  outline: 2px solid var(--px-theme);
+  outline-offset: 2px;
+}
+
+// Remove default outline for mouse users
+*:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* ----------------------
@@ -137,11 +144,6 @@ img {
 
 /* Modal
 -------------------------------*/
-.mfp-bg {
-  background: rgba(0, 0, 0, 0.6);
-  opacity: 1;
-  backdrop-filter: saturate(180%) blur(20px);
-}
 .px-modal {
   max-width: 1200px;
   margin: 0 auto;
