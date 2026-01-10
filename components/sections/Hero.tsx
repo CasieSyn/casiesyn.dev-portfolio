@@ -1,9 +1,9 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
-import { TypeAnimation } from 'react-type-animation'
-import { Link as ScrollLink } from 'react-scroll'
+import gsap from 'gsap'
 import SocialBtns from '@/components/ui/SocialBtns'
 import type { HeroData, SocialButton } from '@/types'
 
@@ -15,8 +15,121 @@ interface HeroProps {
 export default function Hero({ data, socialData }: HeroProps) {
   const { imgUrl, name, heading, typingText, description, statusBadge, buttons } = data
 
+  const sectionRef = useRef<HTMLElement>(null)
+  const nameRef = useRef<HTMLHeadingElement>(null)
+  const headlineRef = useRef<HTMLParagraphElement>(null)
+  const roleRef = useRef<HTMLParagraphElement>(null)
+  const descRef = useRef<HTMLParagraphElement>(null)
+  const badgeRef = useRef<HTMLDivElement>(null)
+  const btnBarRef = useRef<HTMLDivElement>(null)
+  const socialRef = useRef<HTMLDivElement>(null)
+  const imageRef = useRef<HTMLDivElement>(null)
+  const glowRef = useRef<HTMLDivElement>(null)
+
+  // Get the role titles from typingText (filter out numbers)
+  const roles = typingText.filter((item): item is string => typeof item === 'string')
+  const currentRoleRef = useRef(0)
+  const roleTextRef = useRef<HTMLSpanElement>(null)
+
+  // Hero entrance animation
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+      // Initial states
+      gsap.set([nameRef.current, headlineRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
+        y: 40,
+        opacity: 0,
+      })
+      gsap.set(imageRef.current, { scale: 0.9, opacity: 0 })
+      gsap.set(glowRef.current, { scale: 0.5, opacity: 0 })
+
+      // Staggered text reveals
+      tl.to(nameRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.2)
+        .to(headlineRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.35)
+        .to(roleRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.5)
+        .to(descRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.65)
+        .to(badgeRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.8)
+        .to(btnBarRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.9)
+        .to(socialRef.current, { y: 0, opacity: 1, duration: 0.6 }, 1.0)
+        // Image and glow
+        .to(glowRef.current, { scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.3)
+        .to(imageRef.current, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.2)' }, 0.5)
+
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  // Role text scramble/cycle animation
+  useEffect(() => {
+    if (!roleTextRef.current || roles.length === 0) return
+
+    const animateRole = () => {
+      const el = roleTextRef.current
+      if (!el) return
+
+      const nextRole = roles[currentRoleRef.current]
+
+      // Animate out
+      gsap.to(el, {
+        opacity: 0,
+        y: -20,
+        duration: 0.3,
+        ease: 'power2.in',
+        onComplete: () => {
+          el.textContent = nextRole
+          // Animate in
+          gsap.fromTo(el,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+          )
+        }
+      })
+
+      currentRoleRef.current = (currentRoleRef.current + 1) % roles.length
+    }
+
+    // Set initial role
+    roleTextRef.current.textContent = roles[0]
+
+    const interval = setInterval(animateRole, 3000)
+    return () => clearInterval(interval)
+  }, [roles])
+
+  // Mouse parallax effect
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!sectionRef.current) return
+
+      const { clientX, clientY } = e
+      const { innerWidth, innerHeight } = window
+
+      const x = (clientX / innerWidth - 0.5) * 2
+      const y = (clientY / innerHeight - 0.5) * 2
+
+      // Parallax for glow rings
+      gsap.to('.glow-ring-1', { x: x * 15, y: y * 15, duration: 0.5, ease: 'power2.out' })
+      gsap.to('.glow-ring-2', { x: x * 25, y: y * 25, duration: 0.5, ease: 'power2.out' })
+      gsap.to('.glow-ring-3', { x: x * 35, y: y * 35, duration: 0.5, ease: 'power2.out' })
+
+      // Subtle parallax for image
+      gsap.to('.hero-image', { x: x * -10, y: y * -10, duration: 0.5, ease: 'power2.out' })
+    }
+
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [])
+
+  const handleScrollTo = (target: string) => {
+    const element = document.querySelector(target)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
-    <section className="home-section" id="home" data-scroll-index={0}>
+    <section className="home-section" id="home" data-scroll-index={0} ref={sectionRef}>
       <div className="container">
         <div className="row align-items-center">
           <div className="col-lg-6">
@@ -24,28 +137,23 @@ export default function Hero({ data, socialData }: HeroProps) {
               {/* SEO H1 - Hidden visually but crawlable by search engines */}
               <h1 className="sr-only">{heading}</h1>
 
-              <h6 data-aos="fade-up" data-aos-duration="400">
+              <h6 ref={nameRef}>
                 <span>{name}</span>
               </h6>
 
-              <p className="hero-headline" aria-hidden="true" data-aos="fade-up" data-aos-duration="400">
+              <p className="hero-headline" aria-hidden="true" ref={headlineRef}>
                 Hire me as
               </p>
-              <p className="hero-typing" aria-hidden="true" data-aos="fade-up" data-aos-duration="400">
-                <TypeAnimation sequence={typingText} speed={1} repeat={Infinity} />
+              <p className="hero-typing" aria-hidden="true" ref={roleRef}>
+                <span ref={roleTextRef} className="role-text">{roles[0]}</span>
               </p>
-              <p
-                className="text"
-                data-aos="fade-up"
-                data-aos-duration="400"
-              >
+              <p className="text" ref={descRef}>
                 {description}
               </p>
               {statusBadge && (
                 <div
                   className="status-badge mb-3"
-                  data-aos="fade-up"
-                  data-aos-duration="400"
+                  ref={badgeRef}
                   style={{
                     display: 'inline-block',
                     padding: '8px 16px',
@@ -62,8 +170,7 @@ export default function Hero({ data, socialData }: HeroProps) {
               )}
               <div
                 className="btn-bar d-flex align-items-sm-center flex-column flex-sm-row flex-wrap gap-2"
-                data-aos="fade-up"
-                data-aos-duration="400"
+                ref={btnBarRef}
               >
                 {buttons &&
                   buttons.map((button, index) =>
@@ -73,6 +180,7 @@ export default function Hero({ data, socialData }: HeroProps) {
                         href={button.url}
                         download
                         className={`px-btn ${button.type === 'secondary' ? 'px-btn-secondary' : ''}`}
+                        data-cursor-text="Download"
                       >
                         <span>{button.text}</span>{' '}
                         <i className="d-flex">
@@ -80,28 +188,21 @@ export default function Hero({ data, socialData }: HeroProps) {
                         </i>
                       </a>
                     ) : (
-                      <ScrollLink
+                      <button
                         key={index}
-                        to={button.url}
-                        spy={true}
-                        smooth={true}
-                        offset={-80}
-                        duration={500}
+                        onClick={() => handleScrollTo(`#${button.url}`)}
                         className={`px-btn ${button.type === 'secondary' ? 'px-btn-secondary' : ''}`}
+                        data-cursor-text="View"
                       >
                         <span>{button.text}</span>{' '}
                         <i className="d-flex">
                           <Icon icon="bi:arrow-right" />
                         </i>
-                      </ScrollLink>
+                      </button>
                     )
                   )}
               </div>
-              <div
-                className="mt-3"
-                data-aos="fade-up"
-                data-aos-duration="400"
-              >
+              <div className="mt-3" ref={socialRef}>
                 <SocialBtns
                   socialBtns={socialData}
                   variant="d-flex justify-content-center justify-content-sm-start"
@@ -110,9 +211,9 @@ export default function Hero({ data, socialData }: HeroProps) {
             </div>
           </div>
           <div className="col-lg-6">
-            <div className="hs-banner">
+            <div className="hs-banner" ref={imageRef}>
               {/* Animated glow effect behind image */}
-              <div className="hero-glow">
+              <div className="hero-glow" ref={glowRef}>
                 <div className="glow-ring glow-ring-1"></div>
                 <div className="glow-ring glow-ring-2"></div>
                 <div className="glow-ring glow-ring-3"></div>

@@ -1,14 +1,46 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Slider from 'react-slick'
 import Image from 'next/image'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { Brand } from '@/types'
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 interface BrandsProps {
   data: Brand[]
 }
 
 export default function Brands({ data }: BrandsProps) {
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        contentRef.current,
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        }
+      )
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
+
   const settings = {
     dots: false,
     arrows: false,
@@ -49,12 +81,8 @@ export default function Brands({ data }: BrandsProps) {
   }
 
   return (
-    <div className="py-4 py-md-5 brand-section gray-bg" style={{ position: 'relative', zIndex: 10 }}>
-      <div
-        className="container"
-        data-aos="fade-up"
-        data-aos-duration="400"
-      >
+    <div className="py-4 py-md-5 brand-section gray-bg" style={{ position: 'relative', zIndex: 10 }} ref={sectionRef}>
+      <div className="container" ref={contentRef}>
         <div className="text-center mb-4">
           <h6
             style={{
@@ -76,7 +104,7 @@ export default function Brands({ data }: BrandsProps) {
           {data.map((item, index) => (
             <div key={index}>
               <div
-                className="pt-3 pb-3 text-center d-flex align-items-center justify-content-center w-100"
+                className="pt-3 pb-3 text-center d-flex align-items-center justify-content-center w-100 brand-item"
                 style={{ height: '80px' }}
               >
                 <Image
@@ -88,20 +116,8 @@ export default function Brands({ data }: BrandsProps) {
                     maxHeight: '60px',
                     width: 'auto',
                     objectFit: 'contain',
-                    filter: 'grayscale(100%)',
-                    opacity: '0.7',
-                    transition: 'all 0.3s ease',
                   }}
-                  onMouseEnter={(e) => {
-                    const target = e.target as HTMLImageElement
-                    target.style.filter = 'grayscale(0%)'
-                    target.style.opacity = '1'
-                  }}
-                  onMouseLeave={(e) => {
-                    const target = e.target as HTMLImageElement
-                    target.style.filter = 'grayscale(100%)'
-                    target.style.opacity = '0.7'
-                  }}
+                  className="brand-icon"
                 />
               </div>
             </div>

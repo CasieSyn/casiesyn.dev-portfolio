@@ -150,8 +150,18 @@ img {
   padding: 30px;
   background-color: var(--px-white);
   position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+
   @include down-lg {
     padding: 18px;
+    max-width: 95vw;
+  }
+
+  @media (max-width: 576px) {
+    padding: 15px;
+    max-width: 100%;
+    border-radius: 8px;
   }
 
   .about-content {
@@ -218,6 +228,46 @@ img {
     @media (max-width: 991px) {
       max-height: none;
       overflow-y: visible;
+    }
+  }
+
+  // Responsive styles for static mockup images
+  .col-lg-7 {
+    @media (max-width: 991px) {
+      margin-bottom: 20px;
+    }
+
+    img.border {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+  }
+
+  // Responsive detail list
+  .about-content {
+    ul {
+      li {
+        @media (max-width: 576px) {
+          flex-direction: column;
+          gap: 4px;
+          padding: 8px 0;
+          border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          span:first-child {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+          }
+        }
+      }
     }
   }
 }

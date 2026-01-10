@@ -55,14 +55,16 @@ export default function Modal({ modalData }: ModalProps) {
                 />
               </div>
             ) : (
-              <Image
-                className="border"
-                src={thumbUrl}
-                alt="Thumbnail"
-                width={600}
-                height={400}
-                style={{ width: '100%', height: 'auto' }}
-              />
+              <div className="mockup-preview-container">
+                <Image
+                  className="border mockup-image"
+                  src={thumbUrl}
+                  alt="Thumbnail"
+                  width={600}
+                  height={400}
+                  style={{ width: '100%', height: 'auto' }}
+                />
+              </div>
             )}
           </div>
           <div className="col-lg-5 pt-4 pt-lg-0">

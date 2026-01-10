@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Space_Grotesk } from 'next/font/google'
-import AOSProvider from '@/components/providers/AOSProvider'
+import AnimationProvider from '@/components/providers/AnimationProvider'
 import JsonLd from '@/components/seo/JsonLd'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'slick-carousel/slick/slick.css'
@@ -117,7 +117,7 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body suppressHydrationWarning>
-        <AOSProvider>{children}</AOSProvider>
+        <AnimationProvider>{children}</AnimationProvider>
       </body>
     </html>
   )

@@ -1,12 +1,18 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Slider from 'react-slick'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Modal from '@/components/ui/Modal'
 import type { ProjectsData, Project } from '@/types'
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 interface ProjectsProps {
   data: ProjectsData
@@ -17,6 +23,32 @@ export default function Projects({ data }: ProjectsProps) {
   const [modalType, setModalType] = useState<'image' | 'details'>('image')
   const [modalData, setModalData] = useState<Project | null>(null)
   const { sectionHeading, allProjects } = data
+
+  const sectionRef = useRef<HTMLElement>(null)
+  const sliderRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Slider reveal
+      gsap.fromTo(
+        sliderRef.current,
+        { y: 50, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+            toggleActions: 'play none none none',
+          },
+        }
+      )
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [])
 
   const handleProjectDetails = (item: Project, itemType: 'image' | 'details') => {
     setModalData(item)
@@ -48,18 +80,14 @@ export default function Projects({ data }: ProjectsProps) {
 
   return (
     <>
-      <section className="project-section section gray-bg" id="project">
+      <section className="project-section section gray-bg" id="project" ref={sectionRef}>
         <div className="container">
           <SectionHeading miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
-          <div
-            className="full-width"
-            data-aos="fade-up"
-            data-aos-duration="400"
-          >
+          <div className="full-width" ref={sliderRef}>
             <Slider {...settings} className="slider-gap-24">
               {allProjects?.map((item) => (
                 <div key={item.id} className="project-slide">
-                  <div className="project-card">
+                  <div className="project-card" data-cursor-text="View">
                     <div className="project-card-media">
                       <Image
                         src={item.thumbUrl}

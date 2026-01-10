@@ -25,7 +25,13 @@
       "Bash(npx tsc:*)",
       "Bash(curl:*)",
       "Bash(timeout /t 10)",
-      "Bash(dir:*)"
+      "Bash(dir:*)",
+      "Bash(del nul)",
+      "Bash(del \"components\\\\ui\\\\ProjectPreview.tsx\")",
+      "Bash(find:*)",
+      "Bash(timeout /t 8)",
+      "WebSearch",
+      "Bash(npx next lint:*)"
     ],
     "deny": [],
     "ask": []

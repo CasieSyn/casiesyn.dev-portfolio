@@ -169,11 +169,11 @@ export const homePageData: HomePageData = {
         id: 'athru-creative',
         thumbUrl: '/images/Athru Creative.png',
         title: 'Athru Creative',
-        subTitle: 'Creative Agency • Australia • In Development',
+        subTitle: 'Creative Agency • Australia • Live',
         details: {
           title: 'Creative Agency Website - Athru Creative',
           description:
-            '<strong>Client:</strong> Creative agency in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• Modern creative portfolio showcase<br>• Service offerings and case studies<br>• Client testimonials and brand identity<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and development<br>• Brand-aligned visual elements',
+            '<strong>Client:</strong> Creative agency in Australia<br><strong>Challenge:</strong> Create a modern creative portfolio website to showcase agency services and attract clients<br><br><strong>Solution Delivered:</strong><br>• Modern creative portfolio showcase<br>• Service offerings and case studies<br>• Client testimonials and brand identity<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a professional agency website with brand-aligned visual elements.',
           type: 'Agency Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
@@ -217,7 +217,7 @@ export const homePageData: HomePageData = {
         id: 'miranda-bar',
         thumbUrl: '/images/Miranda Bar.png',
         title: 'Miranda Bar',
-        subTitle: 'Nightclub & Bar • Australia • Live',
+        subTitle: 'Nightclub & Bar • Australia • Staging Phase',
         details: {
           title: 'Nightclub Website - Miranda Bar',
           description:
@@ -233,7 +233,7 @@ export const homePageData: HomePageData = {
         id: 'touchpoint-massage',
         thumbUrl: '/images/Touch Point Massage.png',
         title: 'TouchPoint Massage',
-        subTitle: 'Massage & Wellness • Australia • Live',
+        subTitle: 'Massage & Wellness • Australia • Staging Phase',
         details: {
           title: 'Wellness Website - TouchPoint Massage',
           description:
