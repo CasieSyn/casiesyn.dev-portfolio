@@ -110,12 +110,12 @@ export const homePageData: HomePageData = {
     funfacts: [
       {
         title: 'Client Projects Delivered',
-        number: 2,
-        showPlus: true,
+        number: 7,
+        showPlus: false,
       },
       {
         title: 'Years of Coding Experience',
-        number: 3,
+        number: 1,
         showPlus: true,
       },
       {
@@ -256,39 +256,39 @@ export const homePageData: HomePageData = {
   },
   service: {
     sectionHeading: {
-      miniTitle: 'SERVICES',
-      title: 'Web Development <span>Services</span> I Provide',
+      miniTitle: 'What I Deliver',
+      title: 'SOLUTIONS THAT <span>DRIVE RESULTS</span>',
     },
     allService: [
       {
         imgUrl: '/images/service-01.jpg',
-        title: 'WordPress Development',
+        title: 'WordPress Solutions',
         subTitle:
-          'Custom WordPress websites with responsive design, plugin customization, and theme development tailored to your business needs.',
+          'High-converting websites built to grow your business. From sleek landing pages to full-featured platforms — delivered fast, built to last.',
         icon: 'bi:wordpress',
         ratings: 5,
       },
       {
         imgUrl: '/images/service-02.jpg',
-        title: 'Full Stack Development',
+        title: 'Custom Web Apps',
         subTitle:
-          'End-to-end web application development using PHP, JavaScript, React, Next.js, and MySQL for robust, scalable solutions.',
+          'Scalable applications engineered for performance. React, Next.js, PHP — the right stack for your unique requirements.',
         icon: 'bi:code-square',
         ratings: 5,
       },
       {
         imgUrl: '/images/service-03.jpg',
-        title: 'Technical SEO',
+        title: 'Speed & SEO',
         subTitle:
-          'Optimize your website for search engines with technical SEO implementation, schema markup, and performance optimization.',
+          'Faster load times. Higher rankings. More traffic. Technical optimization that puts you ahead of the competition.',
         icon: 'bi:speedometer2',
         ratings: 5,
       },
       {
         imgUrl: '/images/service-04.jpg',
-        title: 'Website Maintenance',
+        title: 'Ongoing Support',
         subTitle:
-          'Ongoing website support including updates, security monitoring, backups, and performance optimization to keep your site running smoothly.',
+          'Your site, always secure and up-to-date. Proactive maintenance so you can focus on what matters — running your business.',
         icon: 'bi:tools',
         ratings: 5,
       },
@@ -307,7 +307,7 @@ export const homePageData: HomePageData = {
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Delivered 2+ live client websites for Australian businesses (healthcare, fitness industries)<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Collaborated with cross-functional teams to translate business requirements into technical solutions<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL',
+          '• Delivered 7 client websites for Australian businesses across healthcare, fitness, creative agency, nightlife, wellness, and e-commerce industries<br>• Live Projects: Carrier Street Chiropractic, Matt Papa Coaching, Athru Creative<br>• Staging/Development: Miranda Bar, TouchPoint Massage, Alpha Rides, Aero Supplements<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
       },
       {
         designation: 'BAU Unit Manager',
