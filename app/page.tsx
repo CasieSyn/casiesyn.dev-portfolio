@@ -10,6 +10,7 @@ import Projects from '@/components/sections/Projects'
 // import Certificates from '@/components/sections/Certificates'
 import Service from '@/components/sections/Service'
 import Experience from '@/components/sections/Experience'
+import Education from '@/components/sections/Education'
 import Testimonial from '@/components/sections/Testimonial'
 import Contact from '@/components/sections/Contact'
 
@@ -24,6 +25,7 @@ export default function Home() {
     // certificates,
     service,
     experience,
+    education,
     testimonial,
     contact,
   } = homePageData
@@ -34,12 +36,13 @@ export default function Home() {
       <main>
         <Hero data={hero} socialData={socialBtns} />
         <Brands data={brands} />
-        <About data={about} />
+        <About data={about} techCount={brands.length} />
         <PersonalProjects data={personalProjects} />
         <Projects data={projects} />
         {/* <Certificates data={certificates} /> */}
         <Service data={service} />
         <Experience data={experience} />
+        <Education data={education} />
         <Testimonial data={testimonial} />
         <Contact data={contact} socialData={socialBtns} />
       </main>

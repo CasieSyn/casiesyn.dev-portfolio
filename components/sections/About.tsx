@@ -5,19 +5,23 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import parser from 'html-react-parser'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { AboutData } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface AboutProps {
   data: AboutData
+  techCount?: number
 }
 
-export default function About({ data }: AboutProps) {
+export default function About({ data, techCount }: AboutProps) {
   const { imgSrc, miniTitle, title, description, funfacts, btnText, btnUrl } = data
+
+  // Make tech count dynamic if provided
+  const dynamicFunfacts = funfacts.map((item) => {
+    if (item.title === 'Technologies Used' && techCount) {
+      return { ...item, number: techCount }
+    }
+    return item
+  })
 
   const sectionRef = useRef<HTMLElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
@@ -144,18 +148,18 @@ export default function About({ data }: AboutProps) {
   return (
     <section className="about-section section" id="about" ref={sectionRef}>
       <div className="container">
-        <div className="effect-1">
+        <div className="effect-1" aria-hidden="true">
           <Image
             src="/images/effect-1.svg"
-            alt="Shape"
+            alt=""
             width={200}
             height={200}
           />
         </div>
-        <div className="effect-2">
+        <div className="effect-2" aria-hidden="true">
           <Image
             src="/images/effect-2.svg"
-            alt="Shape"
+            alt=""
             width={200}
             height={200}
           />
@@ -185,7 +189,7 @@ export default function About({ data }: AboutProps) {
               </div>
               <p>{description}</p>
               <div className="review-box" ref={statsRef}>
-                {funfacts?.map((item, index) => (
+                {dynamicFunfacts?.map((item, index) => (
                   <div className="r-box" key={index}>
                     <h3>
                       {item.number}

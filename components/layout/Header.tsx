@@ -45,80 +45,75 @@ export default function Header() {
             />
           </Link>
         </div>
-        <ul className="main-menu">
-          <li>
-            <ScrollLink
-              to="home"
-              spy={true}
-              smooth={true}
-              offset={-80}
-              duration={500}
-              onClick={() => setMobileToggle(false)}
-            >
-              Home
-            </ScrollLink>
-          </li>
-          <li>
-            <ScrollLink
-              to="about"
-              spy={true}
-              smooth={true}
-              offset={-80}
-              duration={500}
-              onClick={() => setMobileToggle(false)}
-            >
-              About Me
-            </ScrollLink>
-          </li>
-          <li>
-            <ScrollLink
-              to="project"
-              spy={true}
-              smooth={true}
-              offset={-80}
-              duration={500}
-              onClick={() => setMobileToggle(false)}
-            >
-              Projects
-            </ScrollLink>
-          </li>
-          {/* <li>
-            <ScrollLink
-              to="certificates"
-              spy={true}
-              smooth={true}
-              offset={-80}
-              duration={500}
-              onClick={() => setMobileToggle(false)}
-            >
-              Certificates
-            </ScrollLink>
-          </li> */}
-          <li>
-            <ScrollLink
-              to="services"
-              spy={true}
-              smooth={true}
-              offset={-80}
-              duration={500}
-              onClick={() => setMobileToggle(false)}
-            >
-              Services
-            </ScrollLink>
-          </li>
-          <li>
-            <ScrollLink
-              to="contactus"
-              spy={true}
-              smooth={true}
-              offset={-80}
-              duration={500}
-              onClick={() => setMobileToggle(false)}
-            >
-              Contact
-            </ScrollLink>
-          </li>
-        </ul>
+        <nav aria-label="Main navigation">
+          <ul className="main-menu" role="menubar">
+            <li role="none">
+              <ScrollLink
+                to="home"
+                spy={true}
+                smooth={true}
+                offset={-80}
+                duration={500}
+                onClick={() => setMobileToggle(false)}
+                role="menuitem"
+              >
+                Home
+              </ScrollLink>
+            </li>
+            <li role="none">
+              <ScrollLink
+                to="about"
+                spy={true}
+                smooth={true}
+                offset={-80}
+                duration={500}
+                onClick={() => setMobileToggle(false)}
+                role="menuitem"
+              >
+                About Me
+              </ScrollLink>
+            </li>
+            <li role="none">
+              <ScrollLink
+                to="project"
+                spy={true}
+                smooth={true}
+                offset={-80}
+                duration={500}
+                onClick={() => setMobileToggle(false)}
+                role="menuitem"
+              >
+                Projects
+              </ScrollLink>
+            </li>
+            <li role="none">
+              <ScrollLink
+                to="services"
+                spy={true}
+                smooth={true}
+                offset={-80}
+                duration={500}
+                onClick={() => setMobileToggle(false)}
+                role="menuitem"
+              >
+                Services
+              </ScrollLink>
+            </li>
+            <li role="none">
+              <ScrollLink
+                to="contactus"
+                spy={true}
+                smooth={true}
+                offset={-80}
+                duration={500}
+                onClick={() => setMobileToggle(false)}
+                role="menuitem"
+              >
+                Contact
+              </ScrollLink>
+            </li>
+          </ul>
+        </nav>
         <div className="d-flex">
           <ScrollLink
             to="contactus"

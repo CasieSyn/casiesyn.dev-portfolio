@@ -63,7 +63,7 @@ export const metadata: Metadata = {
       'Looking to hire a Software Developer? Casey Sinoy is available for freelance, contract, and full-time remote positions. Specialized in PHP, WordPress, JavaScript, React, and Next.js development.',
     images: [
       {
-        url: '/images/home-banner-full.png',
+        url: '/images/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Casey Sinoy - Hire Software Developer',
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     title: 'Hire Casey Sinoy | Software Developer Available',
     description:
       'PHP Developer, WordPress Expert, Full Stack Developer available for remote work. Open to freelance and full-time opportunities.',
-    images: ['/images/home-banner-full.png'],
+    images: ['/images/og-image.png'],
   },
   robots: {
     index: true,

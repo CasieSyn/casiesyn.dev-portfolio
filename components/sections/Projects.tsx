@@ -5,14 +5,9 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionHeading from '@/components/ui/SectionHeading'
 import Modal from '@/components/ui/Modal'
 import type { ProjectsData, Project } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface ProjectsProps {
   data: ProjectsData
@@ -161,7 +156,7 @@ export default function Projects({ data }: ProjectsProps) {
               {modalType === 'image' ? (
                 <Image
                   src={modalData.thumbUrl}
-                  alt="Thumbnail"
+                  alt={`${modalData.title} project screenshot`}
                   width={800}
                   height={600}
                   style={{ width: '100%', height: 'auto' }}

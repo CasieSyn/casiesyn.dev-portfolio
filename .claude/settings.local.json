@@ -31,7 +31,17 @@
       "Bash(find:*)",
       "Bash(timeout /t 8)",
       "WebSearch",
-      "Bash(npx next lint:*)"
+      "Bash(npx next lint:*)",
+      "Bash(timeout:*)",
+      "WebFetch(domain:sahod-io.vercel.app)",
+      "Bash(ls -la \"E:\\\\Personal Projects\\\\sinoy-react\\\\src\\\\components\\\\sections\"\" 2>&1 || find \"E:Personal Projectssinoy-reactsrccomponents\" -type d -name \"sections \")",
+      "Bash(ping:*)",
+      "Bash(copy \"c:\\\\Users\\\\casey\\\\OneDrive\\\\Pictures\\\\Screenshots\\\\Screenshot 2026-01-12 064207.png\" \"E:\\\\Personal Projects\\\\sinoy-react\\\\public\\\\images\\\\SahodIO.png\")",
+      "Bash(cmd /c copy:*)",
+      "Bash(cmd /c dir \"E:\\\\Personal Projects\\\\sinoy-react\\\\public\\\\images\\\\SahodIO.png\")",
+      "Bash(powershell -Command:*)",
+      "Bash(wc:*)",
+      "Bash(copy \"c:\\\\Users\\\\casey\\\\OneDrive\\\\Pictures\\\\AI Generate\\\\envato-labs-image-edit \\(3\\).png\" \"E:\\\\Personal Projects\\\\sinoy-react\\\\public\\\\images\\\\og-image.png\")"
     ],
     "deny": [],
     "ask": []

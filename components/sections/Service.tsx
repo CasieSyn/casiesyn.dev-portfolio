@@ -3,13 +3,8 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { ServiceData } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface ServiceProps {
   data: ServiceData

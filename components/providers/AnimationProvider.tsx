@@ -5,9 +5,16 @@ import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-// Register GSAP plugins
+// Register GSAP plugins once globally
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
+
+  // Respect user's motion preferences
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (prefersReducedMotion) {
+    gsap.globalTimeline.timeScale(0)
+    gsap.defaults({ duration: 0 })
+  }
 }
 
 interface AnimationContextType {

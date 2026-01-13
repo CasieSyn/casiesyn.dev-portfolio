@@ -4,13 +4,8 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { TestimonialData } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface TestimonialProps {
   data: TestimonialData
@@ -74,15 +69,6 @@ export default function Testimonial({ data }: TestimonialProps) {
             {allTestimonial?.map((item, index) => (
               <div key={index}>
                 <div className="testimonial-box">
-                  <div className="t-user">
-                    <Image
-                      src={item.avatarImg}
-                      alt={item.avatarName}
-                      width={130}
-                      height={130}
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </div>
                   <div className="t-text">{item.reviewText}</div>
                   <div className="t-person">
                     <h6>{item.avatarName}</h6>

@@ -4,12 +4,7 @@ import { useEffect, useRef } from 'react'
 import Slider from 'react-slick'
 import Image from 'next/image'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import type { Brand } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface BrandsProps {
   data: Brand[]
@@ -86,7 +81,7 @@ export default function Brands({ data }: BrandsProps) {
         <div className="text-center mb-4">
           <h6
             style={{
-              color: '#666',
+              color: 'rgba(255, 255, 255, 0.6)',
               fontSize: '14px',
               fontWeight: '600',
               letterSpacing: '2px',
@@ -96,7 +91,7 @@ export default function Brands({ data }: BrandsProps) {
           >
             <span>Technical Skills</span>
           </h6>
-          <h3 style={{ fontSize: '24px', fontWeight: '700', color: '#333' }}>
+          <h3 style={{ fontSize: '24px', fontWeight: '700', color: 'var(--px-white)' }}>
             Technologies & Tools I Work With
           </h3>
         </div>

@@ -151,20 +151,8 @@ export default function Hero({ data, socialData }: HeroProps) {
                 {description}
               </p>
               {statusBadge && (
-                <div
-                  className="status-badge mb-3"
-                  ref={badgeRef}
-                  style={{
-                    display: 'inline-block',
-                    padding: '8px 16px',
-                    backgroundColor: 'rgba(46, 213, 115, 0.1)',
-                    border: '1px solid rgba(46, 213, 115, 0.3)',
-                    borderRadius: '20px',
-                    fontSize: '14px',
-                    fontWeight: '500',
-                    color: '#2ed573',
-                  }}
-                >
+                <div className="hero-status-badge" ref={badgeRef}>
+                  <span className="status-dot"></span>
                   {statusBadge}
                 </div>
               )}

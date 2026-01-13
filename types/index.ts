@@ -134,6 +134,22 @@ export interface ExperienceData {
   allExperience: Experience[]
 }
 
+// Education Types
+export interface Education {
+  degree: string
+  school: string
+  location: string
+  duration: string
+  honors?: string
+  gwa?: string
+  description?: string
+}
+
+export interface EducationData {
+  sectionHeading: SectionHeading
+  allEducation: Education[]
+}
+
 // Testimonial Types
 export interface Testimonial {
   reviewText: string
@@ -182,6 +198,7 @@ export interface HomePageData {
   certificates: CertificatesData
   service: ServiceData
   experience: ExperienceData
+  education: EducationData
   testimonial: TestimonialData
   contact: ContactData
 }

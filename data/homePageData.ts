@@ -4,11 +4,10 @@ export const homePageData: HomePageData = {
   hero: {
     imgUrl: '/images/home-banner-full.png',
     name: 'Casey Sinoy',
-    heading: 'HIRE SOFTWARE DEVELOPER',
-    typingText: ['PHP Developer', 1500, 'WordPress Expert', 1500, 'Full Stack Developer', 1500],
+    heading: 'SOFTWARE DEVELOPER',
+    typingText: ['PHP & WordPress Expert', 1500, 'Full Stack Developer', 1500, 'Available for Freelance', 1500],
     description:
-      'I build high-performance websites that drive business results. With proven experience delivering client projects for Australian businesses and expertise in PHP, WordPress, and modern JavaScript frameworks, I transform ideas into scalable web solutions. Currently managing dual roles while actively seeking new opportunities.',
-    statusBadge: '',
+      'I build high-performance web applications and websites that drive business results. Specializing in React, Next.js, PHP, and WordPress — I transform ideas into scalable digital solutions. Currently employed full-time, but open to freelance projects and contract work on the side.',
     buttons: [
       {
         text: 'Download Resume',
@@ -100,13 +99,21 @@ export const homePageData: HomePageData = {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
       alt: 'Node.js',
     },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+      alt: 'TypeScript',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg',
+      alt: 'Postman',
+    },
   ],
   about: {
     imgSrc: '/images/about-banner.png',
     miniTitle: 'Why Hire Me',
-    title: 'READY TO <span>ADD VALUE</span> TO YOUR TEAM',
+    title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
     description:
-      'As a Cum Laude Computer Science graduate (GWA 1.37), I bring both academic excellence and real-world delivery. I have successfully delivered live client websites for Australian businesses, managing end-to-end development from requirements to deployment. My experience spans PHP/WordPress development, enterprise systems with VB.NET and SQL Server, and modern frameworks like React and Next.js. I thrive in fast-paced environments—currently balancing two professional roles while consistently meeting deadlines. What sets me apart: I do not just write code, I solve business problems.',
+      'Cum Laude Computer Science graduate with hands-on experience building web applications using React, Next.js, and PHP. I have delivered live client websites for Australian businesses and built internal systems using modern tech stacks. My toolkit includes React, Next.js, TypeScript, PHP, WordPress, MySQL, and API integration with Postman. Currently working full-time, I take on freelance and contract projects during my off-hours — delivering quality work without compromising deadlines.',
     funfacts: [
       {
         title: 'Client Projects Delivered',
@@ -317,6 +324,14 @@ export const homePageData: HomePageData = {
         icon: 'bi:tools',
         ratings: 5,
       },
+      {
+        imgUrl: '/images/service-05.jpg',
+        title: 'Digital Transformation',
+        subTitle:
+          'Take your business online. From brick-and-mortar to digital presence — I help you reach more customers and grow beyond physical boundaries.',
+        icon: 'bi:globe',
+        ratings: 5,
+      },
     ],
   },
   experience: {
@@ -363,6 +378,31 @@ export const homePageData: HomePageData = {
       },
     ],
   },
+  education: {
+    sectionHeading: {
+      miniTitle: 'Education',
+      title: 'Academic <span>Background</span>',
+    },
+    allEducation: [
+      {
+        degree: 'Bachelor of Science in Computer Science',
+        school: 'STI College - General Santos Inc.',
+        location: 'J. Catolico Sr. Ave, General Santos City',
+        duration: '2021 - 2025',
+        honors: 'Cum Laude',
+        gwa: '1.37',
+        description: 'Graduated with Latin honors. Best Thesis Nomination for DermoCura - a mobile application for skin diagnosis with appointment system.',
+      },
+      {
+        degree: 'Mobile Application and Web Development',
+        school: 'STI College - General Santos Inc.',
+        location: 'J. Catolico Sr. Ave, General Santos City',
+        duration: '2019 - 2021',
+        honors: 'With Honor',
+        description: 'Senior High School track focused on mobile and web development technologies.',
+      },
+    ],
+  },
   testimonial: {
     sectionHeading: {
       miniTitle: 'Testimonial',
@@ -394,9 +434,9 @@ export const homePageData: HomePageData = {
   },
   contact: {
     sectionHeading: {
-      title: 'Ready to Hire? Let\'s Connect',
+      title: 'Have a Project in Mind?',
       subTitle:
-        'Open to full-time positions, contract work, and freelance projects. Available for remote work globally or on-site in the Philippines. Response within 24 hours guaranteed.',
+        'Open for freelance projects and contract work. I work remotely and can collaborate across time zones. Whether you need a web app, WordPress site, or custom solution — let\'s discuss your project. Response within 24 hours.',
     },
     contactImg: '/images/contact-us.png',
     contactInfo: [

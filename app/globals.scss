@@ -36,3 +36,28 @@ html:not(.aos-animate) [data-aos] {
 [data-aos] {
   transition-duration: 0.4s !important;
 }
+
+/*------------------------------------------------------------------
+Reduced Motion Support
+- Respects user's accessibility preferences
+- Disables all animations when prefers-reduced-motion is enabled
+-------------------------------------------------------------------*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  // Disable specific animated elements
+  .hero-glow,
+  .glow-ring,
+  .effect-1,
+  .effect-2,
+  .hero-status-badge .status-dot {
+    animation: none !important;
+  }
+}

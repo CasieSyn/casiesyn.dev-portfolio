@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
-import parser from 'html-react-parser'
+import { Icon } from '@iconify/react'
 import type { Project } from '@/types'
 
 interface ModalProps {
@@ -10,99 +10,200 @@ interface ModalProps {
 }
 
 export default function Modal({ modalData }: ModalProps) {
-  const { thumbUrl, details } = modalData
-  const { title, description, type, languages, platform, country, url } = details
+  const { thumbUrl, title: projectTitle, subTitle, details } = modalData
+  const { title, description, type, languages, platform, url } = details
   const [iframeLoaded, setIframeLoaded] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 992)
-    }
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
+  const [iframeError, setIframeError] = useState(false)
 
   const fullUrl = url ? (url.startsWith('http') ? url : `https://${url}`) : ''
+  const isLive = subTitle.toLowerCase().includes('live') && fullUrl
+
+  // Parse languages into array for tech tags
+  const techTags = languages ? languages.split(', ').map(lang => lang.trim()) : []
+
+  // Parse description sections
+  const parseDescription = (desc: string) => {
+    // Clean HTML and normalize
+    const cleanDesc = desc
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<strong>/gi, '')
+      .replace(/<\/strong>/gi, '')
+      .replace(/<[^>]*>/g, '')
+
+    let client = ''
+    let challenge = ''
+    let result = ''
+    const features: string[] = []
+
+    // Extract Client
+    const clientMatch = cleanDesc.match(/Client:\s*([^\n]+)/i)
+    if (clientMatch) client = clientMatch[1].trim()
+
+    // Extract Challenge
+    const challengeMatch = cleanDesc.match(/Challenge:\s*([^\n]+)/i)
+    if (challengeMatch) challenge = challengeMatch[1].trim()
+
+    // Extract Result
+    const resultMatch = cleanDesc.match(/Result:\s*([^\n]+)/i)
+    if (resultMatch) result = resultMatch[1].trim()
+
+    // Extract bullet points (features)
+    const bulletMatches = cleanDesc.match(/•\s*([^•\n]+)/g)
+    if (bulletMatches) {
+      bulletMatches.forEach(match => {
+        const cleaned = match.replace(/•\s*/, '').trim()
+        if (cleaned.length > 0 && cleaned.length < 100) {
+          features.push(cleaned)
+        }
+      })
+    }
+
+    // Build overview
+    const overviewParts = []
+    if (client) overviewParts.push(client)
+    if (challenge) overviewParts.push(challenge)
+    const overview = overviewParts.join('. ') || cleanDesc.slice(0, 200)
+
+    return { overview, features, result }
+  }
+
+  const { overview, features, result } = parseDescription(description || '')
 
   return (
-    <div className="px-modal">
-      <div className="single-project-box">
-        <div className="row align-items-start">
-          <div className="col-lg-7">
-            {fullUrl ? (
-              <div className={`live-preview-container ${isMobile ? 'mobile-view' : 'desktop-view'}`}>
-                {!iframeLoaded && (
-                  <div className="iframe-loading">
-                    <Image
-                      className="border"
-                      src={thumbUrl}
-                      alt="Thumbnail"
-                      width={600}
-                      height={400}
-                      style={{ width: '100%', height: 'auto', opacity: 0.5 }}
-                    />
-                    <div className="loading-overlay">Loading live preview...</div>
-                  </div>
-                )}
-                <iframe
-                  src={fullUrl}
-                  title={title}
-                  className="live-preview-iframe"
-                  onLoad={() => setIframeLoaded(true)}
-                  style={{ display: iframeLoaded ? 'block' : 'none' }}
-                />
-              </div>
-            ) : (
-              <div className="mockup-preview-container">
+    <div className="project-modal">
+      {/* Live Preview / Image Section */}
+      <div className="modal-preview">
+        {isLive && !iframeError ? (
+          <div className="preview-iframe-wrapper">
+            {!iframeLoaded && (
+              <div className="preview-loading">
                 <Image
-                  className="border mockup-image"
                   src={thumbUrl}
-                  alt="Thumbnail"
-                  width={600}
-                  height={400}
-                  style={{ width: '100%', height: 'auto' }}
+                  alt={projectTitle}
+                  width={800}
+                  height={450}
+                  className="preview-fallback-img"
                 />
+                <div className="loading-indicator">
+                  <Icon icon="svg-spinners:ring-resize" className="spinner" />
+                  <span>Loading live preview...</span>
+                </div>
               </div>
             )}
+            <iframe
+              src={fullUrl}
+              title={title}
+              className="preview-iframe"
+              onLoad={() => setIframeLoaded(true)}
+              onError={() => setIframeError(true)}
+              style={{ opacity: iframeLoaded ? 1 : 0 }}
+            />
           </div>
-          <div className="col-lg-5 pt-4 pt-lg-0">
-            {title && <h4>{parser(title)}</h4>}
-            {description && <p>{parser(description)}</p>}
-            <div className="about-content">
-              <ul>
-                {type && (
-                  <li className="d-flex">
-                    <span className="col-4 col-lg-3">Type:</span>
-                    <span>{type}</span>
-                  </li>
-                )}
-                {languages && (
-                  <li className="d-flex">
-                    <span className="col-4 col-lg-3">Languages:</span>
-                    <span>{languages}</span>
-                  </li>
-                )}
-                {platform && (
-                  <li className="d-flex">
-                    <span className="col-4 col-lg-3">Platform:</span>
-                    <span>{platform}</span>
-                  </li>
-                )}
-                {country && (
-                  <li className="d-flex">
-                    <span className="col-4 col-lg-3">Country:</span>
-                    <span>{country}</span>
-                  </li>
-                )}
-                {url && (
-                  <li className="d-flex">
-                    <span className="col-4 col-lg-3">Live URL:</span>
-                    <a href={url.startsWith('http') ? url : `https://${url}`} target="_blank" rel="noopener noreferrer">{url}</a>
-                  </li>
-                )}
-              </ul>
+        ) : (
+          <div className="preview-image-wrapper">
+            <Image
+              src={thumbUrl}
+              alt={projectTitle}
+              width={800}
+              height={450}
+              className="preview-img"
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Content Section */}
+      <div className="modal-content-body">
+        {/* Header */}
+        <div className="modal-header-section">
+          <h2 className="modal-title">{title}</h2>
+          {type && <span className="modal-type-badge">{type}</span>}
+        </div>
+
+        {/* Tech Tags */}
+        {techTags.length > 0 && (
+          <div className="modal-tech-tags">
+            {techTags.map((tech, idx) => (
+              <span key={idx} className="tech-tag">{tech}</span>
+            ))}
+          </div>
+        )}
+
+        {/* Two Column Layout */}
+        <div className="modal-columns">
+          {/* Left Column - Overview & Features */}
+          <div className="modal-info-column">
+            {/* Overview */}
+            <div className="modal-section">
+              <h3 className="section-title">
+                <span className="title-accent" />
+                Overview
+              </h3>
+              <p className="section-text">{overview}</p>
+            </div>
+
+            {/* Key Features */}
+            {features.length > 0 && (
+              <div className="modal-section">
+                <h3 className="section-title">
+                  <span className="title-accent" />
+                  Solution Delivered
+                </h3>
+                <div className="features-grid">
+                  {features.map((feature, idx) => (
+                    <div key={idx} className="feature-item">
+                      <Icon icon="bi:check-circle-fill" className="feature-icon" />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Result */}
+            {result && (
+              <div className="modal-section">
+                <h3 className="section-title">
+                  <span className="title-accent" />
+                  Result
+                </h3>
+                <p className="section-text">{result}</p>
+              </div>
+            )}
+
+            {/* Platform & Info */}
+            <div className="modal-meta">
+              {platform && (
+                <div className="meta-item">
+                  <Icon icon="bi:layers" />
+                  <span>{platform}</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column - Actions */}
+          <div className="modal-actions-column">
+            <h3 className="section-title">
+              <span className="title-accent" />
+              Actions
+            </h3>
+            <div className="action-buttons">
+              {fullUrl && (
+                <a
+                  href={fullUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="action-btn primary"
+                >
+                  <Icon icon="bi:box-arrow-up-right" />
+                  Live Demo
+                </a>
+              )}
+              <button type="button" className="action-btn secondary" disabled>
+                <Icon icon="bi:github" />
+                Source Code
+              </button>
             </div>
           </div>
         </div>

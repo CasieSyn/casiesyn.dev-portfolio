@@ -4,13 +4,8 @@ import { useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import parser from 'html-react-parser'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { ExperienceData } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface ExperienceProps {
   data: ExperienceData

@@ -3,15 +3,10 @@
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SocialBtns from '@/components/ui/SocialBtns'
 import ContactInfo from '@/components/ui/ContactInfo'
 import ContactForm from '@/components/ui/ContactForm'
 import type { ContactData, SocialButton } from '@/types'
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 interface ContactProps {
   data: ContactData
@@ -68,7 +63,7 @@ export default function Contact({ data, socialData }: ContactProps) {
   return (
     <section id="contactus" className="section contactus-section" ref={sectionRef}>
       <div className="container">
-        <div className="contactus-box rounded oveflow-hidden gray-bg">
+        <div className="contactus-box rounded overflow-hidden gray-bg">
           <div className="row g-0 p-4 p-lg-5">
             <div className="col-lg-4" />
             <div className="col-lg-8">
@@ -88,7 +83,7 @@ export default function Contact({ data, socialData }: ContactProps) {
               <div className="contact-banner d-none d-lg-block">
                 <Image
                   src={contactImg}
-                  alt="Contact"
+                  alt="Illustration of person working on laptop"
                   width={400}
                   height={400}
                   style={{ width: '100%', height: 'auto' }}
