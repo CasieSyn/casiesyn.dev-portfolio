@@ -70,6 +70,25 @@ export interface ProjectsData {
   allProjects: Project[]
 }
 
+// Personal Project Types
+export interface PersonalProject {
+  id: string
+  thumbUrl: string
+  title: string
+  tagline: string
+  description: string
+  features: string[]
+  techStack: string[]
+  liveUrl: string
+  githubUrl?: string
+  status: 'Live' | 'In Development' | 'Beta'
+}
+
+export interface PersonalProjectsData {
+  sectionHeading: SectionHeading
+  allProjects: PersonalProject[]
+}
+
 // Certificate Types
 export interface Certificate {
   title: string
@@ -158,6 +177,7 @@ export interface HomePageData {
   socialBtns: SocialButton[]
   brands: Brand[]
   about: AboutData
+  personalProjects: PersonalProjectsData
   projects: ProjectsData
   certificates: CertificatesData
   service: ServiceData

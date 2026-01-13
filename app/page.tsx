@@ -5,6 +5,7 @@ import CustomCursor from '@/components/layout/CustomCursor'
 import Hero from '@/components/sections/Hero'
 import Brands from '@/components/sections/Brands'
 import About from '@/components/sections/About'
+import PersonalProjects from '@/components/sections/PersonalProjects'
 import Projects from '@/components/sections/Projects'
 // import Certificates from '@/components/sections/Certificates'
 import Service from '@/components/sections/Service'
@@ -18,6 +19,7 @@ export default function Home() {
     socialBtns,
     brands,
     about,
+    personalProjects,
     projects,
     // certificates,
     service,
@@ -33,6 +35,7 @@ export default function Home() {
         <Hero data={hero} socialData={socialBtns} />
         <Brands data={brands} />
         <About data={about} />
+        <PersonalProjects data={personalProjects} />
         <Projects data={projects} />
         {/* <Certificates data={certificates} /> */}
         <Service data={service} />

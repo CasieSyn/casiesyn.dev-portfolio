@@ -127,6 +127,31 @@ export const homePageData: HomePageData = {
     btnText: 'Let\'s Talk',
     btnUrl: 'contactus',
   },
+  personalProjects: {
+    sectionHeading: {
+      miniTitle: 'Personal Projects',
+      title: 'BUILT WITH <span>PASSION</span>',
+    },
+    allProjects: [
+      {
+        id: 'sahod-io',
+        thumbUrl: '/images/SahodIO.png',
+        title: 'Sahod.io',
+        tagline: 'Philippine Salary Tracker & Budget Planner',
+        description:
+          'A full-stack web application designed for Filipino employees to track their salary, manage mandatory government deductions, and plan their budget effectively using the 50/30/20 rule.',
+        features: [
+          'Track salary with SSS, PhilHealth, Pag-IBIG deductions',
+          'Budget planning using 50/30/20 rule',
+          'User authentication & personalized dashboards',
+          'Mobile-responsive design',
+        ],
+        techStack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Vercel'],
+        liveUrl: 'https://sahod-io.vercel.app',
+        status: 'Live',
+      },
+    ],
+  },
   projects: {
     sectionHeading: {
       miniTitle: 'Live Client Work',
