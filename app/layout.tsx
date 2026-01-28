@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Space_Grotesk } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from '@vercel/analytics/next'
 import AnimationProvider from '@/components/providers/AnimationProvider'
 import JsonLd from '@/components/seo/JsonLd'
 import 'bootstrap/dist/css/bootstrap.min.css'
