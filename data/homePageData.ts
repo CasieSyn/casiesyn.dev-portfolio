@@ -239,8 +239,8 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• E-commerce platform for supplement sales<br>• Product catalog with categories and filtering<br>• Shopping cart and checkout system<br>• Customer account management<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and branding<br>• Product page layouts',
           type: 'E-Commerce Website',
-          languages: 'PHP, HTML, Tailwind CSS, JS',
-          platform: 'WordPress/WooCommerce',
+          languages: 'HTML, Tailwind CSS, JS',
+          platform: 'Static Mockup',
           country: 'Australia',
           url: '',
         },
