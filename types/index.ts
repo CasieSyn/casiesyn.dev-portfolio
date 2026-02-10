@@ -81,7 +81,7 @@ export interface PersonalProject {
   techStack: string[]
   liveUrl: string
   githubUrl?: string
-  status: 'Live' | 'In Development' | 'Beta'
+  status: 'Live' | 'In Development' | 'Beta' | 'Coming Soon'
 }
 
 export interface PersonalProjectsData {

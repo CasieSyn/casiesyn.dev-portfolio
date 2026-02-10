@@ -157,6 +157,40 @@ export const homePageData: HomePageData = {
         liveUrl: 'https://sahod-io.vercel.app',
         status: 'Live',
       },
+      {
+        id: 'eatease',
+        thumbUrl: '/images/EatEase.png',
+        title: 'EatEase',
+        tagline: 'AI-Powered Filipino Meal Planning',
+        description:
+          'A smart meal planning app designed for Filipino households. Scan ingredients using your camera with AI-powered detection, browse Filipino recipes, manage your pantry, generate shopping lists, and plan weekly meals — all in one app. Built as a PWA for a native mobile experience.',
+        features: [
+          'AI-powered ingredient detection via camera (YOLO + Google Vision)',
+          'Filipino recipe browsing with pantry-based recommendations',
+          'Smart pantry management & shopping list generation',
+          'Weekly meal planning with local notification reminders',
+        ],
+        techStack: ['Flutter', 'Dart', 'Python', 'Flask', 'PostgreSQL', 'TensorFlow', 'OpenCV', 'YOLO', 'Google Vision AI', 'REST API'],
+        liveUrl: 'https://casiesyn.github.io/EatEase/',
+        githubUrl: 'https://github.com/CasieSyn/EatEase',
+        status: 'Live',
+      },
+      {
+        id: 'ecj-sinoy-agri-venture',
+        thumbUrl: '',
+        title: 'ECJ Sinoy Agri Venture',
+        tagline: 'Agricultural Business Promotional Website',
+        description:
+          'A promotional website for ECJ Sinoy Agri Venture, showcasing agricultural products and services. Currently in the planning phase with development coming soon.',
+        features: [
+          'Business profile and product showcase',
+          'Contact and inquiry system',
+          'Mobile-responsive promotional design',
+        ],
+        techStack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+        liveUrl: '#',
+        status: 'Coming Soon',
+      },
     ],
   },
   projects: {
