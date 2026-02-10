@@ -82,34 +82,21 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
               <div className="personal-project-card-glow" />
               <div className="personal-project-card-border" />
               <div className="personal-project-card-inner">
-                <div className="personal-project-image">
-                  <div className="image-wrapper">
-                    <Image
-                      src={project.thumbUrl}
-                      alt={project.title}
-                      width={600}
-                      height={400}
-                      className="project-thumb"
-                    />
-                    <div className="status-badge">
-                      <span className="status-dot" />
-                      {project.status}
-                    </div>
-                  </div>
-                </div>
-                <div className="personal-project-content">
-                  <div className="project-header">
-                    <h3 className="project-title">{project.title}</h3>
-                    <p className="project-tagline">{project.tagline}</p>
-                  </div>
-                  <p className="project-description">{project.description}</p>
-                  <div className="project-features">
-                    {project.features.map((feature, idx) => (
-                      <div className="feature-item" key={idx}>
-                        <Icon icon="bi:check-circle-fill" className="feature-icon" />
-                        <span>{feature}</span>
+                <div className="personal-project-left">
+                  <div className="personal-project-image">
+                    <div className="image-wrapper">
+                      <Image
+                        src={project.thumbUrl}
+                        alt={project.title}
+                        width={600}
+                        height={400}
+                        className="project-thumb"
+                      />
+                      <div className="status-badge">
+                        <span className="status-dot" />
+                        {project.status}
                       </div>
-                    ))}
+                    </div>
                   </div>
                   <div className="project-tech">
                     {project.techStack.map((tech, idx) => (
@@ -139,6 +126,21 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                         Source Code
                       </a>
                     )}
+                  </div>
+                </div>
+                <div className="personal-project-content">
+                  <div className="project-header">
+                    <h3 className="project-title">{project.title}</h3>
+                    <p className="project-tagline">{project.tagline}</p>
+                  </div>
+                  <p className="project-description">{project.description}</p>
+                  <div className="project-features">
+                    {project.features.map((feature, idx) => (
+                      <div className="feature-item" key={idx}>
+                        <Icon icon="bi:check-circle-fill" className="feature-icon" />
+                        <span>{feature}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>

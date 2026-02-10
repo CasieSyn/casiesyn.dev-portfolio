@@ -146,12 +146,12 @@ export const homePageData: HomePageData = {
         title: 'Sahod.io',
         tagline: 'Philippine Salary Tracker & Budget Planner',
         description:
-          'A full-stack web application designed for Filipino employees to track their salary, manage mandatory government deductions, and plan their budget effectively using the 50/30/20 rule.',
+          'A free salary tracking app built for Filipino employees. Auto-compute SSS, PhilHealth, and Pag-IBIG deductions, plan budgets with the 50/30/20 rule, and track investments — all in one dashboard.',
         features: [
-          'Track salary with SSS, PhilHealth, Pag-IBIG deductions',
+          'Auto-compute SSS, PhilHealth, Pag-IBIG deductions',
           'Budget planning using 50/30/20 rule',
-          'User authentication & personalized dashboards',
-          'Mobile-responsive design',
+          '13th month projection & analytics dashboard',
+          'Investment tracking & deadline reminders',
         ],
         techStack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Vercel'],
         liveUrl: 'https://sahod-io.vercel.app',
@@ -173,12 +173,12 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Healthcare Website - Carrier Street Chiropractic',
           description:
-            '<strong>Client:</strong> Healthcare clinic in Victoria, Australia<br><strong>Challenge:</strong> Create a professional online presence to attract new patients and showcase services<br><br><strong>Solution Delivered:</strong><br>• Built a fully responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages for local search visibility<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and testimonials section for trust building<br><br><strong>Result:</strong> Delivered a professional healthcare website that effectively communicates the clinic\'s 28+ years of expertise.',
+            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a professional online presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages covering 10+ treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Delivered a professional healthcare website for a clinic with 15+ years of expertise, 2,300+ patients treated, and a 5.0 Google rating.',
           type: 'Client Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
-          url: 'dev.carrierstreetchiro.com.au',
+          url: 'www.carrierstreetchiro.com.au',
         },
       },
       {
@@ -189,7 +189,7 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Fitness Business Website - Matt Papa Coaching',
           description:
-            '<strong>Client:</strong> Personal training business in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to attract coaching clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site showcasing trainer credentials<br>• Built client transformation gallery with before/after showcases<br>• Created tiered pricing pages for different coaching packages<br>• Integrated testimonial sections and call-to-action elements<br><br><strong>Result:</strong> Delivered a professional fitness website designed to convert visitors into coaching clients.',
+            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with real testimonials and measurable results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that effectively converts visitors into coaching clients, showcasing real client transformations like 12kg weight loss results.',
           type: 'Client Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
@@ -203,9 +203,9 @@ export const homePageData: HomePageData = {
         title: 'Athru Creative',
         subTitle: 'Creative Agency • Australia • Live',
         details: {
-          title: 'Creative Agency Website - Athru Creative',
+          title: 'Web Design Agency - athrú Creative',
           description:
-            '<strong>Client:</strong> Creative agency in Australia<br><strong>Challenge:</strong> Create a modern creative portfolio website to showcase agency services and attract clients<br><br><strong>Solution Delivered:</strong><br>• Modern creative portfolio showcase<br>• Service offerings and case studies<br>• Client testimonials and brand identity<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a professional agency website with brand-aligned visual elements.',
+            '<strong>Client:</strong> User-focused web design agency for small businesses in Australia (athrú means "change" in Irish)<br><strong>Challenge:</strong> Build a professional agency website that reflects their design-first philosophy and attracts small business clients<br><br><strong>Solution Delivered:</strong><br>• Built a clean, accessible WordPress site showcasing their 3 service tiers (The Glow Up, The Full Build, The Care Package)<br>• Designed pages highlighting their 6-stage design process from consultation to ongoing support<br>• Implemented SEO basics, fast-loading pages, and mobile-responsive layout<br>• Created clear service breakdowns emphasizing accessibility and user-centered design<br><br><strong>Result:</strong> Delivered a professional agency website that effectively communicates their user-focused approach to web design for small businesses.',
           type: 'Agency Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
@@ -217,12 +217,12 @@ export const homePageData: HomePageData = {
         id: 'alpha-rides',
         thumbUrl: '/images/Alpha Rides.png',
         title: 'Alpha Rides',
-        subTitle: 'Scooter Rental • Australia • In Development',
+        subTitle: 'Scooter Rental • Australia • Mockup Only',
         details: {
           title: 'Scooter Rental Platform - Alpha Rides',
           description:
-            '<strong>Client:</strong> Scooter rental business in Australia<br><strong>Status:</strong> Ongoing Development (Mockup Phase)<br><br><strong>Features in Development:</strong><br>• Modern booking system for scooter rentals<br>• Fleet management dashboard<br>• User-friendly reservation interface<br>• Mobile-responsive design for on-the-go bookings<br><br><strong>Current Deliverables:</strong><br>• Landing page mockup with brand identity<br>• Responsive layout implementation',
-          type: 'Brand Website',
+            '<strong>Client:</strong> Scooter rental business in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• Landing page mockup with brand identity<br>• Modern booking system UI design for scooter rentals<br>• Fleet management dashboard concept<br>• User-friendly reservation interface layout<br>• Mobile-responsive design for on-the-go bookings',
+          type: 'Mockup',
           languages: 'HTML, Tailwind CSS, JS',
           platform: 'Static Mockup',
           country: 'Australia',
@@ -233,12 +233,12 @@ export const homePageData: HomePageData = {
         id: 'aero-supplements',
         thumbUrl: '/images/Aero.png',
         title: 'Aero',
-        subTitle: 'Fitness Supplements • Australia • In Development',
+        subTitle: 'Fitness Supplements • Australia • Mockup Only',
         details: {
           title: 'E-Commerce Website - Aero Supplements',
           description:
-            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Ongoing Development<br><br><strong>Features in Development:</strong><br>• E-commerce platform for supplement sales<br>• Product catalog with categories and filtering<br>• Shopping cart and checkout system<br>• Customer account management<br>• Mobile-responsive design<br><br><strong>Current Deliverables:</strong><br>• Website design and branding<br>• Product page layouts',
-          type: 'E-Commerce Website',
+            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• E-commerce platform UI design for supplement sales<br>• Product catalog with categories and filtering layout<br>• Shopping cart and checkout system concept<br>• Customer account management pages<br>• Mobile-responsive design',
+          type: 'Mockup',
           languages: 'HTML, Tailwind CSS, JS',
           platform: 'Static Mockup',
           country: 'Australia',
@@ -249,12 +249,12 @@ export const homePageData: HomePageData = {
         id: 'miranda-bar',
         thumbUrl: '/images/Miranda Bar.png',
         title: 'Miranda Bar',
-        subTitle: 'Nightclub & Bar • Australia • Staging Phase',
+        subTitle: 'Tequila Bar • Melbourne • Staging Phase',
         details: {
-          title: 'Nightclub Website - Miranda Bar',
+          title: 'Premium Tequila Bar Website - Miranda Bar',
           description:
-            '<strong>Client:</strong> Nightclub and bar in Australia<br><strong>Challenge:</strong> Create a vibrant online presence to attract nightlife customers<br><br><strong>Solution Delivered:</strong><br>• Modern website showcasing venue atmosphere and nightlife vibe<br>• Events calendar and DJ lineup features<br>• VIP booking and table reservations<br>• Gallery showcasing venue photos<br>• Mobile-responsive design<br><br><strong>Result:</strong> Delivered a dynamic nightclub website that captures the venue\'s energy and nightlife experience.',
-          type: 'Nightclub Website',
+            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Currently in staging — delivering a high-energy website for Melbourne\'s hottest tequila bar with seamless event and booking integration.',
+          type: 'Bar & Nightlife Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
