@@ -39,6 +39,14 @@ export function PersonSchema() {
       'Technical SEO',
       'RESTful APIs',
       'Responsive Web Design',
+      'Flutter Development',
+      'Dart',
+      'Python',
+      'Flask',
+      'Computer Vision',
+      'AI Integration',
+      'Mobile App Development',
+      'PostgreSQL',
     ],
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -193,6 +201,179 @@ export function OrganizationSchema() {
   }
 }
 
+export function PersonalProjectsSchema() {
+  return [
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${baseUrl}/#sahod-io`,
+      name: 'Sahod.io',
+      description:
+        'Free Philippine salary tracker and financial dashboard. Auto-computes SSS, PhilHealth, and Pag-IBIG deductions using current government tables. Budget planning with the 50/30/20 rule, 13th month pay projection, and investment tracking.',
+      url: 'https://sahod-io.vercel.app',
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Web',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'PHP',
+      },
+      author: {
+        '@id': `${baseUrl}/#person`,
+      },
+      image: `${baseUrl}/images/SahodIO-featured.png`,
+      keywords:
+        'Philippine salary tracker, SSS calculator, PhilHealth calculator, Pag-IBIG calculator, 13th month pay, budget planner Philippines',
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${baseUrl}/#eatease`,
+      name: 'EatEase',
+      description:
+        'AI-powered meal planning and recipe discovery app. Uses YOLOv8 computer vision to detect ingredients from photos, finds matching recipes, plans weekly meals, and auto-generates shopping lists.',
+      url: 'https://casiesyn.github.io/EatEase/',
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Android, iOS, Web',
+      author: {
+        '@id': `${baseUrl}/#person`,
+      },
+      image: `${baseUrl}/images/EatEase.png`,
+      keywords:
+        'AI meal planner, ingredient detection, YOLOv8 food recognition, recipe finder, meal planning app, Flutter app',
+    },
+  ]
+}
+
+export function ClientProjectsSchema() {
+  return [
+    {
+      '@type': 'CreativeWork',
+      '@id': `${baseUrl}/#carrier-street-chiropractic`,
+      name: 'Carrier Street Chiropractic - Healthcare Website',
+      description:
+        'Professional WordPress website for a family chiropractic practice in Benalla, Victoria, Australia. SEO-optimized service pages, booking integration, and responsive design.',
+      url: 'https://www.carrierstreetchiro.com.au',
+      image: `${baseUrl}/images/CarrierStreetChiropractic.png`,
+      author: { '@id': `${baseUrl}/#person` },
+      genre: 'Healthcare Website',
+      inLanguage: 'en-AU',
+      keywords: 'chiropractic website, healthcare web design, WordPress Australia',
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${baseUrl}/#matt-papa-coaching`,
+      name: 'Matt Papa Coaching - Fitness Business Website',
+      description:
+        'Conversion-focused WordPress website for a certified personal trainer and 2x Pro Natural Bodybuilder in Australia. Client transformation gallery, tiered coaching packages, and lead generation.',
+      url: 'https://mattpapacoaching.com.au',
+      image: `${baseUrl}/images/MattPapaCoaching.png`,
+      author: { '@id': `${baseUrl}/#person` },
+      genre: 'Fitness Business Website',
+      inLanguage: 'en-AU',
+      keywords: 'fitness coaching website, personal trainer website, WordPress Australia',
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${baseUrl}/#athru-creative`,
+      name: 'athrú Creative - Web Design Agency Website',
+      description:
+        'Professional WordPress website for a user-focused web design agency serving small businesses in Australia. Tiered service packages and accessible design.',
+      url: 'https://athrucreative.com.au',
+      image: `${baseUrl}/images/Athru Creative.png`,
+      author: { '@id': `${baseUrl}/#person` },
+      genre: 'Agency Website',
+      inLanguage: 'en-AU',
+      keywords: 'creative agency website, web design agency, WordPress Australia',
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${baseUrl}/#miranda-bar`,
+      name: 'Miranda Bar - Premium Tequila Bar Website',
+      description:
+        'Dynamic WordPress website for a premium tequila bar on Flinders Lane, Melbourne CBD. Events calendar, VIP booth booking, and party package pages.',
+      url: 'https://mirandabar.thefeatherapp.com.au',
+      image: `${baseUrl}/images/Miranda Bar.png`,
+      author: { '@id': `${baseUrl}/#person` },
+      genre: 'Bar & Nightlife Website',
+      inLanguage: 'en-AU',
+      keywords: 'bar website, nightlife website, Melbourne bar, WordPress Australia',
+    },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${baseUrl}/#touchpoint-massage`,
+      name: 'TouchPoint Massage - Wellness Website',
+      description:
+        'Professional wellness website for a massage therapy business in Australia. Service offerings, online booking integration, and therapist profiles.',
+      url: 'https://touchpointmassage.thefeatherapp.com.au',
+      image: `${baseUrl}/images/Touch Point Massage.png`,
+      author: { '@id': `${baseUrl}/#person` },
+      genre: 'Wellness Website',
+      inLanguage: 'en-AU',
+      keywords: 'massage therapy website, wellness website, WordPress Australia',
+    },
+  ]
+}
+
+export function ProjectCollectionSchema() {
+  return {
+    '@type': 'ItemList',
+    '@id': `${baseUrl}/#project-collection`,
+    name: 'Portfolio Projects by Casey Sinoy',
+    description: 'Collection of personal and client web development projects.',
+    numberOfItems: 7,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Sahod.io - Philippine Salary Tracker',
+        url: 'https://sahod-io.vercel.app',
+        item: { '@id': `${baseUrl}/#sahod-io` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'EatEase - AI Meal Planning App',
+        url: 'https://casiesyn.github.io/EatEase/',
+        item: { '@id': `${baseUrl}/#eatease` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Carrier Street Chiropractic',
+        url: 'https://www.carrierstreetchiro.com.au',
+        item: { '@id': `${baseUrl}/#carrier-street-chiropractic` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: 'Matt Papa Coaching',
+        url: 'https://mattpapacoaching.com.au',
+        item: { '@id': `${baseUrl}/#matt-papa-coaching` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 5,
+        name: 'athrú Creative',
+        url: 'https://athrucreative.com.au',
+        item: { '@id': `${baseUrl}/#athru-creative` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 6,
+        name: 'Miranda Bar',
+        url: 'https://mirandabar.thefeatherapp.com.au',
+        item: { '@id': `${baseUrl}/#miranda-bar` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 7,
+        name: 'TouchPoint Massage',
+        url: 'https://touchpointmassage.thefeatherapp.com.au',
+        item: { '@id': `${baseUrl}/#touchpoint-massage` },
+      },
+    ],
+  }
+}
+
 // Combined schema for all structured data
 export function generateJsonLd() {
   return {
@@ -203,6 +384,9 @@ export function generateJsonLd() {
       ProfilePageSchema(),
       BreadcrumbSchema(),
       OrganizationSchema(),
+      ...PersonalProjectsSchema(),
+      ...ClientProjectsSchema(),
+      ProjectCollectionSchema(),
     ],
   }
 }

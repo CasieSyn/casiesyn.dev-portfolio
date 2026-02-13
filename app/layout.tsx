@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | Casey Sinoy',
   },
   description:
-    'Hire Casey Sinoy - Software Developer available for remote work. PHP Developer | WordPress Expert | Full Stack Developer. Computer Science graduate with experience delivering projects for Australian businesses. Open to freelance, contract, and full-time positions.',
+    'Hire Casey Sinoy - Software Developer available for remote work. PHP Developer | WordPress Expert | Flutter & AI Developer. Builder of Sahod.io (Philippine salary tracker) and EatEase (AI-powered meal planner). CS graduate (Cum Laude) with experience delivering websites for Australian businesses. Open to freelance, contract, and full-time positions.',
   keywords: [
     'Hire PHP Developer',
     'Hire WordPress Developer',
@@ -43,6 +43,23 @@ export const metadata: Metadata = {
     'Remote Developer Philippines',
     'Upwork PHP Developer',
     'Contract Web Developer',
+    'Philippine Salary Tracker',
+    'Sahod.io',
+    'SSS PhilHealth Pag-IBIG Calculator',
+    'Filipino Salary App',
+    'AI Meal Planning App',
+    'EatEase',
+    'YOLOv8 Ingredient Detection',
+    'Flutter Developer for Hire',
+    'Dart Developer',
+    'Python Flask Developer',
+    'TypeScript Developer',
+    'Mobile App Developer Philippines',
+    'WordPress Developer Australia',
+    'Healthcare Website Developer',
+    'Fitness Website Developer',
+    'Small Business Website Developer',
+    'Australian Business Web Developer',
   ],
   authors: [{ name: 'Casey Sinoy', url: 'https://www.linkedin.com/in/sinoycs/' }],
   creator: 'Casey Sinoy',
@@ -61,7 +78,7 @@ export const metadata: Metadata = {
     siteName: 'Casey Sinoy - Software Developer Portfolio',
     title: 'Hire Casey Sinoy | PHP & WordPress Developer Available for Remote Work',
     description:
-      'Looking to hire a Software Developer? Casey Sinoy is available for freelance, contract, and full-time remote positions. Specialized in PHP, WordPress, JavaScript, React, and Next.js development.',
+      'Looking to hire a Software Developer? Casey Sinoy builds web apps, WordPress sites, and AI-powered mobile apps. Creator of Sahod.io and EatEase. Specialized in PHP, WordPress, React, Next.js, Flutter, and Python. Available for freelance and remote positions.',
     images: [
       {
         url: '/images/og-image.png',
@@ -78,7 +95,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Hire Casey Sinoy | Software Developer Available',
     description:
-      'PHP Developer, WordPress Expert, Full Stack Developer available for remote work. Open to freelance and full-time opportunities.',
+      'PHP Developer, WordPress Expert, Flutter & AI Developer available for remote work. Creator of Sahod.io and EatEase. Open to freelance and full-time opportunities.',
     images: ['/images/og-image.png'],
   },
   robots: {
