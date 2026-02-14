@@ -229,7 +229,7 @@ export function PersonalProjectsSchema() {
       '@id': `${baseUrl}/#eatease`,
       name: 'EatEase',
       description:
-        'AI-powered meal planning and recipe discovery app. Uses YOLOv8 computer vision to detect ingredients from photos, finds matching recipes, plans weekly meals, and auto-generates shopping lists.',
+        'AI-powered ingredient detection and recipe recommendation app. Uses Google Cloud Vision API with 400+ trained label-to-ingredient mappings to identify ingredients from photos, recommends recipes based on detected and pantry ingredients, and features a self-improving feedback system.',
       url: 'https://casiesyn.github.io/EatEase/',
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'Android, iOS, Web',
@@ -238,7 +238,7 @@ export function PersonalProjectsSchema() {
       },
       image: `${baseUrl}/images/EatEase.png`,
       keywords:
-        'AI meal planner, ingredient detection, YOLOv8 food recognition, recipe finder, meal planning app, Flutter app',
+        'AI ingredient detection, Google Cloud Vision, recipe recommendation, pantry management, Flutter app, ingredient recognition, shopping list generator',
     },
   ]
 }
@@ -331,7 +331,7 @@ export function ProjectCollectionSchema() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'EatEase - AI Meal Planning App',
+        name: 'EatEase - AI Ingredient Detection & Recipe App',
         url: 'https://casiesyn.github.io/EatEase/',
         item: { '@id': `${baseUrl}/#eatease` },
       },

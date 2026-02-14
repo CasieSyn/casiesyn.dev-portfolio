@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | Casey Sinoy',
   },
   description:
-    'Hire Casey Sinoy - Software Developer available for remote work. PHP Developer | WordPress Expert | Flutter & AI Developer. Builder of Sahod.io (Philippine salary tracker) and EatEase (AI-powered meal planner). CS graduate (Cum Laude) with experience delivering websites for Australian businesses. Open to freelance, contract, and full-time positions.',
+    'Hire Casey Sinoy - Software Developer available for remote work. PHP Developer | WordPress Expert | Flutter & AI Developer. Builder of Sahod.io (Philippine salary tracker) and EatEase (AI-powered ingredient detection & recipe recommendation app). CS graduate (Cum Laude) with experience delivering websites for Australian businesses. Open to freelance, contract, and full-time positions.',
   keywords: [
     'Hire PHP Developer',
     'Hire WordPress Developer',
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
     'Sahod.io',
     'SSS PhilHealth Pag-IBIG Calculator',
     'Filipino Salary App',
-    'AI Meal Planning App',
+    'AI Ingredient Detection App',
     'EatEase',
-    'YOLOv8 Ingredient Detection',
+    'Google Cloud Vision Ingredient Detection',
     'Flutter Developer for Hire',
     'Dart Developer',
     'Python Flask Developer',
