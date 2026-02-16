@@ -165,7 +165,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'eatease',
-        thumbUrl: '/images/EatEase.png',
+        thumbUrl: '/images/EatEase-featured.png',
         title: 'EatEase',
         tagline: 'AI-Powered Ingredient Detection & Recipe Recommendation',
         description:
