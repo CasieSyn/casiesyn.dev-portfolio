@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Space_Grotesk } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import AnimationProvider from '@/components/providers/AnimationProvider'
 import JsonLd from '@/components/seo/JsonLd'
 import 'bootstrap/dist/css/bootstrap.min.css'
@@ -137,6 +138,7 @@ export default function RootLayout({
       <body suppressHydrationWarning>
         <AnimationProvider>{children}</AnimationProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
