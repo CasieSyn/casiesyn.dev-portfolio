@@ -11,7 +11,7 @@ interface ModalProps {
 
 export default function Modal({ modalData }: ModalProps) {
   const { thumbUrl, title: projectTitle, subTitle, details } = modalData
-  const { title, description, type, languages, platform, url } = details
+  const { title, description, type, languages, platform, url, challenge, approach, impact, role } = details
   const [iframeLoaded, setIframeLoaded] = useState(false)
   const [iframeError, setIframeError] = useState(false)
 
@@ -131,18 +131,31 @@ export default function Modal({ modalData }: ModalProps) {
 
         {/* Two Column Layout */}
         <div className="modal-columns">
-          {/* Left Column - Overview & Features */}
+          {/* Left Column - Case Study & Features */}
           <div className="modal-info-column">
-            {/* Overview */}
-            <div className="modal-section">
-              <h3 className="section-title">
-                <span className="title-accent" />
-                Overview
-              </h3>
-              <p className="section-text">{overview}</p>
-            </div>
+            {/* The Challenge */}
+            {(challenge || overview) && (
+              <div className="modal-section">
+                <h3 className="section-title">
+                  <span className="title-accent" />
+                  The Challenge
+                </h3>
+                <p className="section-text">{challenge || overview}</p>
+              </div>
+            )}
 
-            {/* Key Features */}
+            {/* My Approach */}
+            {approach && (
+              <div className="modal-section">
+                <h3 className="section-title">
+                  <span className="title-accent" />
+                  My Approach
+                </h3>
+                <p className="section-text">{approach}</p>
+              </div>
+            )}
+
+            {/* Solution Delivered */}
             {features.length > 0 && (
               <div className="modal-section">
                 <h3 className="section-title">
@@ -160,19 +173,25 @@ export default function Modal({ modalData }: ModalProps) {
               </div>
             )}
 
-            {/* Result */}
-            {result && (
+            {/* The Impact */}
+            {(impact || result) && (
               <div className="modal-section">
                 <h3 className="section-title">
                   <span className="title-accent" />
-                  Result
+                  The Impact
                 </h3>
-                <p className="section-text">{result}</p>
+                <p className="section-text">{impact || result}</p>
               </div>
             )}
 
-            {/* Platform & Info */}
+            {/* Platform & Role Info */}
             <div className="modal-meta">
+              {role && (
+                <div className="meta-item">
+                  <Icon icon="bi:person-badge" />
+                  <span>{role}</span>
+                </div>
+              )}
               {platform && (
                 <div className="meta-item">
                   <Icon icon="bi:layers" />

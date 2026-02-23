@@ -13,7 +13,7 @@ interface AboutProps {
 }
 
 export default function About({ data, techCount }: AboutProps) {
-  const { imgSrc, miniTitle, title, description, funfacts, btnText, btnUrl } = data
+  const { imgSrc, miniTitle, title, description, philosophy, funfacts, btnText, btnUrl } = data
 
   // Make tech count dynamic if provided
   const dynamicFunfacts = funfacts.map((item) => {
@@ -188,6 +188,11 @@ export default function About({ data, techCount }: AboutProps) {
                 {title && <h2>{parser(title)}</h2>}
               </div>
               <p>{description}</p>
+              {philosophy && (
+                <p className="about-philosophy">
+                  <em>{philosophy}</em>
+                </p>
+              )}
               <div className="review-box" ref={statsRef}>
                 {dynamicFunfacts?.map((item, index) => (
                   <div className="r-box" key={index}>

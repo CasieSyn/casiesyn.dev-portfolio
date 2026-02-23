@@ -41,6 +41,7 @@ export interface AboutData {
   miniTitle: string
   title: string
   description: string
+  philosophy?: string
   funfacts: FunFact[]
   btnText: string
   btnUrl: string
@@ -55,6 +56,10 @@ export interface ProjectDetail {
   platform: string
   country: string
   url: string
+  challenge?: string
+  approach?: string
+  impact?: string
+  role?: string
 }
 
 export interface Project {
@@ -81,6 +86,9 @@ export interface PersonalProject {
   techStack: string[]
   liveUrl: string
   githubUrl?: string
+  challenge?: string
+  approach?: string
+  impact?: string
   status: 'Live' | 'In Development' | 'Beta' | 'Coming Soon'
 }
 

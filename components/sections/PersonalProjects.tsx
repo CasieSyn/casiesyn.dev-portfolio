@@ -95,7 +95,7 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                                 <span>Preview Coming Soon</span>
                               </div>
                             )}
-                            <div className={`status-badge${project.status === 'Coming Soon' ? ' status-coming-soon' : ''}`}>
+                            <div className={`status-badge${project.status === 'Coming Soon' ? ' status-coming-soon' : project.status === 'In Development' ? ' status-development' : ''}`}>
                               <span className="status-dot" />
                               {project.status}
                             </div>
@@ -207,6 +207,18 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                   </div>
                   <div className="modal-columns">
                     <div className="modal-info-column">
+                      {/* The Challenge */}
+                      {modalData.challenge && (
+                        <div className="modal-section">
+                          <h3 className="section-title">
+                            <span className="title-accent" />
+                            The Challenge
+                          </h3>
+                          <p className="section-text">{modalData.challenge}</p>
+                        </div>
+                      )}
+
+                      {/* Overview */}
                       <div className="modal-section">
                         <h3 className="section-title">
                           <span className="title-accent" />
@@ -214,6 +226,19 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                         </h3>
                         <p className="section-text">{modalData.tagline}. {modalData.description}</p>
                       </div>
+
+                      {/* My Approach */}
+                      {modalData.approach && (
+                        <div className="modal-section">
+                          <h3 className="section-title">
+                            <span className="title-accent" />
+                            My Approach
+                          </h3>
+                          <p className="section-text">{modalData.approach}</p>
+                        </div>
+                      )}
+
+                      {/* Key Features */}
                       <div className="modal-section">
                         <h3 className="section-title">
                           <span className="title-accent" />
@@ -228,6 +253,17 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                           ))}
                         </div>
                       </div>
+
+                      {/* The Impact */}
+                      {modalData.impact && (
+                        <div className="modal-section">
+                          <h3 className="section-title">
+                            <span className="title-accent" />
+                            The Impact
+                          </h3>
+                          <p className="section-text">{modalData.impact}</p>
+                        </div>
+                      )}
                     </div>
                     <div className="modal-actions-column">
                       <h3 className="section-title">

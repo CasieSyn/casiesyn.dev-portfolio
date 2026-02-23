@@ -60,7 +60,7 @@ export default function Experience({ data }: ExperienceProps) {
               scale: 1,
               opacity: 1,
               duration: 0.5,
-              ease: 'back.out(1.7)',
+              ease: 'power3.out',
               scrollTrigger: {
                 trigger: item,
                 start: 'top 85%',
@@ -115,7 +115,7 @@ export default function Experience({ data }: ExperienceProps) {
   }, [])
 
   return (
-    <section className="section gray-bg" id="experience" ref={sectionRef}>
+    <section className="section" id="experience" ref={sectionRef}>
       <div className="container">
         <SectionHeading miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
         <div className="experience-timeline" ref={timelineRef}>

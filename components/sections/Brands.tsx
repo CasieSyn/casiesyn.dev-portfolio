@@ -76,32 +76,18 @@ export default function Brands({ data }: BrandsProps) {
   }
 
   return (
-    <div className="py-4 py-md-5 brand-section gray-bg" style={{ position: 'relative', zIndex: 10 }} ref={sectionRef}>
+    <div className="py-4 py-md-5 brand-section gray-bg" ref={sectionRef}>
       <div className="container" ref={contentRef}>
-        <div className="text-center mb-4">
-          <h6
-            style={{
-              color: 'rgba(255, 255, 255, 0.6)',
-              fontSize: '14px',
-              fontWeight: '600',
-              letterSpacing: '2px',
-              textTransform: 'uppercase',
-              marginBottom: '10px',
-            }}
-          >
+        <div className="brand-heading">
+          <h6>
             <span>Technical Skills</span>
           </h6>
-          <h3 style={{ fontSize: '24px', fontWeight: '700', color: 'var(--px-white)' }}>
-            Technologies & Tools I Work With
-          </h3>
+          <h3>Technologies & Tools I Work With</h3>
         </div>
         <Slider {...settings} className="slider-gap-50">
           {data.map((item, index) => (
             <div key={index}>
-              <div
-                className="pt-3 pb-3 text-center d-flex align-items-center justify-content-center w-100 brand-item"
-                style={{ height: '80px' }}
-              >
+              <div className="brand-item">
                 <Image
                   src={item.src}
                   alt={item.alt}
@@ -114,6 +100,7 @@ export default function Brands({ data }: BrandsProps) {
                   }}
                   className="brand-icon"
                 />
+                <span className="brand-label">{item.alt}</span>
               </div>
             </div>
           ))}

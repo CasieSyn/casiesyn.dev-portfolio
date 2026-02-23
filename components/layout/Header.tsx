@@ -62,6 +62,19 @@ export default function Header() {
             </li>
             <li role="none">
               <ScrollLink
+                to="personal-projects"
+                spy={true}
+                smooth={true}
+                offset={-80}
+                duration={500}
+                onClick={() => setMobileToggle(false)}
+                role="menuitem"
+              >
+                Projects
+              </ScrollLink>
+            </li>
+            <li role="none">
+              <ScrollLink
                 to="about"
                 spy={true}
                 smooth={true}
@@ -71,19 +84,6 @@ export default function Header() {
                 role="menuitem"
               >
                 About Me
-              </ScrollLink>
-            </li>
-            <li role="none">
-              <ScrollLink
-                to="project"
-                spy={true}
-                smooth={true}
-                offset={-80}
-                duration={500}
-                onClick={() => setMobileToggle(false)}
-                role="menuitem"
-              >
-                Projects
               </ScrollLink>
             </li>
             <li role="none">

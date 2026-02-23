@@ -36,14 +36,13 @@ export default function Home() {
       <main>
         <Hero data={hero} socialData={socialBtns} />
         <Brands data={brands} />
-        <About data={about} techCount={brands.length} />
         <PersonalProjects data={personalProjects} />
-        <Projects data={projects} />
-        {/* <Certificates data={certificates} /> */}
-        <Service data={service} />
         <Experience data={experience} />
-        <Education data={education} />
+        <Projects data={projects} />
+        <About data={about} techCount={brands.length} />
         <Testimonial data={testimonial} />
+        <Service data={service} />
+        <Education data={education} />
         <Contact data={contact} socialData={socialBtns} />
       </main>
       <CustomCursor />

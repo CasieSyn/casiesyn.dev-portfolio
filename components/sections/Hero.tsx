@@ -134,17 +134,15 @@ export default function Hero({ data, socialData }: HeroProps) {
         <div className="row align-items-center">
           <div className="col-lg-6">
             <div className="hs-text-box">
-              {/* SEO H1 - Hidden visually but crawlable by search engines */}
-              <h1 className="sr-only">{heading}</h1>
+              <h1 className="sr-only">{name} &mdash; {heading}</h1>
 
-              <h6 ref={nameRef}>
-                <span>{name}</span>
-              </h6>
-
-              <p className="hero-headline" aria-hidden="true" ref={headlineRef}>
-                Hire me as
+              <p className="hero-intro" ref={nameRef}>
+                Hi, I&apos;m
               </p>
-              <p className="hero-typing" aria-hidden="true" ref={roleRef}>
+              <h2 className="hero-name" ref={headlineRef}>
+                {name}
+              </h2>
+              <p className="hero-typing" ref={roleRef}>
                 <span ref={roleTextRef} className="role-text">{roles[0]}</span>
               </p>
               <p className="text" ref={descRef}>
@@ -190,7 +188,7 @@ export default function Hero({ data, socialData }: HeroProps) {
                     )
                   )}
               </div>
-              <div className="mt-3" ref={socialRef}>
+              <div className="mt-4" ref={socialRef}>
                 <SocialBtns
                   socialBtns={socialData}
                   variant="d-flex justify-content-center justify-content-sm-start"
