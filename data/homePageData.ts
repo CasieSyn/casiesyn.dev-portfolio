@@ -119,14 +119,14 @@ export const homePageData: HomePageData = {
     miniTitle: 'Why Hire Me',
     title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
     description:
-      'Cum Laude Computer Science graduate with hands-on experience building web applications using React, Next.js, and PHP. I have delivered live client websites for Australian businesses and built internal systems using modern tech stacks. My toolkit includes React, Next.js, TypeScript, PHP, WordPress, MySQL, and API integration with Postman. Currently working full-time, I take on freelance and contract projects during my off-hours — delivering quality work without compromising deadlines.',
+      'Cum Laude Computer Science graduate with hands-on experience building web applications using React, Next.js, and PHP. I have delivered 3 live client websites and 2 ongoing web developement for Australian businesses and built internal systems using modern tech stacks. My toolkit includes PHP, WordPress, React, Next.js, TypeScript, MySQL, and API integration. Currently working full-time, I take on freelance and contract projects during my off-hours — delivering quality work without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
     funfacts: [
       {
         title: 'Client Projects Delivered',
-        number: 7,
-        showPlus: false,
+        number: 5,
+        showPlus: true,
       },
       {
         title: 'Years of Coding Experience',
@@ -135,7 +135,7 @@ export const homePageData: HomePageData = {
       },
       {
         title: 'Technologies Used',
-        number: 20,
+        number: 8,
         showPlus: true,
       },
     ],
@@ -162,12 +162,12 @@ export const homePageData: HomePageData = {
           'Real-time tracking of actual spending against budgeted amounts',
           'Financial dashboard with net pay summaries, savings rate, and monthly income trends',
           '13th month pay projection based on historical salary data',
-          'Investment portfolio tracking for stocks, crypto, mutual funds, and real estate',
+          'Investment portfolio tracking for stocks, mutual funds, crypto and real estate',
           'Recurring reminders for contribution deadlines, bill payments, and salary dates',
           'Dark mode support with fully mobile-responsive design',
           'Free forever — no premium tiers, no credit card required',
         ],
-        techStack: ['Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Vercel'],
+        techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
         liveUrl: 'https://sahod-io.vercel.app',
         challenge: 'Every payday meant manually computing SSS, PhilHealth, and Pag-IBIG deductions in spreadsheets — formulas broke whenever contribution tables changed, and tracking where money actually went was a mess.',
         approach: 'Built a free, all-in-one salary dashboard that auto-computes government deductions using the latest official tables, tracks every cutoff, and plans budgets with the 50/30/20 rule.',
@@ -198,7 +198,7 @@ export const homePageData: HomePageData = {
         githubUrl: 'https://github.com/CasieSyn/EatEase',
         challenge: '"What do I cook with what I have?" — that question wastes more time, food, and money than most people realize. Started as a class prototype, I decided to build it from scratch into a fully working app.',
         approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, 400+ trained label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
-        impact: 'From school prototype to live cross-platform app with real AI integration — runs on Android, iOS, and Web. Built end-to-end as a solo developer.',
+        impact: 'From school prototype to live cross-platform app with real AI integration — runs on Web Application. Built end-to-end as a solo developer.',
         status: 'Live',
       },
       {
@@ -207,7 +207,7 @@ export const homePageData: HomePageData = {
         title: 'ECJ Sinoy Agri Venture',
         tagline: 'Farm-Fresh Livestock & Fruits, Direct to Your Table',
         description:
-          'A promotional website for ECJ Sinoy Agri Venture, a family-owned agricultural enterprise in Alabel, Sarangani Province. Showcases farm-raised livestock, fresh tropical fruits, and artificial insemination services with direct-from-source pricing. Includes an admin dashboard for managing site content, products, and business information.',
+          'A promotional website for ECJ Sinoy Agri Venture, a family-owned agricultural enterprise in Alegria, Alabel, Sarangani Province. Showcases farm-raised livestock, fresh tropical fruits, and artificial insemination services with direct-from-source pricing. Includes an admin dashboard for managing site content, products, and business information.',
         features: [
           'Product showcase with pricing for livestock and fresh fruits',
           'Admin dashboard for managing site content and products',
@@ -216,12 +216,12 @@ export const homePageData: HomePageData = {
           'Facebook Messenger and phone contact integration',
           'SEO-optimized with Schema.org structured data',
         ],
-        techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'MongoDB', 'NextAuth.js', 'Cloudinary', 'Vercel', 'Framer Motion', 'Lucide'],
+        techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'NextAuth.js', 'Vercel'],
         liveUrl: 'https://ecj-agri-ventures.vercel.app/',
         challenge: 'A family-owned agricultural enterprise in Sarangani Province needed a web presence to sell farm-raised livestock and fresh fruits directly to customers — no middlemen.',
-        approach: 'Building a Next.js site with Prisma/MongoDB admin dashboard, product management, Google Maps integration, SEO with Schema.org structured data, and Messenger/phone contact integration.',
+        approach: 'Building a Next.js site with MongoDB admin dashboard, product management, Google Maps integration, SEO with Schema.org structured data, and Messenger/phone contact integration.',
         impact: 'Live promotional site with full content management system — enabling direct-from-source sales for the local farming community.',
-        status: 'In Development',
+        status: 'Live',
       },
     ],
   },
@@ -239,13 +239,13 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Healthcare Website - Carrier Street Chiropractic',
           description:
-            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a professional online presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages covering 10+ treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Delivered a professional healthcare website for a clinic with 15+ years of expertise, 2,300+ patients treated, and a 5.0 Google rating.',
-          type: 'Client Website',
-          languages: 'PHP, HTML, Tailwind CSS, JS',
+            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a new professional online presence to attract more patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully new look and responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages covering 10+ treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Built a professional chiropractic healthcare website for a trusted clinic with over 15 years of clinical expertise. The site highlights the practice\'s experience through polished visuals, service breakdowns, educational resources, and seamless online booking—helping establish credibility and drive new patient inquiries.',
+          type: 'International Client Website',
+          languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
           country: 'Australia',
           url: 'www.carrierstreetchiro.com.au',
-          challenge: 'A family chiropractic practice with 15+ years of expertise needed a professional web presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology in Benalla, Victoria.',
+          challenge: 'A family chiropractic practice with 15+ years of expertise needed a new professional web presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology in Benalla, Victoria.',
           approach: 'Built a fully responsive WordPress site with custom Tailwind CSS, SEO-optimized service pages covering 10+ treatment areas, intuitive booking integration, and life-stage care pages for babies, pregnancy, aging, and sports.',
           impact: 'Delivered a professional healthcare website for a clinic with 2,300+ patients treated and a 5.0 Google rating — establishing their online credibility in the local market.',
           role: 'Full Stack WordPress Developer',
@@ -261,7 +261,7 @@ export const homePageData: HomePageData = {
           description:
             '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with real testimonials and measurable results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that effectively converts visitors into coaching clients, showcasing real client transformations like 12kg weight loss results.',
           type: 'Client Website',
-          languages: 'PHP, HTML, Tailwind CSS, JS',
+          languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
           country: 'Australia',
           url: 'mattpapacoaching.com.au',
@@ -275,9 +275,9 @@ export const homePageData: HomePageData = {
         id: 'athru-creative',
         thumbUrl: '/images/Athru Creative.png',
         title: 'Athru Creative',
-        subTitle: 'Creative Agency • Australia • Live',
+        subTitle: 'Web Design Agency • Australia • Live',
         details: {
-          title: 'Web Design Agency - athrú Creative',
+          title: 'Athrú Creative',
           description:
             '<strong>Client:</strong> User-focused web design agency for small businesses in Australia (athrú means "change" in Irish)<br><strong>Challenge:</strong> Build a professional agency website that reflects their design-first philosophy and attracts small business clients<br><br><strong>Solution Delivered:</strong><br>• Built a clean, accessible WordPress site showcasing their 3 service tiers (The Glow Up, The Full Build, The Care Package)<br>• Designed pages highlighting their 6-stage design process from consultation to ongoing support<br>• Implemented SEO basics, fast-loading pages, and mobile-responsive layout<br>• Created clear service breakdowns emphasizing accessibility and user-centered design<br><br><strong>Result:</strong> Delivered a professional agency website that effectively communicates their user-focused approach to web design for small businesses.',
           type: 'Agency Website',
@@ -289,44 +289,6 @@ export const homePageData: HomePageData = {
           approach: 'Built a clean, accessible WordPress site showcasing 3 service tiers (The Glow Up, The Full Build, The Care Package) with a 6-stage design process, SEO, and mobile-responsive layout.',
           impact: 'Professional agency website that effectively communicates their user-focused approach to web design for Australian small businesses.',
           role: 'Full Stack WordPress Developer',
-        },
-      },
-      {
-        id: 'alpha-rides',
-        thumbUrl: '/images/Alpha Rides.png',
-        title: 'Alpha Rides',
-        subTitle: 'Scooter Rental • Australia • Mockup Only',
-        details: {
-          title: 'Scooter Rental Platform - Alpha Rides',
-          description:
-            '<strong>Client:</strong> Scooter rental business in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• Landing page mockup with brand identity<br>• Modern booking system UI design for scooter rentals<br>• Fleet management dashboard concept<br>• User-friendly reservation interface layout<br>• Mobile-responsive design for on-the-go bookings',
-          type: 'Mockup',
-          languages: 'HTML, Tailwind CSS, JS',
-          platform: 'Static Mockup',
-          country: 'Australia',
-          url: '',
-          challenge: 'A scooter rental business in Australia needed a modern booking platform to manage fleet rentals and customer reservations.',
-          approach: 'Designed a complete UI mockup including landing page, booking system, fleet management dashboard, and mobile-responsive reservation interface.',
-          role: 'UI/UX Designer',
-        },
-      },
-      {
-        id: 'aero-supplements',
-        thumbUrl: '/images/Aero.png',
-        title: 'Aero',
-        subTitle: 'Fitness Supplements • Australia • Mockup Only',
-        details: {
-          title: 'E-Commerce Website - Aero Supplements',
-          description:
-            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• E-commerce platform UI design for supplement sales<br>• Product catalog with categories and filtering layout<br>• Shopping cart and checkout system concept<br>• Customer account management pages<br>• Mobile-responsive design',
-          type: 'Mockup',
-          languages: 'HTML, Tailwind CSS, JS',
-          platform: 'Static Mockup',
-          country: 'Australia',
-          url: '',
-          challenge: 'A fitness supplement retailer in Australia needed an e-commerce platform to sell supplements online with product catalog and checkout flow.',
-          approach: 'Designed a complete e-commerce UI mockup with product catalog, category filtering, shopping cart, checkout system, and customer account management.',
-          role: 'UI/UX Designer',
         },
       },
       {
@@ -367,6 +329,44 @@ export const homePageData: HomePageData = {
           approach: 'Built a WordPress site with service and pricing display, online booking integration, therapist profiles and qualifications, and client testimonials section.',
           impact: 'Professional wellness website enabling seamless service discovery and client bookings.',
           role: 'Full Stack WordPress Developer',
+        },
+      },
+      {
+        id: 'alpha-rides',
+        thumbUrl: '/images/Alpha Rides.png',
+        title: 'Alpha Rides',
+        subTitle: 'Scooter Rental • Australia • Mockup',
+        details: {
+          title: 'Scooter Rental Platform - Alpha Rides',
+          description:
+            '<strong>Client:</strong> Scooter rental business in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• Landing page mockup with brand identity<br>• Modern booking system UI design for scooter rentals<br>• Fleet management dashboard concept<br>• User-friendly reservation interface layout<br>• Mobile-responsive design for on-the-go bookings',
+          type: 'Mockup',
+          languages: 'HTML, Tailwind CSS, JS',
+          platform: 'Static Mockup',
+          country: 'Australia',
+          url: '',
+          challenge: 'A scooter rental business in Australia needed a modern booking platform to manage fleet rentals and customer reservations.',
+          approach: 'Designed a complete UI mockup including landing page, booking system, fleet management dashboard, and mobile-responsive reservation interface.',
+          role: 'UI/UX Designer',
+        },
+      },
+      {
+        id: 'aero-supplements',
+        thumbUrl: '/images/Aero.png',
+        title: 'Aero',
+        subTitle: 'Fitness Supplements • Australia • Mockup Only',
+        details: {
+          title: 'E-Commerce Website - Aero Supplements',
+          description:
+            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• E-commerce platform UI design for supplement sales<br>• Product catalog with categories and filtering layout<br>• Shopping cart and checkout system concept<br>• Customer account management pages<br>• Mobile-responsive design',
+          type: 'Mockup',
+          languages: 'HTML, Tailwind CSS, JS',
+          platform: 'Static Mockup',
+          country: 'Australia',
+          url: '',
+          challenge: 'A fitness supplement retailer in Australia needed an e-commerce platform to sell supplements online with product catalog and checkout flow.',
+          approach: 'Designed a complete e-commerce UI mockup with product catalog, category filtering, shopping cart, checkout system, and customer account management.',
+          role: 'UI/UX Designer',
         },
       },
     ],
@@ -433,22 +433,22 @@ export const homePageData: HomePageData = {
     },
     allExperience: [
       {
-        designation: 'Software Developer',
-        company: 'SIMPLY EXPANDING | ON-SITE',
-        duration: 'AUG 2024 - PRESENT',
-        jobType: 'Full Time',
-        companyTitle: 'Key Achievements & Responsibilities',
-        companyDescription:
-          '• Delivered 7 client websites for Australian businesses across healthcare, fitness, creative agency, nightlife, wellness, and e-commerce industries<br>• Live Projects: Carrier Street Chiropractic, Matt Papa Coaching, Athru Creative<br>• Staging/Development: Miranda Bar, TouchPoint Massage, Alpha Rides, Aero Supplements<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
-      },
-      {
         designation: 'BAU Unit Manager',
         company: 'FALCON MEDIA AUSTRALIA | REMOTE',
         duration: 'SEP 2024 - PRESENT',
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinate remote team workflows across different time zones<br>• Technologies: WordPress, PHP, HTML, CSS, JavaScript, SEO Tools',
+          '• Sustain high-performance websites for more than 27 Australian businesses in varied industries—including digital services, nightlife & hospitality, travel/cruises, fitness & healthcare, childcare, legal practices, moving & relocation, property management, safety tools, productivity SaaS, professional careers, and home buyer platforms—through regular updates, security monitoring, speed optimizations, content refreshes, and responsive troubleshooting to minimize downtime and maximize client results. Bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinate remote team workflows across different time zones<br>• Technologies: WordPress, PHP, Tailwind CSS, JavaScript, SEO Tools',
+      },
+      {
+        designation: 'Software Developer',
+        company: 'SIMPLY EXPANDING | ON-SITE',
+        duration: 'AUG 2024 - PRESENT',
+        jobType: 'Full Time',
+        companyTitle: 'Key Achievements & Responsibilities',
+        companyDescription:
+          '• Delivered 5+ client websites for Australian businesses across healthcare, fitness, creative agency, nightlife, wellness, and e-commerce industries<br>• Live Projects: Carrier Street Chiropractic, Matt Papa Coaching, Athru Creative<br>• Staging/Development: Miranda Bar, TouchPoint Massage<br>• Mockup: Alpha Rides, Aero Supplements<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
       },
       {
         designation: 'MIS Developer Intern',
