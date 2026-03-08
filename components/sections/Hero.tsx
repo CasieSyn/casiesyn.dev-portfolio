@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
+import Link from 'next/link'
 import gsap from 'gsap'
 import SocialBtns from '@/components/ui/SocialBtns'
 import type { HeroData, SocialButton } from '@/types'
@@ -173,6 +174,18 @@ export default function Hero({ data, socialData }: HeroProps) {
                           <Icon icon="bi:download" />
                         </i>
                       </a>
+                    ) : button.isRoute ? (
+                      <Link
+                        key={index}
+                        href={button.url}
+                        className={`px-btn ${button.type === 'secondary' ? 'px-btn-secondary' : ''}`}
+                        data-cursor-text="View"
+                      >
+                        <span>{button.text}</span>{' '}
+                        <i className="d-flex">
+                          <Icon icon="bi:arrow-right" />
+                        </i>
+                      </Link>
                     ) : (
                       <button
                         key={index}

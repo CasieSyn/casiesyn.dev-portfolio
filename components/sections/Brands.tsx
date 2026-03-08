@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Slider from 'react-slick'
 import Image from 'next/image'
 import gsap from 'gsap'
 import type { Brand } from '@/types'
@@ -36,75 +35,65 @@ export default function Brands({ data }: BrandsProps) {
     return () => ctx.revert()
   }, [])
 
-  const settings = {
-    dots: false,
-    arrows: false,
-    infinite: true,
-    autoplay: true,
-    autoplaySpeed: 2000,
-    speed: 1500,
-    slidesToShow: 6,
-    slidesToScroll: 1,
-    initialSlide: 0,
-    pauseOnHover: true,
-    responsive: [
-      {
-        breakpoint: 1400,
-        settings: {
-          slidesToShow: 4,
-        },
-      },
-      {
-        breakpoint: 1200,
-        settings: {
-          slidesToShow: 3,
-        },
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 2,
-        },
-      },
-    ],
-  }
+  const midpoint = Math.ceil(data.length / 2)
+  const row1 = data.slice(0, midpoint)
+  const row2 = data.slice(midpoint)
 
   return (
     <div className="py-4 py-md-5 brand-section gray-bg" ref={sectionRef}>
-      <div className="container" ref={contentRef}>
-        <div className="brand-heading">
-          <h6>
-            <span>Technical Skills</span>
-          </h6>
-          <h3>Technologies & Tools I Work With</h3>
+      <div ref={contentRef}>
+        <div className="container">
+          <div className="brand-heading">
+            <h6>
+              <span>Technical Skills</span>
+            </h6>
+            <h3>Technologies & Tools I Work With</h3>
+          </div>
         </div>
-        <Slider {...settings} className="slider-gap-50">
-          {data.map((item, index) => (
-            <div key={index}>
-              <div className="brand-item">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={60}
-                  height={60}
-                  style={{
-                    maxHeight: '60px',
-                    width: 'auto',
-                    objectFit: 'contain',
-                  }}
-                  className="brand-icon"
-                />
-                <span className="brand-label">{item.alt}</span>
-              </div>
+        <div className="marquee-wrapper">
+          <div className="marquee-track">
+            <div className="marquee-content">
+              {[...row1, ...row1].map((item, index) => (
+                <div className="brand-item" key={index}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={60}
+                    height={60}
+                    style={{
+                      maxHeight: '60px',
+                      width: 'auto',
+                      objectFit: 'contain',
+                    }}
+                    className="brand-icon"
+                  />
+                  <span className="brand-label">{item.alt}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </Slider>
+          </div>
+          <div className="marquee-track marquee-reverse">
+            <div className="marquee-content">
+              {[...row2, ...row2].map((item, index) => (
+                <div className="brand-item" key={index}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={60}
+                    height={60}
+                    style={{
+                      maxHeight: '60px',
+                      width: 'auto',
+                      objectFit: 'contain',
+                    }}
+                    className="brand-icon"
+                  />
+                  <span className="brand-label">{item.alt}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
-import Slider from 'react-slick'
 import gsap from 'gsap'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { TestimonialData } from '@/types'
@@ -14,12 +13,12 @@ interface TestimonialProps {
 export default function Testimonial({ data }: TestimonialProps) {
   const { sectionHeading, allTestimonial } = data
   const sectionRef = useRef<HTMLElement>(null)
-  const sliderRef = useRef<HTMLDivElement>(null)
+  const marqueeRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        sliderRef.current,
+        marqueeRef.current,
         { y: 40, opacity: 0 },
         {
           y: 0,
@@ -38,17 +37,7 @@ export default function Testimonial({ data }: TestimonialProps) {
     return () => ctx.revert()
   }, [])
 
-  const settings = {
-    dots: true,
-    arrows: false,
-    infinite: true,
-    autoplay: false,
-    autoplaySpeed: 4000,
-    speed: 1000,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    initialSlide: 0,
-  }
+  const items = allTestimonial ?? []
 
   return (
     <section className="section effect-section" ref={sectionRef}>
@@ -64,20 +53,21 @@ export default function Testimonial({ data }: TestimonialProps) {
           title={sectionHeading.title}
           variant="text-center"
         />
-        <div ref={sliderRef}>
-          <Slider {...settings}>
-            {allTestimonial?.map((item, index) => (
-              <div key={index}>
-                <div className="testimonial-box">
-                  <div className="t-text">{item.reviewText}</div>
-                  <div className="t-person">
-                    <h6>{item.avatarName}</h6>
-                    <span>{item.avatarCompany}</span>
-                  </div>
+      </div>
+      <div className="testimonial-marquee-wrapper" ref={marqueeRef}>
+        <div className="testimonial-marquee-track">
+          <div className="testimonial-marquee-content">
+            {[...items, ...items].map((item, index) => (
+              <div className="testimonial-card" key={index}>
+                <div className="testimonial-quote-icon">&ldquo;</div>
+                <div className="t-text">{item.reviewText}</div>
+                <div className="t-person">
+                  <h6>{item.avatarName}</h6>
+                  <span>{item.avatarCompany}</span>
                 </div>
               </div>
             ))}
-          </Slider>
+          </div>
         </div>
       </div>
     </section>

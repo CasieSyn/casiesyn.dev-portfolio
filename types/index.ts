@@ -4,6 +4,7 @@ export interface HeroButton {
   url: string
   type: 'primary' | 'secondary'
   isDownload?: boolean
+  isRoute?: boolean
 }
 
 export interface HeroData {
@@ -95,6 +96,28 @@ export interface PersonalProject {
 export interface PersonalProjectsData {
   sectionHeading: SectionHeading
   allProjects: PersonalProject[]
+}
+
+export type ProjectCategory = 'Side Project' | 'Client Work'
+
+export interface UnifiedProject {
+  id: string
+  thumbUrl: string
+  title: string
+  description: string
+  fullDescription: string
+  category: ProjectCategory
+  techStack: string[]
+  liveUrl: string
+  githubUrl?: string
+  challenge?: string
+  approach?: string
+  impact?: string
+  features: string[]
+  status?: string
+  role?: string
+  platform?: string
+  country?: string
 }
 
 // Certificate Types

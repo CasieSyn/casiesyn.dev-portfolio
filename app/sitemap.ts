@@ -1,7 +1,26 @@
 import type { MetadataRoute } from 'next'
+import { homePageData } from '@/data/homePageData'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
+
+  const personalProjectUrls: MetadataRoute.Sitemap = homePageData.personalProjects.allProjects.map(
+    (project) => ({
+      url: `${baseUrl}/projects/${project.id}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    })
+  )
+
+  const clientProjectUrls: MetadataRoute.Sitemap = homePageData.projects.allProjects.map(
+    (project) => ({
+      url: `${baseUrl}/projects/${project.id}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    })
+  )
 
   return [
     {
@@ -11,34 +30,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${baseUrl}/#about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#personal-projects`,
+      url: `${baseUrl}/projects`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/#project`,
+      url: `${baseUrl}/experience`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/#services`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#contactus`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
       priority: 0.8,
     },
+    ...personalProjectUrls,
+    ...clientProjectUrls,
   ]
 }

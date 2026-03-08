@@ -12,8 +12,9 @@ export const homePageData: HomePageData = {
     buttons: [
       {
         text: 'View My Work',
-        url: 'personal-projects',
+        url: '/projects',
         type: 'primary',
+        isRoute: true,
       },
       {
         text: 'Download Resume',
@@ -308,6 +309,26 @@ export const homePageData: HomePageData = {
           challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences.',
           approach: 'Built a dynamic WordPress site with weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays), VIP booth booking, party packages, and happy hour promotions.',
           impact: 'Currently in staging — delivering a high-energy website with seamless event and booking integration for Melbourne\'s premium tequila bar.',
+          role: 'Full Stack WordPress Developer',
+        },
+      },
+      {
+        id: 'hope-valley-care',
+        thumbUrl: '/images/hopevalleycare.png',
+        title: 'Hope Valley Care',
+        subTitle: 'Healthcare • Australia • Staging Phase',
+        details: {
+          title: 'Nurse-Led Care Website - Hope Valley Care',
+          description:
+            '<strong>Client:</strong> Nurse-led home and community care provider in Perth, Western Australia<br><strong>Challenge:</strong> Redesign their outdated website with a fresh, modern look that better reflects their nurse-led clinical care philosophy and builds trust with prospective clients<br><br><strong>Solution Delivered:</strong><br>• Redesigned the entire website with a modern, calming healthcare-appropriate aesthetic<br>• Built a clean, professional WordPress site reflecting their nurse-led care philosophy<br>• Designed service pages covering how they care, who they support, and their clinical approach<br>• Implemented clear call-to-action elements for care enquiries and phone contact<br>• Created an accessible, mobile-responsive layout with refreshed branding<br>• Integrated contact and enquiry forms for prospective clients and families<br><br><strong>Result:</strong> Currently in staging — delivering a completely redesigned healthcare website that communicates quality doorstep care with clinical expertise.',
+          type: 'Healthcare Website',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress',
+          country: 'Australia',
+          url: 'hopevalleycare.thefeatherapp.com.au',
+          challenge: 'A nurse-led home care provider in Perth needed a complete website redesign — their old site no longer reflected the quality and professionalism of their clinical care services.',
+          approach: 'Redesigned the entire website from scratch with modern branding, service pages covering care methodology and support categories, integrated enquiry forms, and clear CTAs to build trust with prospective clients.',
+          impact: 'Currently in staging — delivering a fully redesigned healthcare website that modernizes the brand and communicates quality doorstep care with clinical expertise.',
           role: 'Full Stack WordPress Developer',
         },
       },
