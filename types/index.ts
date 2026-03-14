@@ -68,6 +68,7 @@ export interface Project {
   thumbUrl: string
   title: string
   subTitle: string
+  status?: 'Live' | 'Staging' | 'Mockup'
   details: ProjectDetail
 }
 
@@ -232,6 +233,29 @@ export interface HomePageData {
   education: EducationData
   testimonial: TestimonialData
   contact: ContactData
+}
+
+// Blog Types
+export interface BlogPost {
+  id: string
+  title: string
+  slug: string
+  excerpt: string
+  coverImage: string
+  date: string
+  readTime: string
+  category: string
+  tags: string[]
+  content: BlogSection[]
+  sourceUrl?: string
+  sourceLabel?: string
+}
+
+export interface BlogSection {
+  type: 'paragraph' | 'heading' | 'quote' | 'list' | 'image'
+  content: string
+  items?: string[]
+  alt?: string
 }
 
 // Form Types

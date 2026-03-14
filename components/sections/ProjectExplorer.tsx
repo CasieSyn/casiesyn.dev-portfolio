@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
 import type { UnifiedProject, ProjectCategory } from '@/types'
@@ -16,6 +16,7 @@ type FilterType = 'all' | ProjectCategory
 export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all')
   const gridRef = useRef<HTMLDivElement>(null)
+  const router = useRouter()
 
   const filteredProjects =
     activeFilter === 'all'
@@ -77,10 +78,18 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
 
         <div className="projects-grid" ref={gridRef}>
           {filteredProjects.map((project) => (
-            <Link
+            <div
               key={project.id}
-              href={`/projects/${project.id}`}
               className="project-grid-card"
+              role="link"
+              tabIndex={0}
+              onClick={() => router.push(`/projects/${project.id}`)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  router.push(`/projects/${project.id}`)
+                }
+              }}
             >
               <div className="project-card-image">
                 {project.thumbUrl ? (
@@ -101,7 +110,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
                 >
                   {project.category}
                 </span>
-                {project.category === 'Side Project' && project.status && (
+                {project.status && (
                   <span className="card-status">
                     <span className="status-dot" />
                     {project.status}
@@ -138,7 +147,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
                   )}
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

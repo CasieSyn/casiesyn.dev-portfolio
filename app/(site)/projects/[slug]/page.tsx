@@ -6,6 +6,8 @@ import { Icon } from '@iconify/react'
 import { homePageData } from '@/data/homePageData'
 import { normalizePersonalProject, normalizeClientProject } from '@/lib/normalizeProjects'
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
+
 interface ProjectPageProps {
   params: Promise<{ slug: string }>
 }
@@ -38,9 +40,35 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     return { title: 'Project Not Found' }
   }
 
+  const projectUrl = `${SITE_URL}/projects/${project.id}`
+  const imageUrl = project.thumbUrl ? `${SITE_URL}${project.thumbUrl}` : `${SITE_URL}/images/og-image.png`
+
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: projectUrl,
+    },
+    openGraph: {
+      title: project.title,
+      description: project.description,
+      url: projectUrl,
+      type: 'article',
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: project.title,
+      description: project.description,
+      images: [imageUrl],
+    },
   }
 }
 
@@ -81,7 +109,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="detail-header">
           <h1>{project.title}</h1>
           <span className="detail-status-badge">
-            {project.category === 'Side Project' ? project.status : 'Client Work'}
+            {project.status || project.category}
           </span>
         </div>
 

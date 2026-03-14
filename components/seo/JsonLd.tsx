@@ -1,3 +1,5 @@
+import { blogPosts } from '@/data/blogData'
+
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
 
 export function PersonSchema() {
@@ -149,26 +151,20 @@ export function BreadcrumbSchema() {
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'About',
-        item: `${baseUrl}/#about`,
+        name: 'Projects',
+        item: `${baseUrl}/projects`,
       },
       {
         '@type': 'ListItem',
         position: 3,
-        name: 'Projects',
-        item: `${baseUrl}/#project`,
+        name: 'Experience',
+        item: `${baseUrl}/experience`,
       },
       {
         '@type': 'ListItem',
         position: 4,
-        name: 'Experience',
-        item: `${baseUrl}/#experience`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 5,
-        name: 'Contact',
-        item: `${baseUrl}/#contactus`,
+        name: 'Blog',
+        item: `${baseUrl}/blog`,
       },
     ],
   }
@@ -374,6 +370,30 @@ export function ProjectCollectionSchema() {
   }
 }
 
+export function BlogPostingsSchema() {
+  return blogPosts.map((post) => ({
+    '@type': 'BlogPosting',
+    '@id': `${baseUrl}/blog/${post.slug}`,
+    headline: post.title,
+    description: post.excerpt,
+    image: post.coverImage ? `${baseUrl}${post.coverImage}` : `${baseUrl}/images/og-image.png`,
+    datePublished: post.date,
+    dateModified: post.date,
+    author: {
+      '@id': `${baseUrl}/#person`,
+    },
+    publisher: {
+      '@id': `${baseUrl}/#person`,
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${baseUrl}/blog/${post.slug}`,
+    },
+    keywords: post.tags.join(', '),
+    inLanguage: 'en-US',
+  }))
+}
+
 // Combined schema for all structured data
 export function generateJsonLd() {
   return {
@@ -387,6 +407,7 @@ export function generateJsonLd() {
       ...PersonalProjectsSchema(),
       ...ClientProjectsSchema(),
       ProjectCollectionSchema(),
+      ...BlogPostingsSchema(),
     ],
   }
 }

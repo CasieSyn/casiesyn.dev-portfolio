@@ -63,6 +63,7 @@ export function normalizeClientProject(p: Project): UnifiedProject {
     approach: details.approach,
     impact: details.impact,
     features: parseFeatures(details.description),
+    status: p.status,
     role: details.role,
     platform: details.platform,
     country: details.country,

@@ -15,12 +15,12 @@ export default function SectionHeading({ miniTitle, title, variant }: SectionHea
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const h6 = headingRef.current?.querySelector('h6')
+      const miniEl = headingRef.current?.querySelector('.mini-title')
       const h2 = headingRef.current?.querySelector('h2')
 
-      if (h6) {
+      if (miniEl) {
         gsap.fromTo(
-          h6,
+          miniEl,
           { x: variant === 'text-center' ? 0 : -30, opacity: 0 },
           {
             x: 0,
@@ -61,9 +61,9 @@ export default function SectionHeading({ miniTitle, title, variant }: SectionHea
 
   return (
     <div className={`section-heading ${variant ? variant : ''}`} ref={headingRef}>
-      <h6>
+      <p className="mini-title">
         <span>{miniTitle}</span>
-      </h6>
+      </p>
       <h2>{parser(title)}</h2>
     </div>
   )

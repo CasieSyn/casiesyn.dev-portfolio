@@ -237,6 +237,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/CarrierStreetChiropractic.png',
         title: 'Carrier Street Chiropractic',
         subTitle: 'Healthcare • Australia • Live',
+        status: 'Live',
         details: {
           title: 'Healthcare Website - Carrier Street Chiropractic',
           description:
@@ -257,6 +258,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/MattPapaCoaching.png',
         title: 'Matt Papa Coaching',
         subTitle: 'Fitness • Australia • Live',
+        status: 'Live',
         details: {
           title: 'Fitness Business Website - Matt Papa Coaching',
           description:
@@ -277,6 +279,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/Athru Creative.png',
         title: 'Athru Creative',
         subTitle: 'Web Design Agency • Australia • Live',
+        status: 'Live',
         details: {
           title: 'Athrú Creative',
           description:
