@@ -4119,6 +4119,11 @@ a {
 /* Blog Table of Contents */
 .blog-toc {
 
+  &.blog-toc--mobile {
+    position: relative;
+    z-index: 1;
+  }
+
   .blog-toc-inner {
     padding: 24px;
     background: rgba($px-theme, 0.04);
@@ -4142,6 +4147,13 @@ a {
     svg {
       font-size: 16px;
       color: $px-theme;
+    }
+
+    .toc-toggle-icon {
+      margin-left: auto;
+      font-size: 14px;
+      color: $px-text;
+      transition: transform 0.2s ease;
     }
   }
 

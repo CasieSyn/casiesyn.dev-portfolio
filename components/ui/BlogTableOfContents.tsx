@@ -12,13 +12,24 @@ interface BlogTableOfContentsProps {
   items: TocItem[]
 }
 
+const MOBILE_BREAKPOINT = 991
+
 export default function BlogTableOfContents({ items }: BlogTableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>('')
   const [stickyTop, setStickyTop] = useState<number | null>(null)
+  const [isMobile, setIsMobile] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const placeholderRef = useRef<HTMLDivElement>(null)
 
   const OFFSET_TOP = 120
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   const update = useCallback(() => {
     // Track active heading
@@ -36,8 +47,11 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
     }
     setActiveId(current)
 
-    // Sticky behavior via JS
-    if (!placeholderRef.current || !navRef.current) return
+    // Sticky behavior via JS — only on desktop
+    if (isMobile || !placeholderRef.current || !navRef.current) {
+      setStickyTop(null)
+      return
+    }
 
     const placeholderTop = placeholderRef.current.getBoundingClientRect().top + window.scrollY
     if (window.scrollY + OFFSET_TOP >= placeholderTop) {
@@ -45,7 +59,7 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
     } else {
       setStickyTop(null)
     }
-  }, [items])
+  }, [items, isMobile])
 
   useEffect(() => {
     window.addEventListener('scroll', update, { passive: true })
@@ -60,6 +74,7 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
       const top = el.offsetTop - OFFSET_TOP
       window.scrollTo({ top, behavior: 'smooth' })
     }
+    if (isMobile) setIsOpen(false)
   }
 
   if (items.length === 0) return null
@@ -71,32 +86,44 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
       <div ref={placeholderRef} style={isFixed ? { height: navRef.current?.offsetHeight } : undefined} />
       <nav
         ref={navRef}
-        className="blog-toc"
+        className={`blog-toc${isMobile ? ' blog-toc--mobile' : ''}`}
         aria-label="Table of contents"
         style={
-          isFixed
+          isFixed && !isMobile
             ? { position: 'fixed', top: `${stickyTop}px`, width: placeholderRef.current?.offsetWidth }
             : undefined
         }
       >
         <div className="blog-toc-inner">
-          <h3 className="blog-toc-title">
+          <h3
+            className="blog-toc-title"
+            onClick={() => isMobile && setIsOpen(!isOpen)}
+            style={isMobile ? { cursor: 'pointer', marginBottom: isOpen ? undefined : 0, paddingBottom: isOpen ? undefined : 0, borderBottom: isOpen ? undefined : 'none' } : undefined}
+          >
             <Icon icon="bi:list-ul" />
             Table of Contents
+            {isMobile && (
+              <Icon
+                icon={isOpen ? 'bi:chevron-up' : 'bi:chevron-down'}
+                className="toc-toggle-icon"
+              />
+            )}
           </h3>
-          <ul className="blog-toc-list">
-            {items.map((item, idx) => (
-              <li
-                key={item.id}
-                className={`blog-toc-item${activeId === item.id ? ' active' : ''}`}
-              >
-                <a href={`#${item.id}`} onClick={(e) => handleClick(e, item.id)}>
-                  <span className="toc-number">{String(idx + 1).padStart(2, '0')}</span>
-                  {item.title}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {(!isMobile || isOpen) && (
+            <ul className="blog-toc-list">
+              {items.map((item, idx) => (
+                <li
+                  key={item.id}
+                  className={`blog-toc-item${activeId === item.id ? ' active' : ''}`}
+                >
+                  <a href={`#${item.id}`} onClick={(e) => handleClick(e, item.id)}>
+                    <span className="toc-number">{String(idx + 1).padStart(2, '0')}</span>
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </nav>
     </>
