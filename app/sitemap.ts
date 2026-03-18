@@ -3,7 +3,7 @@ import { homePageData } from '@/data/homePageData'
 import { blogPosts } from '@/data/blogData'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.dev'
 
   const personalProjectUrls: MetadataRoute.Sitemap = homePageData.personalProjects.allProjects.map(
     (project) => ({

@@ -375,6 +375,25 @@ export const homePageData: HomePageData = {
         },
       },
       {
+        id: 'dazi-scoops',
+        thumbUrl: '/images/dazi-scoops.png',
+        title: 'Dazi Scoops',
+        subTitle: 'Mystery Gift Box • Australia • Mockup',
+        details: {
+          title: 'Single-Page Marketing Site - Dazi Scoops',
+          description:
+            '<strong>Client:</strong> Australian mystery scoop gift box brand — tagline: "A Little Scoop of Happiness."<br><strong>Products:</strong> Bracelet Mystery Scoops, Mini Scoops, Stationery Packs, Plush & Accessories — all in mystery/surprise packaging<br><strong>Status:</strong> Mockup (Freshly started, no prior site)<br><br><strong>Mockup Deliverables:</strong><br>• Single-page marketing site with product showcase and pricing<br>• "How it Works" section guiding customers through the DM-to-order process<br>• New drops gallery featuring 28 product images<br>• Social media integration for Instagram and TikTok DM ordering<br>• Interactive Lucky Charm game section for brand engagement<br>• Gender-neutral pink + green/yellow/orange palette with Gluten display font and Poppins body text',
+          type: 'Mockup',
+          languages: 'HTML5, Tailwind CSS, JavaScript',
+          platform: 'Static Mockup',
+          country: 'Australia',
+          url: '',
+          challenge: 'A brand-new Australian mystery gift box brand with no prior website needed a fun, engaging single-page marketing site to drive DM-to-order sales via Instagram and TikTok — with no live checkout required.',
+          approach: 'Designed a vibrant single-page site with a product showcase, "How it Works" flow, a 28-image new drops gallery, social media CTAs, and an interactive Lucky Charm game — using a gender-neutral pink/green/orange palette with Gluten and Poppins fonts.',
+          role: 'Frontend Developer & UI Designer',
+        },
+      },
+      {
         id: 'aero-supplements',
         thumbUrl: '/images/Aero.png',
         title: 'Aero',
