@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Slider from 'react-slick'
+import 'slick-carousel/slick/slick.css'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { CertificatesData, Certificate } from '@/types'
 

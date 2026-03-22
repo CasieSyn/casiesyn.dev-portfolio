@@ -30,109 +30,68 @@ export default function About({ data, techCount }: AboutProps) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Image parallax and reveal
-      gsap.fromTo(
-        imageRef.current,
-        { x: -50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
+      // Single ScrollTrigger for section entrance (image + text + effects)
+      const entranceTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          toggleActions: 'play none none none',
+        },
+      })
 
-      // Text content reveal
-      gsap.fromTo(
-        textRef.current,
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
+      entranceTl
+        .fromTo(imageRef.current, { x: -50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0)
+        .fromTo(textRef.current, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.1)
+        .fromTo('.effect-1 img, .effect-2 img', { scale: 0, opacity: 0, rotation: -180 }, { scale: 1, opacity: 1, rotation: 0, duration: 1, ease: 'back.out(1.7)', stagger: 0.2 }, 0.2)
 
-      // Stats counter animation with stagger
+      // Single ScrollTrigger for stats area
       if (statsRef.current) {
         const statBoxes = statsRef.current.querySelectorAll('.r-box')
-        gsap.fromTo(
+        const statsTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: statsRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        })
+
+        statsTl.fromTo(
           statBoxes,
           { y: 30, opacity: 0, scale: 0.95 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'back.out(1.5)',
-            scrollTrigger: {
-              trigger: statsRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-          }
+          { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.1, ease: 'back.out(1.5)' },
+          0
         )
 
-        // Animate numbers
-        statBoxes.forEach((box) => {
+        // Number counter animations on the same timeline
+        statBoxes.forEach((box, i) => {
           const numberEl = box.querySelector('h3')
           if (numberEl) {
             const text = numberEl.textContent || ''
             const numberMatch = text.match(/\d+/)
             if (numberMatch) {
               const targetNumber = parseInt(numberMatch[0])
-              gsap.fromTo(
+              let lastValue = -1
+              statsTl.fromTo(
                 { val: 0 },
                 { val: targetNumber },
                 {
                   duration: 1.5,
                   ease: 'power2.out',
-                  scrollTrigger: {
-                    trigger: box,
-                    start: 'top 90%',
-                    toggleActions: 'play none none none',
-                  },
+                  snap: { val: 1 },
                   onUpdate: function () {
                     const current = Math.round(this.targets()[0].val)
-                    numberEl.innerHTML = text.replace(/\d+/, current.toString())
+                    if (current !== lastValue) {
+                      lastValue = current
+                      numberEl.textContent = text.replace(/\d+/, current.toString())
+                    }
                   },
-                }
+                },
+                i * 0.1
               )
             }
           }
         })
       }
-
-      // Decorative effects
-      gsap.fromTo(
-        '.effect-1 img, .effect-2 img',
-        { scale: 0, opacity: 0, rotation: -180 },
-        {
-          scale: 1,
-          opacity: 1,
-          rotation: 0,
-          duration: 1,
-          ease: 'back.out(1.7)',
-          stagger: 0.2,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
     }, sectionRef)
 
     return () => ctx.revert()

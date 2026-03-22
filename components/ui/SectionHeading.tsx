@@ -18,40 +18,30 @@ export default function SectionHeading({ miniTitle, title, variant }: SectionHea
       const miniEl = headingRef.current?.querySelector('.mini-title')
       const h2 = headingRef.current?.querySelector('h2')
 
+      // Single ScrollTrigger for both elements
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: headingRef.current,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+      })
+
       if (miniEl) {
-        gsap.fromTo(
+        tl.fromTo(
           miniEl,
           { x: variant === 'text-center' ? 0 : -30, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.5,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-          }
+          { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+          0
         )
       }
 
       if (h2) {
-        gsap.fromTo(
+        tl.fromTo(
           h2,
           { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            delay: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headingRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-          }
+          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
+          0.1
         )
       }
     }, headingRef)

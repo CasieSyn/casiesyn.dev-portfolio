@@ -10,6 +10,7 @@ interface CursorState {
 }
 
 export default function CustomCursor() {
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
   const cursorRef = useRef<HTMLDivElement>(null)
   const cursorDotRef = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<CursorState>({
@@ -18,10 +19,16 @@ export default function CustomCursor() {
     text: '',
   })
 
+  useEffect(() => {
+    setIsTouchDevice(window.matchMedia('(pointer: coarse)').matches)
+  }, [])
+
   const mousePos = useRef({ x: 0, y: 0 })
   const cursorPos = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
+    if (isTouchDevice) return
+
     const cursor = cursorRef.current
     const cursorDot = cursorDotRef.current
     if (!cursor || !cursorDot) return
@@ -89,7 +96,7 @@ export default function CustomCursor() {
       document.documentElement.removeEventListener('mouseenter', handleMouseEnter)
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
     }
-  }, [])
+  }, [isTouchDevice])
 
   // Animate cursor state changes
   useEffect(() => {
@@ -119,6 +126,8 @@ export default function CustomCursor() {
       })
     }
   }, [state])
+
+  if (isTouchDevice) return null
 
   return (
     <>

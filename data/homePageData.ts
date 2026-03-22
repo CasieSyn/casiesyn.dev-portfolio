@@ -2,7 +2,7 @@ import type { HomePageData } from '@/types'
 
 export const homePageData: HomePageData = {
   hero: {
-    imgUrl: '/images/home-banner-full.png',
+    imgUrl: '/images/home-banner-full.webp',
     name: 'Casey Sinoy',
     heading: 'Full Stack Developer',
     typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Expert', 1500, 'Next.js Developer', 1500],
@@ -564,6 +564,13 @@ export const homePageData: HomePageData = {
         avatarImg: '/images/avatar-3.jpg',
         avatarName: 'Event Coordinator',
         avatarCompany: 'Conference Secretariat Team',
+      },
+      {
+        reviewText:
+          'Casey has been an outstanding addition to Falcon Media from day one. Her growth and development have been truly impressive, and we\'re proud to have her on the team.',
+        avatarImg: '/images/FalconMedia-logo.jpg',
+        avatarName: 'Jake Falcon',
+        avatarCompany: 'CEO & Owner, Falcon Media',
       },
     ],
   },

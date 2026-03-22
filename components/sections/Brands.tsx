@@ -35,6 +35,27 @@ export default function Brands({ data }: BrandsProps) {
     return () => ctx.revert()
   }, [])
 
+  // Pause marquee CSS animations when off-screen to reduce CPU/GPU work
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const marquees = section.querySelectorAll<HTMLElement>('.marquee-content')
+    // Start paused
+    marquees.forEach((el) => { el.style.animationPlayState = 'paused' })
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const state = entry.isIntersecting ? 'running' : 'paused'
+        marquees.forEach((el) => { el.style.animationPlayState = state })
+      },
+      { threshold: 0 }
+    )
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   const midpoint = Math.ceil(data.length / 2)
   const row1 = data.slice(0, midpoint)
   const row2 = data.slice(midpoint)

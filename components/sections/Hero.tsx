@@ -26,40 +26,46 @@ export default function Hero({ data, socialData }: HeroProps) {
   const socialRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
+  const ctxRef = useRef<gsap.Context | null>(null)
 
   // Get the role titles from typingText (filter out numbers)
   const roles = typingText.filter((item): item is string => typeof item === 'string')
   const currentRoleRef = useRef(0)
   const roleTextRef = useRef<HTMLSpanElement>(null)
 
-  // Hero entrance animation
+  // Hero entrance animation (deferred to reduce TBT)
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    // Defer to yield to main thread
+    const timeoutId = setTimeout(() => {
+      const ctx = gsap.context(() => {
+        // Initial hidden states (inside context so they revert on cleanup)
+        gsap.set([nameRef.current, headlineRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
+          y: 40,
+          opacity: 0,
+        })
+        gsap.set(imageRef.current, { scale: 0.9, opacity: 0 })
+        gsap.set(glowRef.current, { scale: 0.5, opacity: 0 })
 
-      // Initial states
-      gsap.set([nameRef.current, headlineRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
-        y: 40,
-        opacity: 0,
-      })
-      gsap.set(imageRef.current, { scale: 0.9, opacity: 0 })
-      gsap.set(glowRef.current, { scale: 0.5, opacity: 0 })
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
-      // Staggered text reveals
-      tl.to(nameRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.2)
-        .to(headlineRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.35)
-        .to(roleRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.5)
-        .to(descRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.65)
-        .to(badgeRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.8)
-        .to(btnBarRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.9)
-        .to(socialRef.current, { y: 0, opacity: 1, duration: 0.6 }, 1.0)
-        // Image and glow
-        .to(glowRef.current, { scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.3)
-        .to(imageRef.current, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.2)' }, 0.5)
+        tl.to(nameRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.2)
+          .to(headlineRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.35)
+          .to(roleRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.5)
+          .to(descRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.65)
+          .to(badgeRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.8)
+          .to(btnBarRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.9)
+          .to(socialRef.current, { y: 0, opacity: 1, duration: 0.6 }, 1.0)
+          .to(glowRef.current, { scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.3)
+          .to(imageRef.current, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.2)' }, 0.5)
+      }, sectionRef)
 
-    }, sectionRef)
+      ctxRef.current = ctx
+    }, 0)
 
-    return () => ctx.revert()
+    return () => {
+      clearTimeout(timeoutId)
+      ctxRef.current?.revert()
+    }
   }, [])
 
   // Role text scramble/cycle animation
@@ -98,8 +104,10 @@ export default function Hero({ data, socialData }: HeroProps) {
     return () => clearInterval(interval)
   }, [roles])
 
-  // Mouse parallax effect
+  // Mouse parallax effect (desktop only)
   useEffect(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) return
+
     const handleMouseMove = (e: MouseEvent) => {
       if (!sectionRef.current) return
 

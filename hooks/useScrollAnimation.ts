@@ -4,9 +4,7 @@ import { useEffect, useRef, RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
-}
+// ScrollTrigger is registered globally in AnimationProvider
 
 interface ScrollRevealOptions {
   y?: number

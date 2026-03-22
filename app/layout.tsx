@@ -4,8 +4,6 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import AnimationProvider from '@/components/providers/AnimationProvider'
 import JsonLd from '@/components/seo/JsonLd'
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'slick-carousel/slick/slick.css'
 import './globals.scss'
 
 const spaceGrotesk = Space_Grotesk({

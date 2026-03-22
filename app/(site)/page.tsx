@@ -1,15 +1,17 @@
+import dynamic from 'next/dynamic'
 import { homePageData } from '@/data/homePageData'
 import Hero from '@/components/sections/Hero'
 import Brands from '@/components/sections/Brands'
 import About from '@/components/sections/About'
 import PersonalProjectsPreview from '@/components/sections/PersonalProjectsPreview'
-import Service from '@/components/sections/Service'
-import Testimonial from '@/components/sections/Testimonial'
-import Contact from '@/components/sections/Contact'
 
-function WaveDivider() {
+const Service = dynamic(() => import('@/components/sections/Service'))
+const Testimonial = dynamic(() => import('@/components/sections/Testimonial'))
+const Contact = dynamic(() => import('@/components/sections/Contact'))
+
+function WaveDivider({ flip }: { flip?: boolean }) {
   return (
-    <div className="wave-divider">
+    <div className="wave-divider" style={flip ? { transform: 'scaleY(-1)' } : undefined}>
       <svg
         viewBox="0 0 1440 100"
         preserveAspectRatio="none"
@@ -41,7 +43,7 @@ export default function Home() {
       <Hero data={hero} socialData={socialBtns} />
       <WaveDivider />
       <Brands data={brands} />
-      <WaveDivider />
+      <WaveDivider flip />
       <PersonalProjectsPreview data={personalProjects} />
       <About data={about} techCount={brands.length} />
       <WaveDivider />

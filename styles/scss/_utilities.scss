@@ -1,0 +1,228 @@
+// Custom Bootstrap replacement utilities
+// Only includes the ~34 Bootstrap classes actually used in this project
+// Replaces the full 228KB bootstrap.min.css
+
+// ============================================
+// Breakpoints
+// ============================================
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+
+// ============================================
+// Container
+// ============================================
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+
+  @media (min-width: $breakpoint-sm) {
+    max-width: 540px;
+  }
+  @media (min-width: $breakpoint-md) {
+    max-width: 720px;
+  }
+  @media (min-width: $breakpoint-lg) {
+    max-width: 960px;
+  }
+  @media (min-width: $breakpoint-xl) {
+    max-width: 1140px;
+  }
+}
+
+// ============================================
+// Grid System
+// ============================================
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+
+  > * {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+// Gutter overrides
+.g-0 {
+  margin-left: 0;
+  margin-right: 0;
+  > * {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.gx-3 {
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+  > * {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+.gy-4 {
+  margin-top: -1.5rem;
+  > * {
+    margin-top: 1.5rem;
+  }
+}
+
+.gy-5 {
+  margin-top: -3rem;
+  > * {
+    margin-top: 3rem;
+  }
+}
+
+// Column classes
+.col-12 { flex: 0 0 auto; width: 100%; }
+
+@media (min-width: $breakpoint-md) {
+  .col-md-6 { flex: 0 0 auto; width: 50%; }
+  .col-md-12 { flex: 0 0 auto; width: 100%; }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .col-lg-4 { flex: 0 0 auto; width: 33.333333%; }
+  .col-lg-6 { flex: 0 0 auto; width: 50%; }
+  .col-lg-8 { flex: 0 0 auto; width: 66.666667%; }
+}
+
+@media (min-width: $breakpoint-xl) {
+  .col-xl-5 { flex: 0 0 auto; width: 41.666667%; }
+}
+
+// ============================================
+// Display Utilities
+// ============================================
+.d-flex { display: flex !important; }
+.d-none { display: none !important; }
+
+@media (min-width: $breakpoint-lg) {
+  .d-lg-block { display: block !important; }
+  .d-lg-none { display: none !important; }
+  .d-lg-inline-flex { display: inline-flex !important; }
+}
+
+// ============================================
+// Flexbox Utilities
+// ============================================
+.align-items-center { align-items: center !important; }
+.justify-content-center { justify-content: center !important; }
+.flex-column { flex-direction: column !important; }
+.flex-wrap { flex-wrap: wrap !important; }
+.flex-row-reverse { flex-direction: row-reverse !important; }
+
+@media (min-width: $breakpoint-sm) {
+  .align-items-sm-center { align-items: center !important; }
+  .justify-content-sm-start { justify-content: flex-start !important; }
+  .flex-sm-row { flex-direction: row !important; }
+}
+
+// ============================================
+// Spacing Utilities
+// ============================================
+.gap-2 { gap: 0.5rem !important; }
+.m-0 { margin: 0 !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+
+// Padding
+.p-4 { padding: 1.5rem !important; }
+
+@media (min-width: $breakpoint-md) {
+  .pe-md-5 { padding-right: 3rem !important; }
+}
+
+@media (min-width: $breakpoint-lg) {
+  .p-lg-5 { padding: 3rem !important; }
+  .px-lg-5 {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+}
+
+// ============================================
+// Width Utilities
+// ============================================
+.w-100 { width: 100% !important; }
+
+// ============================================
+// Text Utilities
+// ============================================
+.text-center { text-align: center !important; }
+
+// ============================================
+// Form Classes
+// ============================================
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: inherit;
+  background-color: transparent;
+  background-clip: padding-box;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  appearance: none;
+  border-radius: 0.375rem;
+  transition: border-color 0.15s ease-in-out;
+
+  &:focus {
+    border-color: var(--px-theme, #6c63ff);
+    outline: 0;
+  }
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    opacity: 1;
+  }
+}
+
+textarea.form-control {
+  min-height: calc(1.5em + 0.75rem + calc(1px * 2));
+}
+
+// ============================================
+// Alert Classes
+// ============================================
+.alert {
+  position: relative;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+}
+
+.alert-success {
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border-color: #badbcc;
+}
+
+.alert-danger {
+  color: #842029;
+  background-color: #f8d7da;
+  border-color: #f5c2c7;
+}
