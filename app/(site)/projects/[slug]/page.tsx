@@ -6,7 +6,7 @@ import { Icon } from '@iconify/react'
 import { homePageData } from '@/data/homePageData'
 import { normalizePersonalProject, normalizeClientProject } from '@/lib/normalizeProjects'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.dev'
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>

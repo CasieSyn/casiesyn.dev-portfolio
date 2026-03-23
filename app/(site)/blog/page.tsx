@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: 'Blog',
   description:
     'Insights, tutorials, and lessons learned from building web applications — by Casey Sinoy.',
+  alternates: {
+    canonical: '/blog',
+  },
 }
 
 function formatDate(dateStr: string) {

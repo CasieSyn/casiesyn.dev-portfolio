@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: 'Experience',
   description:
     'Casey Sinoy\'s professional experience and education — Software Developer, BAU Unit Manager, and Cum Laude CS graduate.',
+  alternates: {
+    canonical: '/experience',
+  },
 }
 
 export default function ExperiencePage() {

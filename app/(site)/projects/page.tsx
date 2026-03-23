@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: 'Projects',
   description:
     'Explore all projects by Casey Sinoy — personal side projects and client work across web development, WordPress, and full-stack applications.',
+  alternates: {
+    canonical: '/projects',
+  },
 }
 
 export default function ProjectsPage() {
