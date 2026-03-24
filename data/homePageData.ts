@@ -220,7 +220,7 @@ export const homePageData: HomePageData = {
           'Admin panel for verification, duplicate detection, user management, and platform-wide stats',
           'Fully mobile-first and free — built entirely on free-tier infrastructure',
         ],
-        techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Leaflet', 'GeoJSON', 'PostgreSQL', 'Vercel'],
+        techStack: ['React 19', 'TypeScript', 'Vite', 'React Router v7', 'Leaflet', 'Supabase', 'Node.js', 'Express', 'PostgreSQL', 'Vercel', 'PWA'],
         liveUrl: 'https://lot-atlas-ph.vercel.app/',
         challenge: 'OFWs and land buyers in the Philippines have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, and no boundary data.',
         approach: 'Built a Leaflet-based map-first marketplace where sellers draw real lot boundaries during listing, buyers browse and inquire anonymously, and an admin panel handles verification and duplicate detection.',

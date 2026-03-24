@@ -196,7 +196,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'The platform runs on Next.js with a Leaflet-based interactive map at its core. Sellers draw lot boundaries directly on the map during listing creation — the boundaries are stored as GeoJSON polygons and rendered as overlays for every buyer browsing the platform. The backend handles seller accounts, inquiry management, and an admin panel for verification workflows and duplicate detection. The next technical frontier is replacing user-drawn boundaries with authoritative cadastral data from Philippine government sources — the kind of ground-truth parcel data that gives buyers real confidence in what they\'re looking at.',
+          'The frontend is React 19 + TypeScript, bundled with Vite and the SWC compiler for fast builds. React Router v7 handles routing, Leaflet + React Leaflet power the map, and Leaflet Draw lets sellers draw lot boundaries directly on the map during listing — stored as GeoJSON polygons and rendered as overlays for every buyer. The backend is a Node.js + Express API with Helmet security headers, gzip compression, and rate limiting, deployed to Vercel as serverless functions. Supabase handles the database (PostgreSQL with Row Level Security), authentication, and direct client-side DB access where appropriate. The app is also a PWA — installable on mobile with offline support via Workbox. The next technical frontier is replacing user-drawn boundaries with authoritative cadastral data from Philippine government sources.',
       },
       {
         type: 'heading',
