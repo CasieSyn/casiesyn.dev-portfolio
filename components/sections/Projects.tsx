@@ -93,6 +93,12 @@ export default function Projects({ data }: ProjectsProps) {
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                       <span className="project-card-badge">{item.details?.platform || 'Web'}</span>
+                      {item.status === 'Live' && (
+                        <div className="status-badge">
+                          <span className="status-dot" />
+                          LIVE
+                        </div>
+                      )}
                     </div>
                     <div className="project-card-body">
                       <div className="project-card-header">

@@ -849,6 +849,35 @@ a {
       box-shadow: 0 4px 12px rgba(var(--px-theme-rgb), 0.3);
       z-index: 2;
     }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #22c55e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+
+      .status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: pulse-status 2s infinite;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+      }
+    }
   }
 
   .project-card-body {
