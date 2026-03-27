@@ -1,6 +1,6 @@
 import { blogPosts } from '@/data/blogData'
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://casiesyn-dev-portfolio.vercel.app'
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.dev'
 
 export function PersonSchema() {
   return {

@@ -4,11 +4,12 @@ import { blogPosts } from '@/data/blogData'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.dev'
+  const lastUpdated = new Date('2026-03-27')
 
   const personalProjectUrls: MetadataRoute.Sitemap = homePageData.personalProjects.allProjects.map(
     (project) => ({
       url: `${baseUrl}/projects/${project.id}`,
-      lastModified: new Date(),
+      lastModified: lastUpdated,
       changeFrequency: 'monthly',
       priority: 0.7,
     })
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const clientProjectUrls: MetadataRoute.Sitemap = homePageData.projects.allProjects.map(
     (project) => ({
       url: `${baseUrl}/projects/${project.id}`,
-      lastModified: new Date(),
+      lastModified: lastUpdated,
       changeFrequency: 'monthly',
       priority: 0.7,
     })
@@ -33,25 +34,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: lastUpdated,
       changeFrequency: 'weekly',
       priority: 1,
     },
     {
       url: `${baseUrl}/projects`,
-      lastModified: new Date(),
+      lastModified: lastUpdated,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/experience`,
-      lastModified: new Date(),
+      lastModified: lastUpdated,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      lastModified: lastUpdated,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
