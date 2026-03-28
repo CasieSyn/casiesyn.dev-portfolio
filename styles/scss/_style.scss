@@ -430,6 +430,7 @@ a {
   z-index: 10;
 
   .brand-heading {
+    padding-top: 24px;
     margin-bottom: 32px;
     text-align: center;
     h6 {
@@ -494,6 +495,7 @@ a {
 .marquee-wrapper {
   overflow: hidden;
   width: 100%;
+  padding-bottom: 24px;
 }
 
 .marquee-track {
@@ -527,7 +529,7 @@ a {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(-33.333%);
   }
 }
 
@@ -536,10 +538,12 @@ a {
 ---------------------------*/
 .about-section {
   overflow: hidden;
+
   .container {
     position: relative;
     z-index: 1;
   }
+
   .effect-1 {
     position: absolute;
     bottom: -50px;
@@ -550,6 +554,7 @@ a {
       display: none;
     }
   }
+
   .effect-2 {
     position: absolute;
     top: 80px;
@@ -560,6 +565,38 @@ a {
       display: none;
     }
   }
+
+  // Grid layout — image left, content right
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+    align-items: center;
+
+    @include down-md {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  .about-image-col {
+    position: relative;
+  }
+
+  .about-banner {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    @include down-md {
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
   .about-text {
     .section-heading {
       margin-bottom: 25px;
@@ -568,8 +605,9 @@ a {
       color: rgba(255, 255, 255, 0.8);
     }
   }
+
   .about-philosophy {
-    margin: 16px 0 0;
+    margin: 16px 0 24px;
     padding: 20px 24px;
     border-left: 3px solid rgba(var(--px-theme-rgb), 0.4);
     background: rgba(var(--px-theme-rgb), 0.05);
@@ -579,17 +617,18 @@ a {
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.75);
   }
-  .about-banner img {
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
+
+  // Stats strip — full width below the grid
   .review-box {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    padding-top: 20px;
-    padding-bottom: 40px;
-    flex-wrap: wrap;
+    margin-top: 40px;
+
+    @include down-sm {
+      grid-template-columns: 1fr;
+    }
+
     .r-box {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -599,14 +638,14 @@ a {
       color: var(--px-white);
       border-radius: 12px;
       padding: 24px;
-      flex: 1;
-      min-width: 120px;
       transition: all 0.3s ease;
+
       &:hover {
         border-color: rgba(var(--px-theme-rgb), 0.25);
         background: rgba(255, 255, 255, 0.06);
         transform: translateY(-2px);
       }
+
       h3 {
         margin: 0 0 6px;
         font-size: 36px;
@@ -617,15 +656,13 @@ a {
           color: var(--px-theme);
         }
       }
+
       label {
         font-size: 12px;
         line-height: 1.4;
         color: rgba(255, 255, 255, 0.55);
         text-transform: uppercase;
         letter-spacing: 0.5px;
-      }
-      + .r-box {
-        margin-left: 0;
       }
     }
   }

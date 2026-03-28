@@ -51,12 +51,16 @@ export const homePageData: HomePageData = {
       alt: 'JavaScript',
     },
     {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+      alt: 'TypeScript',
+    },
+    {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
       alt: 'Python',
     },
     {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
-      alt: 'Java',
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg',
+      alt: 'Dart',
     },
     {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
@@ -67,20 +71,60 @@ export const homePageData: HomePageData = {
       alt: 'CSS3',
     },
     {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg',
-      alt: 'Bootstrap',
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+      alt: 'React',
     },
     {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
       alt: 'Next.js',
     },
     {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
+      alt: 'Flutter',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+      alt: 'Tailwind CSS',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg',
+      alt: 'Bootstrap',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+      alt: 'Node.js',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
+      alt: 'Express',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg',
+      alt: 'Flask',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg',
+      alt: 'WordPress',
+    },
+    {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
       alt: 'MySQL',
     },
     {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg',
-      alt: 'SQL Server',
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+      alt: 'PostgreSQL',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg',
+      alt: 'MongoDB',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
+      alt: 'Supabase',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
+      alt: 'Vercel',
     },
     {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
@@ -89,30 +133,6 @@ export const homePageData: HomePageData = {
     {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
       alt: 'GitHub',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg',
-      alt: 'VS Code',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg',
-      alt: 'Visual Studio',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
-      alt: 'React',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
-      alt: 'Node.js',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-      alt: 'TypeScript',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg',
-      alt: 'Postman',
     },
   ],
   about: {

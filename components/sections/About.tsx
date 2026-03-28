@@ -44,58 +44,61 @@ export default function About({ data, techCount }: AboutProps) {
         .fromTo(textRef.current, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.1)
         .fromTo('.effect-1 img, .effect-2 img', { scale: 0, opacity: 0, rotation: -180 }, { scale: 1, opacity: 1, rotation: 0, duration: 1, ease: 'back.out(1.7)', stagger: 0.2 }, 0.2)
 
-      // Single ScrollTrigger for stats area
+      // Stats area with its own ScrollTrigger
       if (statsRef.current) {
         const statBoxes = statsRef.current.querySelectorAll('.r-box')
+
+        // Set initial state immediately
+        gsap.set(statBoxes, { y: 30, opacity: 0, scale: 0.95 })
+
         const statsTl = gsap.timeline({
           scrollTrigger: {
             trigger: statsRef.current,
-            start: 'top 85%',
+            start: 'top 90%',
             toggleActions: 'play none none none',
           },
         })
 
-        statsTl.fromTo(
+        statsTl.to(
           statBoxes,
-          { y: 30, opacity: 0, scale: 0.95 },
           { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.1, ease: 'back.out(1.5)' },
           0
         )
 
-        // Number counter animations on the same timeline
-        statBoxes.forEach((box, i) => {
+        // Number counter animations — use data directly, not DOM text
+        dynamicFunfacts.forEach((item, i) => {
+          const box = statBoxes[i]
+          if (!box) return
           const numberEl = box.querySelector('h3')
-          if (numberEl) {
-            const text = numberEl.textContent || ''
-            const numberMatch = text.match(/\d+/)
-            if (numberMatch) {
-              const targetNumber = parseInt(numberMatch[0])
-              let lastValue = -1
-              statsTl.fromTo(
-                { val: 0 },
-                { val: targetNumber },
-                {
-                  duration: 1.5,
-                  ease: 'power2.out',
-                  snap: { val: 1 },
-                  onUpdate: function () {
-                    const current = Math.round(this.targets()[0].val)
-                    if (current !== lastValue) {
-                      lastValue = current
-                      numberEl.textContent = text.replace(/\d+/, current.toString())
-                    }
-                  },
-                },
-                i * 0.1
-              )
-            }
-          }
+          if (!numberEl) return
+
+          const targetNumber = item.number
+          const hasPlus = item.showPlus !== false
+          let lastValue = -1
+
+          statsTl.fromTo(
+            { val: 0 },
+            { val: targetNumber },
+            {
+              duration: 1.5,
+              ease: 'power2.out',
+              snap: { val: 1 },
+              onUpdate: function () {
+                const current = Math.round(this.targets()[0].val)
+                if (current !== lastValue) {
+                  lastValue = current
+                  numberEl.innerHTML = `${current}${hasPlus ? '<span>+</span>' : ''}`
+                }
+              },
+            },
+            i * 0.1
+          )
         })
       }
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [dynamicFunfacts])
 
   const handleScrollTo = (target: string) => {
     const element = document.querySelector(`#${target}`)
@@ -108,34 +111,24 @@ export default function About({ data, techCount }: AboutProps) {
     <section className="about-section section" id="about" ref={sectionRef}>
       <div className="container">
         <div className="effect-1" aria-hidden="true">
-          <Image
-            src="/images/effect-1.svg"
-            alt=""
-            width={200}
-            height={200}
-          />
+          <Image src="/images/effect-1.svg" alt="" width={200} height={200} />
         </div>
         <div className="effect-2" aria-hidden="true">
-          <Image
-            src="/images/effect-2.svg"
-            alt=""
-            width={200}
-            height={200}
-          />
+          <Image src="/images/effect-2.svg" alt="" width={200} height={200} />
         </div>
-        <div className="row align-items-center justify-content-center gy-5">
-          <div className="col-lg-6 col-xl-5" ref={imageRef}>
-            <div className="about-banner text-center">
+        <div className="about-grid">
+          <div className="about-image-col" ref={imageRef}>
+            <div className="about-banner">
               <Image
                 src={imgSrc}
                 alt="About Casey Sinoy"
                 width={500}
-                height={500}
-                style={{ width: '100%', height: 'auto' }}
+                height={600}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </div>
           </div>
-          <div className="col-lg-6 col-xl-5 px-lg-5">
+          <div className="about-content-col">
             <div className="about-text" ref={textRef}>
               <div className="section-heading">
                 {miniTitle && (
@@ -143,7 +136,6 @@ export default function About({ data, techCount }: AboutProps) {
                     <span>{miniTitle}</span>
                   </h6>
                 )}
-
                 {title && <h2>{parser(title)}</h2>}
               </div>
               <p>{description}</p>
@@ -152,17 +144,6 @@ export default function About({ data, techCount }: AboutProps) {
                   <em>{philosophy}</em>
                 </p>
               )}
-              <div className="review-box" ref={statsRef}>
-                {dynamicFunfacts?.map((item, index) => (
-                  <div className="r-box" key={index}>
-                    <h3>
-                      {item.number}
-                      {item.showPlus !== false && <span>+</span>}
-                    </h3>
-                    <label>{item.title}</label>
-                  </div>
-                ))}
-              </div>
               <div className="btn-bar">
                 <button
                   onClick={() => handleScrollTo(btnUrl)}
@@ -177,6 +158,17 @@ export default function About({ data, techCount }: AboutProps) {
               </div>
             </div>
           </div>
+        </div>
+        <div className="review-box" ref={statsRef}>
+          {dynamicFunfacts?.map((item, index) => (
+            <div className="r-box" key={index}>
+              <h3>
+                {item.number}
+                {item.showPlus !== false && <span>+</span>}
+              </h3>
+              <label>{item.title}</label>
+            </div>
+          ))}
         </div>
       </div>
     </section>

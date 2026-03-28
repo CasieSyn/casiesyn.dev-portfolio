@@ -44,7 +44,11 @@
       "Bash(copy \"c:\\\\Users\\\\casey\\\\OneDrive\\\\Pictures\\\\AI Generate\\\\envato-labs-image-edit \\(3\\).png\" \"E:\\\\Personal Projects\\\\sinoy-react\\\\public\\\\images\\\\og-image.png\")",
       "Bash(git checkout:*)",
       "Bash(yarn install:*)",
-      "Bash(git rebase:*)"
+      "Bash(git rebase:*)",
+      "Bash(ls \"E:/Personal Projects/sinoy-react/app/\\(site\\)/\")",
+      "Bash(ls -la \"E:/Personal Projects/sinoy-react/public/images/home-banner-full\"*)",
+      "Bash(npm uninstall:*)",
+      "Bash(find 'e:/Personal Projects/sinoy-react' -maxdepth 2 -type f \\\\\\(-name next.config.* -o -name tsconfig.json -o -name .eslintrc* \\\\\\))"
     ],
     "deny": [],
     "ask": []

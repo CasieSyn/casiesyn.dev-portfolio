@@ -74,7 +74,7 @@ export default function Brands({ data }: BrandsProps) {
         <div className="marquee-wrapper">
           <div className="marquee-track">
             <div className="marquee-content">
-              {[...row1, ...row1].map((item, index) => (
+              {[...row1, ...row1, ...row1].map((item, index) => (
                 <div className="brand-item" key={index}>
                   <Image
                     src={item.src}
@@ -95,7 +95,7 @@ export default function Brands({ data }: BrandsProps) {
           </div>
           <div className="marquee-track marquee-reverse">
             <div className="marquee-content">
-              {[...row2, ...row2].map((item, index) => (
+              {[...row2, ...row2, ...row2].map((item, index) => (
                 <div className="brand-item" key={index}>
                   <Image
                     src={item.src}
