@@ -15,7 +15,7 @@ export function PersonSchema() {
     description:
       'Hire Casey Sinoy - Computer Science graduate and Software Developer specialized in PHP, JavaScript, WordPress, and modern web technologies. Available for freelance, contract, and full-time remote opportunities worldwide.',
     url: baseUrl,
-    image: `${baseUrl}/images/home-banner-full.png`,
+    image: `${baseUrl}/images/banners/home-banner-full.png`,
     email: 'casey.sinoy323@gmail.com',
     telephone: '+63-975-831-9390',
     sameAs: [
@@ -216,7 +216,7 @@ export function PersonalProjectsSchema() {
       author: {
         '@id': `${baseUrl}/#person`,
       },
-      image: `${baseUrl}/images/SahodIO-featured.png`,
+      image: `${baseUrl}/images/projects/sahod-io-featured.png`,
       keywords:
         'Philippine salary tracker, SSS calculator, PhilHealth calculator, Pag-IBIG calculator, 13th month pay, budget planner Philippines',
     },
@@ -232,7 +232,7 @@ export function PersonalProjectsSchema() {
       author: {
         '@id': `${baseUrl}/#person`,
       },
-      image: `${baseUrl}/images/EatEase.png`,
+      image: `${baseUrl}/images/projects/eatease.png`,
       keywords:
         'AI ingredient detection, Google Cloud Vision, recipe recommendation, pantry management, Flutter app, ingredient recognition, shopping list generator',
     },
@@ -248,7 +248,7 @@ export function ClientProjectsSchema() {
       description:
         'Professional WordPress website for a family chiropractic practice in Benalla, Victoria, Australia. SEO-optimized service pages, booking integration, and responsive design.',
       url: 'https://www.carrierstreetchiro.com.au',
-      image: `${baseUrl}/images/CarrierStreetChiropractic.png`,
+      image: `${baseUrl}/images/projects/carrier-street-chiropractic.png`,
       author: { '@id': `${baseUrl}/#person` },
       genre: 'Healthcare Website',
       inLanguage: 'en-AU',
@@ -261,7 +261,7 @@ export function ClientProjectsSchema() {
       description:
         'Conversion-focused WordPress website for a certified personal trainer and 2x Pro Natural Bodybuilder in Australia. Client transformation gallery, tiered coaching packages, and lead generation.',
       url: 'https://mattpapacoaching.com.au',
-      image: `${baseUrl}/images/MattPapaCoaching.png`,
+      image: `${baseUrl}/images/projects/matt-papa-coaching.png`,
       author: { '@id': `${baseUrl}/#person` },
       genre: 'Fitness Business Website',
       inLanguage: 'en-AU',
@@ -274,7 +274,7 @@ export function ClientProjectsSchema() {
       description:
         'Professional WordPress website for a user-focused web design agency serving small businesses in Australia. Tiered service packages and accessible design.',
       url: 'https://athrucreative.com.au',
-      image: `${baseUrl}/images/Athru Creative.png`,
+      image: `${baseUrl}/images/projects/athru-creative.png`,
       author: { '@id': `${baseUrl}/#person` },
       genre: 'Agency Website',
       inLanguage: 'en-AU',
@@ -287,7 +287,7 @@ export function ClientProjectsSchema() {
       description:
         'Dynamic WordPress website for a premium tequila bar on Flinders Lane, Melbourne CBD. Events calendar, VIP booth booking, and party package pages.',
       url: 'https://mirandabar.thefeatherapp.com.au',
-      image: `${baseUrl}/images/Miranda Bar.png`,
+      image: `${baseUrl}/images/projects/miranda-bar.png`,
       author: { '@id': `${baseUrl}/#person` },
       genre: 'Bar & Nightlife Website',
       inLanguage: 'en-AU',
@@ -300,7 +300,7 @@ export function ClientProjectsSchema() {
       description:
         'Professional wellness website for a massage therapy business in Australia. Service offerings, online booking integration, and therapist profiles.',
       url: 'https://touchpointmassage.thefeatherapp.com.au',
-      image: `${baseUrl}/images/Touch Point Massage.png`,
+      image: `${baseUrl}/images/projects/touch-point-massage.png`,
       author: { '@id': `${baseUrl}/#person` },
       genre: 'Wellness Website',
       inLanguage: 'en-AU',

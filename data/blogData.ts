@@ -118,7 +118,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '7 min read',
     category: 'PropTech',
     tags: ['Philippines', 'PropTech', 'Land', 'GIS', 'Side Project'],
-    sourceUrl: 'https://lot-atlas-ph.vercel.app/',
+    sourceUrl: 'https://lotatlasph.caseysinoy.dev/',
     sourceLabel: 'Try LotAtlasPH — Early Access',
     content: [
       {
@@ -219,7 +219,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'LotAtlasPH is live in early access at lot-atlas-ph.vercel.app — and it\'s a fully functional end-to-end marketplace, not just a prototype. The current build includes a Leaflet-based map with real lot markers and boundary polygons, land-type and price-range filtering, and lot detail pages with seller contact links via Messenger, Viber, and phone.',
+          'LotAtlasPH is live in early access at lotatlasph.caseysinoy.dev — and it\'s a fully functional end-to-end marketplace, not just a prototype. The current build includes a Leaflet-based map with real lot markers and boundary polygons, land-type and price-range filtering, and lot detail pages with seller contact links via Messenger, Viber, and phone.',
       },
       {
         type: 'list',

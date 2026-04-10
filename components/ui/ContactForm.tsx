@@ -21,6 +21,18 @@ export default function ContactForm() {
     setMounted(true)
   }, [])
 
+  // Listen for service card clicks to pre-fill subject
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const subject = (e as CustomEvent<{ subject: string }>).detail.subject
+      if (subject) {
+        setFormData((prev) => ({ ...prev, subject }))
+      }
+    }
+    window.addEventListener('service-inquiry', handler)
+    return () => window.removeEventListener('service-inquiry', handler)
+  }, [])
+
   const handleInputChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {

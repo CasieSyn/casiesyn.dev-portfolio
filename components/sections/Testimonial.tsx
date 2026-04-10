@@ -42,10 +42,10 @@ export default function Testimonial({ data }: TestimonialProps) {
   return (
     <section className="section effect-section" ref={sectionRef}>
       <div className="effect-3">
-        <Image src="/images/effect-3.svg" alt="Effect" width={140} height={140} />
+        <Image src="/images/effects/effect-3.svg" alt="Effect" width={140} height={140} />
       </div>
       <div className="effect-4">
-        <Image src="/images/effect-4.svg" alt="Effect" width={200} height={450} />
+        <Image src="/images/effects/effect-4.svg" alt="Effect" width={200} height={450} />
       </div>
       <div className="container">
         <SectionHeading

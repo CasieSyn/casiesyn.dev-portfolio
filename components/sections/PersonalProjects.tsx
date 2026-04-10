@@ -96,7 +96,7 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                                 <span>Preview Coming Soon</span>
                               </div>
                             )}
-                            <div className={`status-badge${project.status === 'Coming Soon' ? ' status-coming-soon' : project.status === 'In Development' ? ' status-development' : ''}`}>
+                            <div className={`status-badge${project.status === 'Coming Soon' ? ' status-coming-soon' : project.status === 'In Development' ? ' status-development' : project.status === 'Offline' ? ' status-offline' : ''}`}>
                               <span className="status-dot" />
                               {project.status}
                             </div>
@@ -125,7 +125,7 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                             <Icon icon="bi:eye" />
                             View Details
                           </button>
-                          {project.status !== 'Coming Soon' && project.liveUrl && project.liveUrl !== '#' ? (
+                          {project.status !== 'Coming Soon' && project.status !== 'Offline' && project.liveUrl && project.liveUrl !== '#' ? (
                             <a
                               href={project.liveUrl}
                               target="_blank"
@@ -139,6 +139,11 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                             <span className="btn-coming-soon">
                               <Icon icon="bi:clock" />
                               Coming Soon
+                            </span>
+                          ) : project.status === 'Offline' ? (
+                            <span className="btn-coming-soon">
+                              <Icon icon="bi:x-circle" />
+                              Offline
                             </span>
                           ) : null}
                           {project.githubUrl && (
@@ -272,7 +277,7 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                         Actions
                       </h3>
                       <div className="action-buttons">
-                        {modalData.status !== 'Coming Soon' && modalData.liveUrl && modalData.liveUrl !== '#' && (
+                        {modalData.status !== 'Coming Soon' && modalData.status !== 'Offline' && modalData.liveUrl && modalData.liveUrl !== '#' && (
                           <a
                             href={modalData.liveUrl}
                             target="_blank"

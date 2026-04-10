@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
 import SectionHeading from '@/components/ui/SectionHeading'
@@ -14,6 +14,13 @@ export default function Service({ data }: ServiceProps) {
   const { sectionHeading, allService } = data
   const sectionRef = useRef<HTMLElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
+
+  const handleCardClick = useCallback((subject?: string) => {
+    document.getElementById('contactus')?.scrollIntoView({ behavior: 'smooth' })
+    if (subject) {
+      window.dispatchEvent(new CustomEvent('service-inquiry', { detail: { subject } }))
+    }
+  }, [])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -49,7 +56,15 @@ export default function Service({ data }: ServiceProps) {
         <SectionHeading miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
         <div className="services-grid" ref={cardsRef}>
           {allService?.map((item, index) => (
-            <div className="service-card" key={index} data-cursor-text="View">
+            <div
+              className="service-card"
+              key={index}
+              data-cursor-text="Inquire"
+              role="button"
+              tabIndex={0}
+              onClick={() => handleCardClick(item.subject)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleCardClick(item.subject) }}
+            >
               <div className="service-card-glow" />
               <div className="service-card-border" />
               <div className="service-card-content">

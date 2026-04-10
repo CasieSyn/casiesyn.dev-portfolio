@@ -2,12 +2,12 @@ import type { HomePageData } from '@/types'
 
 export const homePageData: HomePageData = {
   hero: {
-    imgUrl: '/images/home-banner-full.webp',
+    imgUrl: '/images/banners/home-banner-full.webp',
     name: 'Casey Sinoy',
     heading: 'Full Stack Developer',
-    typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Expert', 1500, 'Next.js Developer', 1500],
+    typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Expert', 1500, 'Next.js Developer', 1500, 'SaaS Platform Builder', 1500],
     description:
-      'I build high-performance web applications and websites that drive business results — specializing in React, Next.js, PHP, and WordPress.',
+      'I build and maintain web applications, SaaS platforms, and client websites for Australian businesses — specializing in React, Next.js, PHP, and WordPress.',
     statusBadge: 'Open to Opportunities',
     buttons: [
       {
@@ -87,10 +87,6 @@ export const homePageData: HomePageData = {
       alt: 'Tailwind CSS',
     },
     {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg',
-      alt: 'Bootstrap',
-    },
-    {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
       alt: 'Node.js',
     },
@@ -136,17 +132,17 @@ export const homePageData: HomePageData = {
     },
   ],
   about: {
-    imgSrc: '/images/about-banner.png',
+    imgSrc: '/images/banners/about-banner.png',
     miniTitle: 'Why Hire Me',
     title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
     description:
-      'Cum Laude Computer Science graduate with hands-on experience building web applications using React, Next.js, and PHP. I have delivered 3 live client websites and 2 ongoing web developement for Australian businesses and built internal systems using modern tech stacks. My toolkit includes PHP, WordPress, React, Next.js, TypeScript, MySQL, and API integration. Currently working full-time, I take on freelance and contract projects during my off-hours — delivering quality work without compromising deadlines.',
+      'Cum Laude Computer Science graduate currently working full-time for an Australian digital media company. I\'ve delivered 4 live client websites, have 3 more in staging, and completed 2 mockup designs — 9 client projects total for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce. I also maintain 27+ live websites and build my own platforms: a map-first land marketplace (LotAtlasPH), a Philippine salary dashboard (Sahod.io), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
     funfacts: [
       {
-        title: 'Client Projects Delivered',
-        number: 5,
+        title: 'Live Client Websites',
+        number: 4,
         showPlus: true,
       },
       {
@@ -156,7 +152,7 @@ export const homePageData: HomePageData = {
       },
       {
         title: 'Technologies Used',
-        number: 8,
+        number: 22,
         showPlus: true,
       },
     ],
@@ -170,8 +166,33 @@ export const homePageData: HomePageData = {
     },
     allProjects: [
       {
+        id: 'kinlahi',
+        thumbUrl: '',
+        title: 'KinLahi',
+        tagline: 'The Digital Home for Filipino Families, Everywhere',
+        description:
+          'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics (Cozi, FamilyWall) or ancestry research (Ancestry, FamilySearch) in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy market was valued at USD 5.99B in 2025 (11.38% CAGR through 2033), and the family tracking app market is projected to exceed USD 3.93B by 2033. The Philippines — where 10.8M OFWs sent a record USD 35.63B in remittances in 2025 — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where 80%+ of Filipinos access the internet via smartphone.',
+        features: [
+          'Private, invite-only family hub — every clan is its own secure space',
+          'Interactive family tree and genealogy tools for multi-generational lineage',
+          'Shared event coordination for reunions, birthdays, and milestones',
+          'Memory preservation — photos, stories, and audio/video archives across generations',
+          'Family fundraising tools for medical, education, and milestone events',
+          'Daily communication feeds, announcements, and group chats',
+          'OFW-ready tools built for the Filipino diaspora — timezone-aware, remittance-context features',
+          'Freemium model — free core, premium legacy tools, extended storage, and fundraising',
+          'Mobile-first PWA architected for smartphone-dominant access',
+        ],
+        techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'PWA'],
+        liveUrl: '#',
+        challenge: 'Filipino families — especially those scattered across OFW diaspora — have no single platform that unifies genealogy, event coordination, memory preservation, fundraising, and daily communication. Existing tools serve either nuclear-household logistics or ancestry research in isolation.',
+        approach: 'Building a private, invite-only mobile-first platform that merges genealogy and family coordination with OFW-ready tools, under a freemium model that removes adoption friction.',
+        impact: 'Mission: preserve family identity, strengthen intergenerational bonds, and simplify extended family coordination — for Filipino families everywhere, whether together or apart. Vision: the most trusted digital home for Filipino families.',
+        status: 'Coming Soon',
+      },
+      {
         id: 'sahod-io',
-        thumbUrl: '/images/SahodIO-featured.png',
+        thumbUrl: '/images/projects/sahod-io-featured.png',
         title: 'Sahod.io',
         tagline: 'Philippine Salary Tracker & Financial Dashboard',
         description:
@@ -197,7 +218,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'eatease',
-        thumbUrl: '/images/EatEase-featured.png',
+        thumbUrl: '/images/projects/eatease-featured.png',
         title: 'EatEase',
         tagline: 'AI-Powered Ingredient Detection & Recipe Recommendation',
         description:
@@ -219,8 +240,8 @@ export const homePageData: HomePageData = {
         githubUrl: 'https://github.com/CasieSyn/EatEase',
         challenge: '"What do I cook with what I have?" — that question wastes more time, food, and money than most people realize. Started as a class prototype, I decided to build it from scratch into a fully working app.',
         approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, 400+ trained label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
-        impact: 'From school prototype to live cross-platform app with real AI integration — runs on Web Application. Built end-to-end as a solo developer.',
-        status: 'Live',
+        impact: 'From school prototype to a cross-platform app with real AI integration, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expires March 12, 2026, after which the app will go offline permanently.',
+        status: 'Offline',
       },
       {
         id: 'lotatlasph',
@@ -241,15 +262,15 @@ export const homePageData: HomePageData = {
           'Fully mobile-first and free — built entirely on free-tier infrastructure',
         ],
         techStack: ['React 19', 'TypeScript', 'Vite', 'React Router v7', 'Leaflet', 'Supabase', 'Node.js', 'Express', 'PostgreSQL', 'Vercel', 'PWA'],
-        liveUrl: 'https://lot-atlas-ph.vercel.app/',
+        liveUrl: 'https://lotatlasph.caseysinoy.dev/',
         challenge: 'OFWs and land buyers in the Philippines have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, and no boundary data.',
         approach: 'Built a Leaflet-based map-first marketplace where sellers draw real lot boundaries during listing, buyers browse and inquire anonymously, and an admin panel handles verification and duplicate detection.',
-        impact: 'Fully functional end-to-end marketplace live at lot-atlas-ph.vercel.app — solving a transparency problem in a market with over 2 million active land disputes. Next milestones: government cadastral data integration and OFW remote buying tools.',
+        impact: 'Fully functional end-to-end marketplace live at lotatlasph.caseysinoy.dev — solving a transparency problem in a market with over 2 million active land disputes. Next milestones: government cadastral data integration and OFW remote buying tools.',
         status: 'Live',
       },
       {
         id: 'ecj-sinoy-agri-venture',
-        thumbUrl: '/images/ECJ-featured.png',
+        thumbUrl: '/images/projects/ecj-featured.png',
         title: 'ECJ Sinoy Agri Venture',
         tagline: 'Farm-Fresh Livestock & Fruits, Direct to Your Table',
         description:
@@ -279,7 +300,7 @@ export const homePageData: HomePageData = {
     allProjects: [
       {
         id: 'carrier-street-chiropractic',
-        thumbUrl: '/images/CarrierStreetChiropractic.png',
+        thumbUrl: '/images/projects/carrier-street-chiropractic.png',
         title: 'Carrier Street Chiropractic',
         subTitle: 'Healthcare • Australia • Live',
         status: 'Live',
@@ -300,7 +321,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'matt-papa-coaching',
-        thumbUrl: '/images/MattPapaCoaching.png',
+        thumbUrl: '/images/projects/matt-papa-coaching.png',
         title: 'Matt Papa Coaching',
         subTitle: 'Fitness • Australia • Live',
         status: 'Live',
@@ -321,7 +342,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'athru-creative',
-        thumbUrl: '/images/Athru Creative.png',
+        thumbUrl: '/images/projects/athru-creative.png',
         title: 'Athru Creative',
         subTitle: 'Web Design Agency • Australia • Live',
         status: 'Live',
@@ -342,7 +363,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'hope-valley-care',
-        thumbUrl: '/images/hopevalleycare.png',
+        thumbUrl: '/images/projects/hopevalleycare.png',
         title: 'Hope Valley Care',
         subTitle: 'Healthcare • Australia • Live',
         status: 'Live',
@@ -363,7 +384,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'miranda-bar',
-        thumbUrl: '/images/Miranda Bar.png',
+        thumbUrl: '/images/projects/miranda-bar.png',
         title: 'Miranda Bar',
         subTitle: 'Tequila Bar • Melbourne • Staging Phase',
         details: {
@@ -383,7 +404,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'touchpoint-massage',
-        thumbUrl: '/images/Touch Point Massage.png',
+        thumbUrl: '/images/projects/touch-point-massage.png',
         title: 'TouchPoint Massage',
         subTitle: 'Massage & Wellness • Australia • Staging Phase',
         details: {
@@ -403,7 +424,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'alpha-rides',
-        thumbUrl: '/images/Alpha Rides.png',
+        thumbUrl: '/images/projects/alpha-rides.png',
         title: 'Alpha Rides',
         subTitle: 'Scooter Rental • Australia • Mockup',
         details: {
@@ -422,9 +443,9 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'dazi-scoops',
-        thumbUrl: '/images/dazi-scoops.png',
+        thumbUrl: '/images/projects/dazi-scoops.png',
         title: 'Dazi Scoops',
-        subTitle: 'Mystery Gift Box • Australia • Mockup',
+        subTitle: 'Mystery Gift Box • Australia • Staging Phase',
         details: {
           title: 'Single-Page Marketing Site - Dazi Scoops',
           description:
@@ -441,7 +462,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'aero-supplements',
-        thumbUrl: '/images/Aero.png',
+        thumbUrl: '/images/projects/aero.png',
         title: 'Aero',
         subTitle: 'Fitness Supplements • Australia • Mockup Only',
         details: {
@@ -477,41 +498,46 @@ export const homePageData: HomePageData = {
         imgUrl: '/images/service-01.jpg',
         title: 'WordPress Solutions',
         subTitle:
-          'High-converting websites built to grow your business. From sleek landing pages to full-featured platforms — delivered fast, built to last.',
+          'Your website is the first thing customers see — if it looks outdated or loads slow, they leave. I build professional WordPress sites that convert visitors into paying customers.',
         icon: 'bi:wordpress',
         ratings: 5,
+        subject: 'WordPress Solutions Inquiry',
       },
       {
         imgUrl: '/images/service-02.jpg',
         title: 'Custom Web Apps',
         subTitle:
-          'Scalable applications engineered for performance. React, Next.js, PHP — the right stack for your unique requirements.',
+          'Off-the-shelf tools don\'t fit every business. I build custom web applications with React, Next.js, and Node.js — tailored to how your business actually works.',
         icon: 'bi:code-square',
         ratings: 5,
+        subject: 'Custom Web App Inquiry',
       },
       {
         imgUrl: '/images/service-03.jpg',
         title: 'Speed & SEO',
         subTitle:
-          'Faster load times. Higher rankings. More traffic. Technical optimization that puts you ahead of the competition.',
+          'A slow site costs you customers. A site nobody finds costs you even more. I optimize load times, fix technical SEO, and get you ranking where your customers are searching.',
         icon: 'bi:speedometer2',
         ratings: 5,
+        subject: 'Speed & SEO Optimization Inquiry',
       },
       {
         imgUrl: '/images/service-04.jpg',
         title: 'Ongoing Support',
         subTitle:
-          'Your site, always secure and up-to-date. Proactive maintenance so you can focus on what matters — running your business.',
+          'Broken plugins, security vulnerabilities, expired SSL — one neglected update can take your site down. I handle maintenance, monitoring, and backups so you never lose sleep over your website.',
         icon: 'bi:tools',
         ratings: 5,
+        subject: 'Ongoing Support Inquiry',
       },
       {
         imgUrl: '/images/service-05.jpg',
         title: 'Digital Transformation',
         subTitle:
-          'Take your business online. From brick-and-mortar to digital presence — I help you reach more customers and grow beyond physical boundaries.',
+          'Your competitors are online — your customers are searching for you there too. I help businesses go from zero digital presence to a professional platform that captures real leads.',
         icon: 'bi:globe',
         ratings: 5,
+        subject: 'Digital Transformation Inquiry',
       },
     ],
   },
@@ -532,12 +558,12 @@ export const homePageData: HomePageData = {
       },
       {
         designation: 'Software Developer',
-        company: 'SIMPLY EXPANDING | ON-SITE',
+        company: 'SIMPLY EXPANDING DIGITAL MARKETING SERVICES (Partnered with Falcon Media Australia) | ON-SITE',
         duration: 'AUG 2024 - PRESENT',
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Delivered 5+ client websites for Australian businesses across healthcare, fitness, creative agency, nightlife, wellness, and e-commerce industries<br>• Live Projects: Carrier Street Chiropractic, Matt Papa Coaching, Athru Creative<br>• Staging/Development: Miranda Bar, TouchPoint Massage<br>• Mockup: Alpha Rides, Aero Supplements<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
+          '• Delivered 9 client projects for Australian businesses across healthcare, fitness, creative agency, nightlife & hospitality, wellness, and e-commerce<br>• Live (4): Carrier Street Chiropractic, Matt Papa Coaching, Athru Creative, Hope Valley Care<br>• Staging (3): Miranda Bar, TouchPoint Massage, Dazi Scoops<br>• Mockup (2): Alpha Rides, Aero Supplements<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple client projects simultaneously using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
       },
       {
         designation: 'MIS Developer Intern',
@@ -558,6 +584,34 @@ export const homePageData: HomePageData = {
           '• Provided technical support for 3 major national conferences (500+ participants each)<br>• Managed registration systems and real-time attendance tracking<br>• Handled high-pressure situations during live events with minimal supervision<br>• Created event materials including certificates and documentation<br>• Demonstrated ability to work under tight deadlines and changing requirements<br>• Skills: Technical Support, Event Management, Problem-Solving, Time Management',
       },
     ],
+    logos: {
+      sectionHeading: {
+        miniTitle: 'Where I\'ve Worked',
+        title: 'Companies & <span>Conferences</span>',
+      },
+      groups: [
+        {
+          title: 'Companies',
+          logos: [
+            { src: '/images/logos/FM.png', alt: 'Falcon Media Australia', href: 'https://falconmedia.com.au/' },
+            { src: '/images/logos/SE.webp', alt: 'Simply Expanding Digital Marketing Services', href: 'https://simplyexpanding.com/' },
+            { src: '/images/logos/TSP.png', alt: 'TSP Marine Industries', href: 'https://tspmi.com.ph/' },
+          ],
+        },
+        {
+          title: 'Conferences',
+          marquee: true,
+          logos: [
+            { src: '/images/logos/PIFT.png', alt: 'Philippine International Farm Tourism Conference' },
+            { src: '/images/logos/PIFT-ISST.png', alt: 'International School of Sustainable Tourism' },
+            { src: '/images/logos/MBC.jpg', alt: 'Mindanao Business Conference' },
+            { src: '/images/logos/NTC-24.png', alt: '24th National Tuna Congress' },
+            { src: '/images/logos/NTC-23.png', alt: '23rd National Tuna Congress' },
+            { src: '/images/logos/NTC-22.png', alt: '22nd National Tuna Congress' },
+          ],
+        },
+      ],
+    },
   },
   education: {
     sectionHeading: {
@@ -614,7 +668,7 @@ export const homePageData: HomePageData = {
       {
         reviewText:
           'Casey has been an outstanding addition to Falcon Media from day one. Her growth and development have been truly impressive, and we\'re proud to have her on the team.',
-        avatarImg: '/images/FalconMedia-logo.jpg',
+        avatarImg: '/images/logos/falcon-media.jpg',
         avatarName: 'Jake Falcon',
         avatarCompany: 'CEO & Owner, Falcon Media',
       },
@@ -626,7 +680,7 @@ export const homePageData: HomePageData = {
       subTitle:
         'Open for freelance projects and contract work. I work remotely and can collaborate across time zones. Whether you need a web app, WordPress site, or custom solution — let\'s discuss your project. Response within 24 hours.',
     },
-    contactImg: '/images/contact-us.png',
+    contactImg: '/images/banners/contact-us.png',
     contactInfo: [
       { title: 'Email Me', email: 'casey.sinoy323@gmail.com' },
       { title: 'Call/WhatsApp', tel: '+63 975 831 9390' },

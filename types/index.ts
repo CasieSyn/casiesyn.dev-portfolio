@@ -91,7 +91,7 @@ export interface PersonalProject {
   challenge?: string
   approach?: string
   impact?: string
-  status: 'Live' | 'In Development' | 'Beta' | 'Coming Soon'
+  status: 'Live' | 'In Development' | 'Beta' | 'Coming Soon' | 'Offline'
 }
 
 export interface PersonalProjectsData {
@@ -144,6 +144,7 @@ export interface Service {
   subTitle: string
   icon: string
   ratings: number
+  subject?: string
 }
 
 export interface ServiceData {
@@ -161,9 +162,23 @@ export interface Experience {
   companyDescription: string
 }
 
+export interface ExperienceLogo extends Brand {
+  href?: string
+}
+
+export interface ExperienceLogoGroup {
+  title: string
+  logos: ExperienceLogo[]
+  marquee?: boolean
+}
+
 export interface ExperienceData {
   sectionHeading: SectionHeading
   allExperience: Experience[]
+  logos?: {
+    sectionHeading: SectionHeading
+    groups: ExperienceLogoGroup[]
+  }
 }
 
 // Education Types

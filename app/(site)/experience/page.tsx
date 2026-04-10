@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { homePageData } from '@/data/homePageData'
 import PageHero from '@/components/ui/PageHero'
 import Experience from '@/components/sections/Experience'
+import ExperienceLogos from '@/components/sections/ExperienceLogos'
+import GithubActivity from '@/components/sections/GithubActivity'
 import Education from '@/components/sections/Education'
 
 export const metadata: Metadata = {
@@ -23,6 +25,8 @@ export default function ExperiencePage() {
         subtitle="My professional journey and academic background."
       />
       <Experience data={experience} />
+      {experience.logos && <ExperienceLogos data={experience.logos} />}
+      <GithubActivity username="CasieSyn" />
       <Education data={education} />
     </>
   )

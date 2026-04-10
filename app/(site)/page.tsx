@@ -3,8 +3,8 @@ import { homePageData } from '@/data/homePageData'
 import Hero from '@/components/sections/Hero'
 import Brands from '@/components/sections/Brands'
 import About from '@/components/sections/About'
-import PersonalProjectsPreview from '@/components/sections/PersonalProjectsPreview'
-
+import ExperienceLogos from '@/components/sections/ExperienceLogos'
+const PersonalProjectsPreview = dynamic(() => import('@/components/sections/PersonalProjectsPreview'))
 const Service = dynamic(() => import('@/components/sections/Service'))
 const Testimonial = dynamic(() => import('@/components/sections/Testimonial'))
 const Contact = dynamic(() => import('@/components/sections/Contact'))
@@ -33,6 +33,7 @@ export default function Home() {
     brands,
     about,
     personalProjects,
+    experience,
     service,
     testimonial,
     contact,
@@ -45,6 +46,19 @@ export default function Home() {
       <Brands data={brands} />
       <WaveDivider flip />
       <PersonalProjectsPreview data={personalProjects} />
+      {experience.logos && (
+        <ExperienceLogos
+          variant="inline"
+          inlineTagline="Teams I've shipped real work for"
+          data={{
+            sectionHeading: {
+              miniTitle: 'Trusted By',
+              title: '',
+            },
+            groups: experience.logos.groups.filter((g) => g.title === 'Companies'),
+          }}
+        />
+      )}
       <About data={about} techCount={brands.length} />
       <WaveDivider />
       <Testimonial data={testimonial} />

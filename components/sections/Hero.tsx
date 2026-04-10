@@ -38,14 +38,7 @@ export default function Hero({ data, socialData }: HeroProps) {
     // Defer to yield to main thread
     const timeoutId = setTimeout(() => {
       const ctx = gsap.context(() => {
-        // Initial hidden states (inside context so they revert on cleanup)
-        gsap.set([nameRef.current, headlineRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
-          y: 40,
-          opacity: 0,
-        })
-        gsap.set(imageRef.current, { scale: 0.9, opacity: 0 })
-        gsap.set(glowRef.current, { scale: 0.5, opacity: 0 })
-
+        // Initial hidden states are defined in CSS (_style.scss) to avoid forced reflow
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
         tl.to(nameRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.2)
@@ -231,6 +224,9 @@ export default function Hero({ data, socialData }: HeroProps) {
                 width={600}
                 height={600}
                 priority
+                sizes="(max-width: 991px) 100vw, 50vw"
+                placeholder="blur"
+                blurDataURL="data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoIAAgAAkA4JZQCdAEO/hepgAAA/vxGuf/YLDf/xKD/5mLn/7jQv/VJn/+2gj/9b6AAAA=="
                 style={{ width: '100%', height: 'auto' }}
                 className="hero-image"
               />

@@ -111,10 +111,10 @@ export default function About({ data, techCount }: AboutProps) {
     <section className="about-section section" id="about" ref={sectionRef}>
       <div className="container">
         <div className="effect-1" aria-hidden="true">
-          <Image src="/images/effect-1.svg" alt="" width={200} height={200} />
+          <Image src="/images/effects/effect-1.svg" alt="" width={200} height={200} />
         </div>
         <div className="effect-2" aria-hidden="true">
-          <Image src="/images/effect-2.svg" alt="" width={200} height={200} />
+          <Image src="/images/effects/effect-2.svg" alt="" width={200} height={200} />
         </div>
         <div className="about-grid">
           <div className="about-image-col" ref={imageRef}>
