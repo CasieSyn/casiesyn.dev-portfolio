@@ -4,7 +4,7 @@ import Hero from '@/components/sections/Hero'
 import Brands from '@/components/sections/Brands'
 import About from '@/components/sections/About'
 import ExperienceLogos from '@/components/sections/ExperienceLogos'
-const PersonalProjectsPreview = dynamic(() => import('@/components/sections/PersonalProjectsPreview'))
+import PersonalProjectsPreview from '@/components/sections/PersonalProjectsPreview'
 const Service = dynamic(() => import('@/components/sections/Service'))
 const Testimonial = dynamic(() => import('@/components/sections/Testimonial'))
 const Contact = dynamic(() => import('@/components/sections/Contact'))
