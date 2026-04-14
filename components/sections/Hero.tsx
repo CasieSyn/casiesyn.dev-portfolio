@@ -38,7 +38,13 @@ export default function Hero({ data, socialData }: HeroProps) {
     // Defer to yield to main thread
     const timeoutId = setTimeout(() => {
       const ctx = gsap.context(() => {
-        // Initial hidden states are defined in CSS (_style.scss) to avoid forced reflow
+        gsap.set([nameRef.current, headlineRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
+          y: 40,
+          opacity: 0,
+        })
+        gsap.set(imageRef.current, { scale: 0.9, opacity: 0 })
+        gsap.set(glowRef.current, { scale: 0.5, opacity: 0 })
+
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
 
         tl.to(nameRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.2)

@@ -202,18 +202,6 @@ a {
       padding-bottom: 30px;
     }
 
-    // Initial hidden states for GSAP entrance animation (avoids forced reflow)
-    .hero-intro,
-    .hero-name,
-    .hero-typing,
-    > .text,
-    .hero-status-badge,
-    .btn-bar,
-    > .mt-4 {
-      opacity: 0;
-      transform: translateY(40px);
-    }
-
     .hero-intro {
       color: rgba(255, 255, 255, 0.5);
       font-weight: 500;
@@ -323,13 +311,6 @@ a {
     justify-content: center;
     align-items: center;
     height: 100%;
-    opacity: 0;
-    transform: scale(0.9);
-
-    .hero-glow {
-      opacity: 0;
-      transform: scale(0.5);
-    }
     @include down-md {
       min-height: 300px;
     }
