@@ -5,7 +5,7 @@ export const homePageData: HomePageData = {
     imgUrl: '/images/banners/home-banner-full.webp',
     name: 'Casey Sinoy',
     heading: 'Full Stack Developer',
-    typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Expert', 1500, 'Next.js Developer', 1500, 'SaaS Platform Builder', 1500],
+    typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Developer', 1500, 'Next.js Developer', 1500, 'Web Platform Builder', 1500],
     description:
       'I build and maintain web applications, SaaS platforms, and client websites for Australian businesses — specializing in React, Next.js, PHP, and WordPress.',
     statusBadge: 'Open to Opportunities',
@@ -169,25 +169,32 @@ export const homePageData: HomePageData = {
         id: 'lotatlasph',
         thumbUrl: '/images/blog/blog_2.png',
         title: 'LotAtlasPH',
-        tagline: "Philippines' First Map-First Land Marketplace",
+        tagline: "A Map-First Land Marketplace for the Philippines",
         description:
-          "The Philippine land market has a transparency problem. Listings are scattered across Facebook groups with vague descriptions — 'near the highway,' 'beside the barangay hall.' OFWs wire hundreds of thousands of pesos for lots they've never seen. No maps. No boundaries. No verification.\n\nSo I built LotAtlasPH — a map-first, land-only marketplace built specifically for the Philippines. Sellers draw actual lot boundaries directly on an interactive map. Buyers browse, filter, and inquire without needing an account. Everything is visible, verifiable, and direct.\n\nIt's a fully functional end-to-end platform — not just a prototype. Sellers get a full dashboard to post and manage listings. Buyers can save favorites and send inquiries. A lot claim system lets rightful owners verify and take ownership of existing listings. An admin panel handles verification, duplicate detection, and user management. Free, mobile-first, and built entirely on free-tier infrastructure.",
+          "Bumili ng lupa nang may tiwala — buy land with confidence. Buying land in the Philippines should be one of the proudest moments in a Filipino's life. Instead, it's one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups, in screenshots passed between relatives, in handwritten 'FOR SALE' tarpaulins along the highway. Prices are inconsistent. Boundaries are vague. Titles are sometimes fake.\n\nLotAtlasPH is a map-first marketplace in the Philippines focused exclusively on land — not houses, not condos — with the tools, transparency, and trust signals that land transactions actually need. Users explore land by panning and zooming a full-screen map. Every available lot appears as a price pin, with photos, price per sqm, area, classification, boundary overlays, and verification status in one glance.\n\nThe platform includes a 3-tier trust system (Unclaimed, Claimed, Verified), land intelligence layers (price comparison, flood awareness, elevation/terrain), and OFW-specific tools: a complete OFW Land Buying Guide, Special Power of Attorney templates modeled after Philippine consulate formats, and a 9-step Due Diligence Checklist covering typical Philippine land transaction steps. Built solo from General Santos City. Free for every Filipino who has ever asked, 'Saan ba talaga 'yan? Magkano kada square meter? Tunay ba 'tong nagbebenta?'",
         features: [
-          'Leaflet-based interactive map with real lot markers and GeoJSON boundary polygon overlays',
-          'Sellers draw actual lot boundaries during listing creation — buyers see exactly what they\'re getting',
-          'Land-type and price-range filtering on a live map interface',
-          'Lot detail pages with direct seller contact via Messenger, Viber, and phone',
-          'Full seller dashboard — post lots, upload photos, manage inquiries, track listing status',
-          'Buyer anonymous browsing — save favorites and send inquiries without an account',
-          'Lot claim system — rightful owners can verify identity and take ownership of existing listings',
+          'Full-screen map-first search — browse by panning and zooming, not scrolling through listing cards',
+          'Visualized lot boundaries drawn directly on satellite imagery using GeoJSON polygons',
+          'Price comparison per square meter against nearby lots (below average, average, above)',
+          'Flood hazard map overlay highlighting areas with known surface water risk',
+          'Elevation and terrain context — critical for farm and agricultural lot decisions',
+          '3-tier trust system: Unclaimed, Claimed, and Verified listings with visible trust signals',
+          'OFW Land Buying Guide walking through the entire process from search to title transfer',
+          'Special Power of Attorney (SPA) templates modeled after Philippine consulate formats for remote authorization',
+          '9-step Due Diligence Checklist covering Register of Deeds, tax declarations, DAR coverage, zoning, BIR, and title transfer (informational only, not legal advice)',
+          'Per-lot due diligence progress tracking for step-by-step buyer notes',
+          'Seller dashboard — post lots with location pinning, boundary drawing, photo uploads, and inquiry management',
+          'Anonymous buyer browsing — save favorites and send inquiries without an account',
+          'Lot claim system for rightful owners to verify identity and take ownership of existing listings',
           'Admin panel for verification, duplicate detection, user management, and platform-wide stats',
-          'Fully mobile-first and free — built entirely on free-tier infrastructure',
+          'Fully free for core experience — no listing fees, no subscriptions, no hidden costs',
+          'Mobile-first PWA installable on Android/iOS with offline support via Workbox',
         ],
         techStack: ['React 19', 'TypeScript', 'Vite', 'React Router v7', 'Leaflet', 'Supabase', 'Node.js', 'Express', 'PostgreSQL', 'Vercel', 'PWA'],
         liveUrl: 'https://lotatlasph.caseysinoy.dev/',
-        challenge: 'OFWs and land buyers in the Philippines have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, and no boundary data.',
-        approach: 'Built a Leaflet-based map-first marketplace where sellers draw real lot boundaries during listing, buyers browse and inquire anonymously, and an admin panel handles verification and duplicate detection.',
-        impact: 'Fully functional end-to-end marketplace live at lotatlasph.caseysinoy.dev — solving a transparency problem in a market with over 2 million active land disputes. Next milestones: government cadastral data integration and OFW remote buying tools.',
+        challenge: 'OFWs and ordinary Filipino land buyers have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, no boundaries, and limited verification. Buyers face risks like title disputes, pricing opacity, and unclear boundaries, and existing property portals are built for condos in Metro Manila, not land in the provinces.',
+        approach: 'Built a map-first, land-only marketplace where sellers draw real lot boundaries during listing creation, buyers browse and inquire anonymously, and a 3-tier trust system (Unclaimed/Claimed/Verified) makes the verification level visible. Dedicated OFW tools include an SPA template library, a 9-step Due Diligence Checklist covering typical Philippine land transaction steps, and progress tracking per lot. Free for all — no listing fees, no subscriptions.',
+        impact: 'Live and fully functional end-to-end marketplace serving the SOCCSKSARGEN region (General Santos, Sarangani, South Cotabato) with organic growth already happening into Palawan, Bicol, Davao, and Batangas. Built solo, zero-peso budget, free-tier infrastructure. Early peer feedback from Philippine developer communities has informed the product direction. Mission: shift the information asymmetry back toward ordinary Filipino buyers and honest small sellers. Open for collaboration with LGUs, DRRM offices, academic researchers, brokers, legal professionals, and press.',
         status: 'Live',
         featured: true,
       },
@@ -197,7 +204,7 @@ export const homePageData: HomePageData = {
         title: 'KinLahi',
         tagline: 'The Digital Home for Filipino Families, Everywhere',
         description:
-          'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics (Cozi, FamilyWall) or ancestry research (Ancestry, FamilySearch) in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy market was valued at USD 5.99B in 2025 (11.38% CAGR through 2033), and the family tracking app market is projected to exceed USD 3.93B by 2033. The Philippines — where 10.8M OFWs sent a record USD 35.63B in remittances in 2025 — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where 80%+ of Filipinos access the internet via smartphone.',
+          'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics or ancestry research in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy and family tracking app markets are projected to grow into multi-billion dollar categories over the coming years. The Philippines — with millions of OFWs sending billions in annual remittances — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where most Filipinos access the internet via smartphone.',
         features: [
           'Private, invite-only family hub — every clan is its own secure space',
           'Interactive family tree and genealogy tools for multi-generational lineage',
@@ -233,7 +240,7 @@ export const homePageData: HomePageData = {
           'Investment portfolio tracking for stocks, mutual funds, crypto and real estate',
           'Recurring reminders for contribution deadlines, bill payments, and salary dates',
           'Dark mode support with fully mobile-responsive design',
-          'Free forever — no premium tiers, no credit card required',
+          'Currently free — no premium tiers, no credit card required',
         ],
         techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
         liveUrl: 'https://sahod-io.vercel.app',
@@ -266,7 +273,7 @@ export const homePageData: HomePageData = {
         githubUrl: 'https://github.com/CasieSyn/EatEase',
         challenge: '"What do I cook with what I have?" — that question wastes more time, food, and money than most people realize. Started as a class prototype, I decided to build it from scratch into a fully working app.',
         approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, 400+ trained label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
-        impact: 'From school prototype to a cross-platform app with real AI integration, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expires March 12, 2026, after which the app will go offline permanently.',
+        impact: 'From school prototype to a cross-platform app with real AI integration, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expires March 12, 2026, after which the app will go offline.',
         status: 'Offline',
       },
       {
@@ -316,7 +323,7 @@ export const homePageData: HomePageData = {
           url: 'www.carrierstreetchiro.com.au',
           challenge: 'A family chiropractic practice with 15+ years of expertise needed a new professional web presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology in Benalla, Victoria.',
           approach: 'Built a fully responsive WordPress site with custom Tailwind CSS, SEO-optimized service pages covering 10+ treatment areas, intuitive booking integration, and life-stage care pages for babies, pregnancy, aging, and sports.',
-          impact: 'Delivered a professional healthcare website for a clinic with 2,300+ patients treated and a 5.0 Google rating — establishing their online credibility in the local market.',
+          impact: 'Delivered a professional healthcare website that establishes online credibility and supports patient inquiries in the local market.',
           role: 'Full Stack WordPress Developer',
         },
       },
@@ -329,7 +336,7 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Fitness Business Website - Matt Papa Coaching',
           description:
-            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with real testimonials and measurable results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that effectively converts visitors into coaching clients, showcasing real client transformations like 12kg weight loss results.',
+            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with real testimonials and measurable results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that effectively converts visitors into coaching clients, showcasing real client transformations like transformation stories.',
           type: 'Client Website',
           languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
@@ -337,7 +344,7 @@ export const homePageData: HomePageData = {
           url: 'mattpapacoaching.com.au',
           challenge: 'A certified personal trainer and 2x Pro Natural Bodybuilder needed a conversion-focused website to showcase his coaching packages and attract new clients in Australia.',
           approach: 'Developed a dynamic WordPress site with a client transformation gallery, tiered pricing for 4 coaching packages (Face to Face, Online, Couples, Competition Prep), and integrated inquiry forms for lead generation.',
-          impact: 'Professional fitness website showcasing real client transformations (12kg weight loss results), effectively converting visitors into coaching clients.',
+          impact: 'Professional fitness website showcasing real client transformations (transformation stories), effectively converting visitors into coaching clients.',
           role: 'Full Stack WordPress Developer',
         },
       },
@@ -391,7 +398,7 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Premium Tequila Bar Website - Miranda Bar',
           description:
-            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Currently in staging — delivering a high-energy website for Melbourne\'s hottest tequila bar with seamless event and booking integration.',
+            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Currently in staging — delivering a high-energy website for a premium Melbourne tequila bar with seamless event and booking integration.',
           type: 'Bar & Nightlife Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
@@ -545,7 +552,7 @@ export const homePageData: HomePageData = {
   experience: {
     sectionHeading: {
       miniTitle: 'Experience',
-      title: 'Proven <span>Track Record</span>',
+      title: 'Professional <span>Journey</span>',
     },
     allExperience: [
       {
@@ -626,7 +633,7 @@ export const homePageData: HomePageData = {
         location: 'J. Catolico Sr. Ave, General Santos City',
         duration: '2021 - 2025',
         honors: 'Cum Laude',
-        gwa: '1.37',
+        gwa: '1.37 (Philippine scale, ~3.9/4.0 GPA equivalent)',
         description: 'Graduated with Latin honors. Best Thesis Nomination for DermoCura - a mobile application for skin diagnosis with appointment system.',
       },
       {
@@ -645,30 +652,31 @@ export const homePageData: HomePageData = {
       title: 'Professional <span>Testimonials</span>',
     },
     allTestimonial: [
+      // Hidden until real names/permission obtained:
+      // {
+      //   reviewText:
+      //     'Casey was a dedicated intern who showed strong technical abilities and willingness to learn. She collaborated well with the team and delivered quality work on assigned projects. Her professional attitude and problem-solving skills were valuable to our department.',
+      //   avatarImg: '/images/avatar-1.jpg',
+      //   avatarName: 'Team Supervisor',
+      //   avatarCompany: 'TSP Marine Industries',
+      // },
+      // {
+      //   reviewText:
+      //     'Casey demonstrated academic excellence throughout her studies, earning Cum Laude honors. Her thesis project showed strong technical implementation and problem-solving capabilities. She was a reliable student committed to producing quality work.',
+      //   avatarImg: '/images/avatar-2.jpg',
+      //   avatarName: 'Academic Supervisor',
+      //   avatarCompany: 'STI College',
+      // },
       {
         reviewText:
-          'Casey was a dedicated intern who showed strong technical abilities and willingness to learn. She collaborated well with the team and delivered quality work on assigned projects. Her professional attitude and problem-solving skills were valuable to our department.',
-        avatarImg: '/images/avatar-1.jpg',
-        avatarName: 'Team Supervisor',
-        avatarCompany: 'TSP Marine Industries',
-      },
-      {
-        reviewText:
-          'Casey demonstrated academic excellence throughout her studies, earning Cum Laude honors. Her thesis project showed strong technical implementation and problem-solving capabilities. She was a reliable student committed to producing quality work.',
-        avatarImg: '/images/avatar-2.jpg',
-        avatarName: 'Academic Supervisor',
-        avatarCompany: 'STI College',
-      },
-      {
-        reviewText:
-          'Casey provided reliable IT and administrative support for our conferences. She was organized, professional, and handled technical tasks efficiently. Her attention to detail and ability to manage multiple responsibilities made her a dependable team member.',
+          'I\'ve had the pleasure of seeing Casey Sinoy in action, and I can truly say she has a genuine heart for community service. She\'s always ready to lend a hand, whether it was during the 22nd, 23rd, and 24th National Tuna Congress, the 33rd Mindanao Business Conference, or the 8th Philippine International Farm Tourism Conference. Casey shows up, works hard, and does it all with a positive attitude. Her commitment and willingness to serve not only helped make those events successful but also made our school proud. Casey truly deserves the Community Service Award because she\'s always all in when it comes to helping others.',
         avatarImg: '/images/avatar-3.jpg',
-        avatarName: 'Event Coordinator',
-        avatarCompany: 'Conference Secretariat Team',
+        avatarName: 'Ali Nur',
+        avatarCompany: 'Event Coordinator, Conference Secretariat Team',
       },
       {
         reviewText:
-          'Casey has been an outstanding addition to Falcon Media from day one. Her growth and development have been truly impressive, and we\'re proud to have her on the team.',
+          'Well done Casey! You\'ve been an excellent addition to Falcon Media since the day you were hired. Very proud and impressed of your growth and development.',
         avatarImg: '/images/logos/falcon-media.jpg',
         avatarName: 'Jake Falcon',
         avatarCompany: 'CEO & Owner, Falcon Media',

@@ -13,17 +13,20 @@ interface TestimonialProps {
 export default function Testimonial({ data }: TestimonialProps) {
   const { sectionHeading, allTestimonial } = data
   const sectionRef = useRef<HTMLElement>(null)
-  const marqueeRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (!gridRef.current) return
+      const cards = gridRef.current.querySelectorAll('.testimonial-card')
       gsap.fromTo(
-        marqueeRef.current,
+        cards,
         { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.7,
+          stagger: 0.15,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -53,21 +56,17 @@ export default function Testimonial({ data }: TestimonialProps) {
           title={sectionHeading.title}
           variant="text-center"
         />
-      </div>
-      <div className="testimonial-marquee-wrapper" ref={marqueeRef}>
-        <div className="testimonial-marquee-track">
-          <div className="testimonial-marquee-content">
-            {[...items, ...items].map((item, index) => (
-              <div className="testimonial-card" key={index}>
-                <div className="testimonial-quote-icon">&ldquo;</div>
-                <div className="t-text">{item.reviewText}</div>
-                <div className="t-person">
-                  <h6>{item.avatarName}</h6>
-                  <span>{item.avatarCompany}</span>
-                </div>
+        <div className={`testimonials-grid count-${items.length}`} ref={gridRef}>
+          {items.map((item, index) => (
+            <div className="testimonial-card" key={index}>
+              <div className="testimonial-quote-icon">&ldquo;</div>
+              <div className="t-text">{item.reviewText}</div>
+              <div className="t-person">
+                <h6>{item.avatarName}</h6>
+                <span>{item.avatarCompany}</span>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
