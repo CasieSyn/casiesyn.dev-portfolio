@@ -74,7 +74,7 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
               {allProjects?.map((project) => (
                 <div key={project.id}>
                   <div
-                    className={`personal-project-card${project.status === 'Coming Soon' ? ' coming-soon-card' : ''}`}
+                    className={`personal-project-card${project.status === 'Coming Soon' ? ' coming-soon-card' : ''}${project.featured ? ' personal-project-card--featured' : ''}`}
                   >
                     <div className="personal-project-card-glow" />
                     <div className="personal-project-card-border" />
@@ -94,6 +94,12 @@ export default function PersonalProjects({ data }: PersonalProjectsProps) {
                               <div className="project-thumb-placeholder">
                                 <Icon icon="bi:image" />
                                 <span>Preview Coming Soon</span>
+                              </div>
+                            )}
+                            {project.featured && (
+                              <div className="featured-badge">
+                                <Icon icon="bi:star-fill" />
+                                Featured
                               </div>
                             )}
                             <div className={`status-badge${project.status === 'Coming Soon' ? ' status-coming-soon' : project.status === 'In Development' ? ' status-development' : project.status === 'Offline' ? ' status-offline' : ''}`}>

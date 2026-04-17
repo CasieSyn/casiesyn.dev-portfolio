@@ -58,7 +58,7 @@ export default function PersonalProjectsPreview({ data }: PersonalProjectsPrevie
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
-              className="preview-project-card"
+              className={`preview-project-card${project.featured ? ' preview-project-card--featured' : ''}`}
             >
               <div className="preview-card-image">
                 {project.thumbUrl ? (
@@ -72,6 +72,12 @@ export default function PersonalProjectsPreview({ data }: PersonalProjectsPrevie
                   <div className="project-thumb-placeholder">
                     <Icon icon="bi:image" />
                     <span>Preview Coming Soon</span>
+                  </div>
+                )}
+                {project.featured && (
+                  <div className="featured-badge">
+                    <Icon icon="bi:star-fill" />
+                    Featured
                   </div>
                 )}
                 <div className="status-badge">

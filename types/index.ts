@@ -92,6 +92,7 @@ export interface PersonalProject {
   approach?: string
   impact?: string
   status: 'Live' | 'In Development' | 'Beta' | 'Coming Soon' | 'Offline'
+  featured?: boolean
 }
 
 export interface PersonalProjectsData {
