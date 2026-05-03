@@ -21,6 +21,7 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
   const [isOpen, setIsOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const placeholderRef = useRef<HTMLDivElement>(null)
+  const boundaryRef = useRef<HTMLElement | null>(null)
 
   const OFFSET_TOP = 120
 
@@ -29,6 +30,10 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
     checkMobile()
     window.addEventListener('resize', checkMobile)
     return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  useEffect(() => {
+    boundaryRef.current = document.querySelector<HTMLElement>('.blog-detail-content')
   }, [])
 
   const update = useCallback(() => {
@@ -54,11 +59,21 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
     }
 
     const placeholderTop = placeholderRef.current.getBoundingClientRect().top + window.scrollY
-    if (window.scrollY + OFFSET_TOP >= placeholderTop) {
-      setStickyTop(OFFSET_TOP)
-    } else {
+    if (window.scrollY + OFFSET_TOP < placeholderTop) {
       setStickyTop(null)
+      return
     }
+
+    // Bound the sticky position so the TOC never extends below the article content
+    let topPx = OFFSET_TOP
+    if (boundaryRef.current) {
+      const boundaryBottom = boundaryRef.current.getBoundingClientRect().bottom
+      const maxTop = boundaryBottom - navRef.current.offsetHeight
+      if (maxTop < OFFSET_TOP) {
+        topPx = maxTop
+      }
+    }
+    setStickyTop(topPx)
   }, [items, isMobile])
 
   useEffect(() => {

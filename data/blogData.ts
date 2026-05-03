@@ -118,7 +118,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '5 min read',
     category: 'PropTech',
     tags: ['Philippines', 'PropTech', 'Land', 'GIS', 'OFW', 'Filipino'],
-    sourceUrl: 'https://lotatlasph.caseysinoy.dev/',
+    sourceUrl: 'https://lotatlasph.com/',
     sourceLabel: 'Try LotAtlasPH — Early Access',
     content: [
       {
@@ -130,6 +130,14 @@ export const blogPosts: BlogPost[] = [
         type: 'paragraph',
         content:
           '(Buy land with confidence. Show where, show how much, show who.)',
+      },
+      {
+        type: 'recognition',
+        outlet: 'BetterGov.PH',
+        outletUrl: 'https://www.facebook.com/share/p/1CmBhhA3bg/',
+        ctaLabel: 'Read the BetterGov.PH feature',
+        content:
+          'LotAtlasPH is a community-powered, map-first marketplace designed to make every property deal clear, honest, and informed.',
       },
       {
         type: 'heading',

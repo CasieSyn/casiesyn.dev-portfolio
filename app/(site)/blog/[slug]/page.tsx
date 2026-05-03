@@ -186,6 +186,32 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       />
                     </div>
                   )
+                case 'recognition':
+                  return (
+                    <aside key={idx} className="blog-recognition">
+                      <span className="blog-recognition-eyebrow">
+                        <Icon icon="bi:star-fill" />
+                        Featured In
+                      </span>
+                      {section.outlet && (
+                        <h3 className="blog-recognition-outlet">{section.outlet}</h3>
+                      )}
+                      {section.content && (
+                        <p className="blog-recognition-quote">&ldquo;{section.content}&rdquo;</p>
+                      )}
+                      {section.outletUrl && (
+                        <a
+                          className="blog-recognition-cta"
+                          href={section.outletUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {section.ctaLabel || 'Read the feature'}
+                          <Icon icon="bi:arrow-up-right" />
+                        </a>
+                      )}
+                    </aside>
+                  )
                 default:
                   return null
               }

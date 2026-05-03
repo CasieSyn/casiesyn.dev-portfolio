@@ -268,10 +268,14 @@ export interface BlogPost {
 }
 
 export interface BlogSection {
-  type: 'paragraph' | 'heading' | 'quote' | 'list' | 'image'
+  type: 'paragraph' | 'heading' | 'quote' | 'list' | 'image' | 'recognition'
   content: string
   items?: string[]
   alt?: string
+  outlet?: string
+  outletUrl?: string
+  outletDate?: string
+  ctaLabel?: string
 }
 
 // Form Types

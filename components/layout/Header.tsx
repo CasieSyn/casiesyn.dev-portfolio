@@ -72,7 +72,8 @@ export default function Header() {
           <div className="header-actions">
             <a
               href="/resume/casey-sinoy-resume.pdf"
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="nav-btn-resume d-none d-lg-inline-flex"
             >
               Resume
