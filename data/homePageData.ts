@@ -7,7 +7,7 @@ export const homePageData: HomePageData = {
     heading: 'Full Stack Developer',
     typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Developer', 1500, 'Next.js Developer', 1500, 'Web Platform Builder', 1500],
     description:
-      'I build and maintain web applications, SaaS platforms, and client websites for Australian businesses — specializing in React, Next.js, PHP, and WordPress.',
+      'I build modern web applications, SaaS platforms, and client websites — specializing in Next.js, React, TypeScript, PHP, and WordPress.',
     statusBadge: 'Open to Opportunities',
     buttons: [
       {
@@ -87,8 +87,16 @@ export const homePageData: HomePageData = {
       alt: 'Tailwind CSS',
     },
     {
+      src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/shadcnui.svg',
+      alt: 'shadcn/ui',
+    },
+    {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
       alt: 'Node.js',
+    },
+    {
+      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bun/bun-original.svg',
+      alt: 'Bun',
     },
     {
       src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
@@ -136,7 +144,7 @@ export const homePageData: HomePageData = {
     miniTitle: 'Why Hire Me',
     title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
     description:
-      'Cum Laude Computer Science graduate currently working full-time for an Australian digital media company. I\'ve delivered 4 live client websites, have 3 more in staging, and completed 2 mockup designs — 9 client projects total for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce. I also maintain 27+ live websites and build my own platforms: a map-first land marketplace (LotAtlasPH), a Philippine salary dashboard (Sahod.io), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
+      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. Delivered 9 client projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce — 4 live, 3 in staging, and 2 mockup designs — and built my own platforms: a map-first land marketplace (LotAtlasPH), a Philippine salary dashboard (Sahod.io), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
     funfacts: [
@@ -152,7 +160,7 @@ export const homePageData: HomePageData = {
       },
       {
         title: 'Technologies Used',
-        number: 22,
+        number: 24,
         showPlus: true,
       },
     ],
@@ -200,9 +208,10 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'kinlahi',
-        thumbUrl: '',
+        thumbUrl: '/images/projects/kinlahi-coming-soon.png',
         title: 'KinLahi',
         tagline: 'The Digital Home for Filipino Families, Everywhere',
+        hiddenFromHome: true,
         description:
           'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics or ancestry research in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy and family tracking app markets are projected to grow into multi-billion dollar categories over the coming years. The Philippines — with millions of OFWs sending billions in annual remittances — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where most Filipinos access the internet via smartphone.',
         features: [
@@ -556,6 +565,15 @@ export const homePageData: HomePageData = {
     },
     allExperience: [
       {
+        designation: 'Full Stack Developer — Marketing Site Lead',
+        company: 'REALTY ONE GROUP PHILIPPINES (ROG PH) | REMOTE',
+        duration: 'MAY 2026 - PRESENT',
+        jobType: 'Contract',
+        companyTitle: 'Key Achievements & Responsibilities',
+        companyDescription:
+          '• Full Stack Developer contributing to the public marketing site at <strong>realtyonegroup.ph</strong>, built on a modern Next.js App Router stack<br>• Working alongside the engineering team on front-end and back-end development<br>• End-to-end delivery across the stack — from UI implementation through to production deployment<br>• Building public-facing features that serve real-estate use cases in the Philippine market<br>• Engineering to modern web performance and SEO best practices appropriate for real-estate websites<br>• Technologies: Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui',
+      },
+      {
         designation: 'BAU Unit Manager',
         company: 'FALCON MEDIA AUSTRALIA | REMOTE',
         duration: 'SEP 2025 - MAY 2026',
@@ -601,6 +619,7 @@ export const homePageData: HomePageData = {
         {
           title: 'Companies',
           logos: [
+            { src: '/images/logos/ROG.png', alt: 'Realty ONE Group Philippines', href: 'https://www.realtyonegroup.ph/' },
             { src: '/images/logos/FM.png', alt: 'Falcon Media Australia', href: 'https://falconmedia.com.au/' },
             { src: '/images/logos/SE.webp', alt: 'Simply Expanding Digital Marketing Services', href: 'https://simplyexpanding.com/' },
             { src: '/images/logos/TSP.png', alt: 'TSP Marine Industries', href: 'https://tspmi.com.ph/' },

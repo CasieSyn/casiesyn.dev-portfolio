@@ -17,7 +17,7 @@ export default function PersonalProjectsPreview({ data }: PersonalProjectsPrevie
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
 
-  const previewProjects = allProjects.slice(0, 3)
+  const previewProjects = allProjects.filter((p) => !p.hiddenFromHome).slice(0, 3)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
