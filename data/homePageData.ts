@@ -155,7 +155,7 @@ export const homePageData: HomePageData = {
       },
       {
         title: 'Years of Coding Experience',
-        number: 1,
+        number: 2,
         showPlus: true,
       },
       {
@@ -175,7 +175,7 @@ export const homePageData: HomePageData = {
     allProjects: [
       {
         id: 'lotatlasph',
-        thumbUrl: '/images/blog/blog_2.png',
+        thumbUrl: '/images/projects/lotatlasph.png',
         title: 'LotAtlasPH',
         tagline: "A Map-First Land Marketplace for the Philippines",
         description:
@@ -208,10 +208,9 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'kinlahi',
-        thumbUrl: '/images/projects/kinlahi-coming-soon.png',
+        thumbUrl: '/images/projects/kinlahi.png',
         title: 'KinLahi',
         tagline: 'The Digital Home for Filipino Families, Everywhere',
-        hiddenFromHome: true,
         description:
           'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics or ancestry research in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy and family tracking app markets are projected to grow into multi-billion dollar categories over the coming years. The Philippines — with millions of OFWs sending billions in annual remittances — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where most Filipinos access the internet via smartphone.',
         features: [
@@ -226,11 +225,11 @@ export const homePageData: HomePageData = {
           'Mobile-first PWA architected for smartphone-dominant access',
         ],
         techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'PWA'],
-        liveUrl: '#',
+        liveUrl: 'https://kinlahi-web.vercel.app/',
         challenge: 'Filipino families — especially those scattered across OFW diaspora — have no single platform that unifies genealogy, event coordination, memory preservation, fundraising, and daily communication. Existing tools serve either nuclear-household logistics or ancestry research in isolation.',
         approach: 'Building a private, invite-only mobile-first platform that merges genealogy and family coordination with OFW-ready tools, under a freemium model that removes adoption friction.',
         impact: 'Mission: preserve family identity, strengthen intergenerational bonds, and simplify extended family coordination — for Filipino families everywhere, whether together or apart. Vision: the most trusted digital home for Filipino families.',
-        status: 'Coming Soon',
+        status: 'Live',
       },
       {
         id: 'sahod-io',
@@ -412,7 +411,7 @@ export const homePageData: HomePageData = {
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
-          url: 'mirandabar.thefeatherapp.com.au',
+          url: 'mirandabar.com.au',
           challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences.',
           approach: 'Built a dynamic WordPress site with weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays), VIP booth booking, party packages, and happy hour promotions.',
           impact: 'Currently in staging — delivering a high-energy website with seamless event and booking integration for Melbourne\'s premium tequila bar.',
@@ -471,7 +470,7 @@ export const homePageData: HomePageData = {
           languages: 'HTML5, Tailwind CSS, JavaScript',
           platform: 'Static Mockup',
           country: 'Australia',
-          url: '',
+          url: 'daziscoops.thefeatherapp.com.au',
           challenge: 'A brand-new Australian mystery gift box brand with no prior website needed a fun, engaging single-page marketing site to drive DM-to-order sales via Instagram and TikTok — with no live checkout required.',
           approach: 'Designed a vibrant single-page site with a product showcase, "How it Works" flow, a 28-image new drops gallery, social media CTAs, and an interactive Lucky Charm game — using a gender-neutral pink/green/orange palette with Gluten and Poppins fonts.',
           role: 'Frontend Developer & UI Designer',

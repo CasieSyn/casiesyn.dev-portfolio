@@ -286,7 +286,7 @@ export function ClientProjectsSchema() {
       name: 'Miranda Bar - Premium Tequila Bar Website',
       description:
         'Dynamic WordPress website for a premium tequila bar on Flinders Lane, Melbourne CBD. Events calendar, VIP booth booking, and party package pages.',
-      url: 'https://mirandabar.thefeatherapp.com.au',
+      url: 'https://mirandabar.com.au',
       image: `${baseUrl}/images/projects/miranda-bar.png`,
       author: { '@id': `${baseUrl}/#person` },
       genre: 'Bar & Nightlife Website',
@@ -356,7 +356,7 @@ export function ProjectCollectionSchema() {
         '@type': 'ListItem',
         position: 6,
         name: 'Miranda Bar',
-        url: 'https://mirandabar.thefeatherapp.com.au',
+        url: 'https://mirandabar.com.au',
         item: { '@id': `${baseUrl}/#miranda-bar` },
       },
       {
