@@ -14,6 +14,7 @@ export interface HeroData {
   typingText: (string | number)[]
   description: string
   statusBadge?: string
+  location?: string
   buttons: HeroButton[]
 }
 
@@ -28,6 +29,11 @@ export interface SocialButton {
 export interface Brand {
   src: string
   alt: string
+}
+
+// Technical Skills logo, grouped on screen by category
+export interface SkillLogo extends Brand {
+  category: string
 }
 
 // About Section Types
@@ -68,7 +74,7 @@ export interface Project {
   thumbUrl: string
   title: string
   subTitle: string
-  status?: 'Live' | 'Staging' | 'Mockup'
+  status?: 'Live' | 'Staging' | 'Mockup' | 'Taken Over'
   details: ProjectDetail
 }
 
@@ -88,6 +94,8 @@ export interface PersonalProject {
   techStack: string[]
   liveUrl: string
   githubUrl?: string
+  // "owner/repo" used to fetch the commit count; works for private repos, never shown as a link
+  githubRepo?: string
   challenge?: string
   approach?: string
   impact?: string
@@ -185,11 +193,13 @@ export interface ExperienceData {
 
 // Education Types
 export interface Education {
+  icon?: string
   degree: string
   school: string
-  location: string
+  location?: string
   duration: string
   honors?: string
+  award?: string
   gwa?: string
   description?: string
 }
@@ -240,7 +250,7 @@ export interface SectionHeading {
 export interface HomePageData {
   hero: HeroData
   socialBtns: SocialButton[]
-  brands: Brand[]
+  brands: SkillLogo[]
   about: AboutData
   personalProjects: PersonalProjectsData
   projects: ProjectsData

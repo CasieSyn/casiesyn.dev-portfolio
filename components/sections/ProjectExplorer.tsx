@@ -111,7 +111,9 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
                   {project.category}
                 </span>
                 {project.status && (
-                  <span className="card-status">
+                  <span
+                    className={`card-status status-${project.status.toLowerCase().replace(/\s+/g, '-')}`}
+                  >
                     <span className="status-dot" />
                     {project.status}
                   </span>

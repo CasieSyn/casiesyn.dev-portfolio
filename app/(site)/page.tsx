@@ -5,6 +5,8 @@ import Brands from '@/components/sections/Brands'
 import About from '@/components/sections/About'
 import ExperienceLogos from '@/components/sections/ExperienceLogos'
 import PersonalProjectsPreview from '@/components/sections/PersonalProjectsPreview'
+import ExperiencePreview from '@/components/sections/ExperiencePreview'
+import { getCommitCounts } from '@/lib/github'
 const Service = dynamic(() => import('@/components/sections/Service'))
 const Testimonial = dynamic(() => import('@/components/sections/Testimonial'))
 const Contact = dynamic(() => import('@/components/sections/Contact'))
@@ -26,7 +28,7 @@ function WaveDivider({ flip }: { flip?: boolean }) {
   )
 }
 
-export default function Home() {
+export default async function Home() {
   const {
     hero,
     socialBtns,
@@ -34,10 +36,15 @@ export default function Home() {
     about,
     personalProjects,
     experience,
+    education,
     service,
     testimonial,
     contact,
   } = homePageData
+
+  const commitCounts = await getCommitCounts(
+    personalProjects.allProjects.flatMap((p) => (p.githubRepo ? [p.githubRepo] : []))
+  )
 
   return (
     <>
@@ -45,7 +52,7 @@ export default function Home() {
       <WaveDivider />
       <Brands data={brands} />
       <WaveDivider flip />
-      <PersonalProjectsPreview data={personalProjects} />
+      <PersonalProjectsPreview data={personalProjects} commitCounts={commitCounts} />
       {experience.logos && (
         <ExperienceLogos
           variant="inline"
@@ -59,6 +66,10 @@ export default function Home() {
           }}
         />
       )}
+      <ExperiencePreview
+        experience={experience.allExperience}
+        education={education.allEducation[0]}
+      />
       <About data={about} techCount={brands.length} />
       <WaveDivider />
       <Testimonial data={testimonial} />

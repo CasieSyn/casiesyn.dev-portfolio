@@ -11,7 +11,7 @@ export function PersonSchema() {
     givenName: 'Casey',
     familyName: 'Sinoy',
     additionalName: 'CasieSyn',
-    jobTitle: 'Software Developer',
+    jobTitle: 'Full Stack Developer',
     description:
       'Hire Casey Sinoy - Computer Science graduate and Software Developer specialized in PHP, JavaScript, WordPress, and modern web technologies. Available for freelance, contract, and full-time remote opportunities worldwide.',
     url: baseUrl,
@@ -26,9 +26,9 @@ export function PersonSchema() {
     knowsAbout: [
       'PHP Development',
       'JavaScript',
+      'TypeScript',
       'WordPress Development',
       'MySQL Database',
-      'Laravel Framework',
       'React.js',
       'Next.js',
       'Tailwind CSS',
@@ -49,6 +49,22 @@ export function PersonSchema() {
       'AI Integration',
       'Mobile App Development',
       'PostgreSQL',
+      'Supabase',
+      'Docker',
+      'Prisma',
+      'Bun',
+      'shadcn/ui',
+      'Radix UI',
+      'Zod',
+      'Resend',
+      'GSAP',
+      'Framer Motion',
+      'OpenAI API',
+      'Playwright',
+      'End-to-End Testing',
+      'GitHub Actions',
+      'CI/CD',
+      'Vercel',
     ],
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -67,18 +83,14 @@ export function PersonSchema() {
     worksFor: [
       {
         '@type': 'Organization',
-        name: 'Simply Expanding Digital Marketing Services',
-        url: 'https://simplyexpanding.com',
-      },
-      {
-        '@type': 'Organization',
-        name: 'Falcon Media Australia',
+        name: 'Realty ONE Group Philippines',
+        url: 'https://www.realtyonegroup.ph/',
       },
     ],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'General Santos City',
-      addressRegion: 'South Cotabato',
+      addressLocality: 'Alabel',
+      addressRegion: 'Sarangani',
       addressCountry: 'PH',
     },
     nationality: {
@@ -94,9 +106,9 @@ export function PersonSchema() {
     },
     hasOccupation: {
       '@type': 'Occupation',
-      name: 'Software Developer',
+      name: 'Full Stack Developer',
       occupationalCategory: '15-1252.00',
-      skills: 'PHP, WordPress, JavaScript, React, Next.js, Laravel, MySQL, Tailwind CSS',
+      skills: 'PHP, WordPress, JavaScript, TypeScript, React, Next.js, Supabase, PostgreSQL, MySQL, Tailwind CSS',
       responsibilities:
         'Full stack web development, WordPress customization, PHP application development, database management, technical SEO implementation',
       qualifications: 'Bachelor of Science in Computer Science',
@@ -232,9 +244,30 @@ export function PersonalProjectsSchema() {
       author: {
         '@id': `${baseUrl}/#person`,
       },
-      image: `${baseUrl}/images/projects/eatease.png`,
+      image: `${baseUrl}/images/projects/eatease-featured.png`,
       keywords:
         'AI ingredient detection, Google Cloud Vision, recipe recommendation, pantry management, Flutter app, ingredient recognition, shopping list generator',
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${baseUrl}/#asfwatchph`,
+      name: 'ASFWatchPH',
+      description:
+        'Dashboard for monitoring African Swine Fever (ASF) in the Philippines from official DA-BAI figures: zoning by city/municipality and active cases by barangay, with a zoning map, province detail panels, PSA pig and price data, vaccination, history, and official reports.',
+      url: 'https://asf-watch-ph.vercel.app/',
+      image: `${baseUrl}/images/projects/asfwatchph.png`,
+      applicationCategory: 'ReferenceApplication',
+      operatingSystem: 'Web',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'PHP',
+      },
+      author: {
+        '@id': `${baseUrl}/#person`,
+      },
+      keywords:
+        'African Swine Fever Philippines, ASF zoning map, ASF cases by barangay, DA-BAI ASF data, hog prices Philippines',
     },
   ]
 }
@@ -282,6 +315,19 @@ export function ClientProjectsSchema() {
     },
     {
       '@type': 'CreativeWork',
+      '@id': `${baseUrl}/#hope-valley-care`,
+      name: 'Hope Valley Care - Nurse-Led Care Website',
+      description:
+        'Redesigned WordPress website for a nurse-led home and community care provider in Perth, Western Australia. Service pages, enquiry forms, and an accessible, mobile-responsive layout.',
+      url: `${baseUrl}/projects/hope-valley-care`,
+      image: `${baseUrl}/images/projects/hopevalleycare.png`,
+      author: { '@id': `${baseUrl}/#person` },
+      genre: 'Healthcare Website',
+      inLanguage: 'en-AU',
+      keywords: 'home care website, nurse-led care, healthcare web design, WordPress Australia',
+    },
+    {
+      '@type': 'CreativeWork',
       '@id': `${baseUrl}/#miranda-bar`,
       name: 'Miranda Bar - Premium Tequila Bar Website',
       description:
@@ -315,7 +361,7 @@ export function ProjectCollectionSchema() {
     '@id': `${baseUrl}/#project-collection`,
     name: 'Portfolio Projects by Casey Sinoy',
     description: 'Collection of personal and client web development projects.',
-    numberOfItems: 7,
+    numberOfItems: 9,
     itemListElement: [
       {
         '@type': 'ListItem',
@@ -334,34 +380,48 @@ export function ProjectCollectionSchema() {
       {
         '@type': 'ListItem',
         position: 3,
+        name: 'ASFWatchPH - African Swine Fever Monitoring Dashboard',
+        url: 'https://asf-watch-ph.vercel.app/',
+        item: { '@id': `${baseUrl}/#asfwatchph` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
         name: 'Carrier Street Chiropractic',
         url: 'https://www.carrierstreetchiro.com.au',
         item: { '@id': `${baseUrl}/#carrier-street-chiropractic` },
       },
       {
         '@type': 'ListItem',
-        position: 4,
+        position: 5,
         name: 'Matt Papa Coaching',
         url: 'https://mattpapacoaching.com.au',
         item: { '@id': `${baseUrl}/#matt-papa-coaching` },
       },
       {
         '@type': 'ListItem',
-        position: 5,
+        position: 6,
         name: 'athrú Creative',
         url: 'https://athrucreative.com.au',
         item: { '@id': `${baseUrl}/#athru-creative` },
       },
       {
         '@type': 'ListItem',
-        position: 6,
+        position: 7,
+        name: 'Hope Valley Care',
+        url: `${baseUrl}/projects/hope-valley-care`,
+        item: { '@id': `${baseUrl}/#hope-valley-care` },
+      },
+      {
+        '@type': 'ListItem',
+        position: 8,
         name: 'Miranda Bar',
         url: 'https://mirandabar.com.au',
         item: { '@id': `${baseUrl}/#miranda-bar` },
       },
       {
         '@type': 'ListItem',
-        position: 7,
+        position: 9,
         name: 'TouchPoint Massage',
         url: 'https://touchpointmassage.thefeatherapp.com.au',
         item: { '@id': `${baseUrl}/#touchpoint-massage` },
