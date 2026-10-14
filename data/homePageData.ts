@@ -144,7 +144,7 @@ export const homePageData: HomePageData = {
     miniTitle: 'Why Hire Me',
     title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
     description:
-      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. Delivered 9 client projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce — 4 live, 3 in staging, and 2 mockup designs — and built my own platforms: a map-first land marketplace (LotAtlasPH), a Philippine salary dashboard (Sahod.io), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
+      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform (ONE Dashboard) and its public marketing site (realtyonegroup.ph) to production. Delivered 9 client projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce — 4 live, 3 in staging, and 2 mockup designs — and built my own platforms: a map-first land marketplace (LotAtlasPH), a Philippine salary dashboard (Sahod.io), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
     funfacts: [
