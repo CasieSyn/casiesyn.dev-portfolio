@@ -5,10 +5,11 @@ export const homePageData: HomePageData = {
     imgUrl: '/images/banners/home-banner-full.webp',
     name: 'Casey Sinoy',
     heading: 'Full Stack Developer',
-    typingText: ['Full Stack Developer', 1500, 'PHP & WordPress Developer', 1500, 'Next.js Developer', 1500, 'Web Platform Builder', 1500],
+    typingText: ['Full Stack Developer', 1500, 'WordPress Developer', 1500, 'Next.js Developer', 1500, 'Web Platform Builder', 1500],
     description:
       'I build modern web applications, SaaS platforms, and client websites — specializing in Next.js, React, TypeScript, PHP, and WordPress.',
-    statusBadge: 'Open to Opportunities',
+    statusBadge: 'Open for Remote Work',
+    location: 'Sarangani Province, Philippines',
     buttons: [
       {
         text: 'View My Work',
@@ -41,116 +42,58 @@ export const homePageData: HomePageData = {
       href: 'https://www.facebook.com/casiesyn',
     },
   ],
+  // All logos from Simple Icons (single-colour glyphs) so the strip can tint
+  // them uniformly with the theme gradient via CSS mask. Grouped on screen by
+  // `category`, in the order categories first appear here.
   brands: [
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg',
-      alt: 'PHP',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
-      alt: 'JavaScript',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
-      alt: 'TypeScript',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
-      alt: 'Python',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg',
-      alt: 'Dart',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
-      alt: 'HTML5',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
-      alt: 'CSS3',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
-      alt: 'React',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
-      alt: 'Next.js',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
-      alt: 'Flutter',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-      alt: 'Tailwind CSS',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/shadcnui.svg',
-      alt: 'shadcn/ui',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
-      alt: 'Node.js',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bun/bun-original.svg',
-      alt: 'Bun',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
-      alt: 'Express',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg',
-      alt: 'Flask',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg',
-      alt: 'WordPress',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
-      alt: 'MySQL',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
-      alt: 'PostgreSQL',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg',
-      alt: 'MongoDB',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
-      alt: 'Supabase',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg',
-      alt: 'Vercel',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-      alt: 'Git',
-    },
-    {
-      src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
-      alt: 'GitHub',
-    },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/php.svg', alt: 'PHP', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/javascript.svg', alt: 'JavaScript', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/typescript.svg', alt: 'TypeScript', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/python.svg', alt: 'Python', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/dart.svg', alt: 'Dart', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/html5.svg', alt: 'HTML5', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/css3.svg', alt: 'CSS3', category: 'Languages' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/react.svg', alt: 'React', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/nextdotjs.svg', alt: 'Next.js', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/tailwindcss.svg', alt: 'Tailwind CSS', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/shadcnui.svg', alt: 'shadcn/ui', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/radixui.svg', alt: 'Radix UI', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/framer.svg', alt: 'Framer Motion', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/greensock.svg', alt: 'GSAP', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/flutter.svg', alt: 'Flutter', category: 'Frontend' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/nodedotjs.svg', alt: 'Node.js', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/bun.svg', alt: 'Bun', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/express.svg', alt: 'Express', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/flask.svg', alt: 'Flask', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/wordpress.svg', alt: 'WordPress', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/supabase.svg', alt: 'Supabase', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/postgresql.svg', alt: 'PostgreSQL', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/mysql.svg', alt: 'MySQL', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/mongodb.svg', alt: 'MongoDB', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/prisma.svg', alt: 'Prisma', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/zod.svg', alt: 'Zod', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/resend.svg', alt: 'Resend', category: 'Backend & Data' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/git.svg', alt: 'Git', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/github.svg', alt: 'GitHub', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/githubactions.svg', alt: 'GitHub Actions', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/docker.svg', alt: 'Docker', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/vercel.svg', alt: 'Vercel', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@11/icons/playwright.svg', alt: 'Playwright', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/claude.svg', alt: 'Claude Code', category: 'DevOps, Testing & AI' },
+    { src: 'https://cdn.jsdelivr.net/npm/simple-icons@14/icons/openai.svg', alt: 'OpenAI', category: 'DevOps, Testing & AI' },
   ],
   about: {
     imgSrc: '/images/banners/about-banner.png',
     miniTitle: 'Why Hire Me',
     title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
     description:
-      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform (ONE Dashboard) and its public marketing site (realtyonegroup.ph) to production. Delivered 9 client projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce — 4 live, 3 in staging, and 2 mockup designs — and built my own platforms: a map-first land marketplace (LotAtlasPH), a Philippine salary dashboard (Sahod.io), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
+      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform (ONE Dashboard) and its public marketing site (realtyonegroup.ph) to production. Delivered 9 client WordPress projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce while at Simply Expanding and Falcon Media Australia, maintained 27+ client websites, and built my own platforms: a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
     funfacts: [
       {
-        title: 'Live Client Websites',
-        number: 4,
+        title: 'Client Projects Delivered',
+        number: 9,
         showPlus: true,
       },
       {
@@ -160,7 +103,7 @@ export const homePageData: HomePageData = {
       },
       {
         title: 'Technologies Used',
-        number: 24,
+        number: 35,
         showPlus: true,
       },
     ],
@@ -175,6 +118,7 @@ export const homePageData: HomePageData = {
     allProjects: [
       {
         id: 'lotatlasph',
+        githubRepo: 'CasieSyn/LotAtlasPh',
         thumbUrl: '/images/projects/lotatlasph.png',
         title: 'LotAtlasPH',
         tagline: "A Map-First Land Marketplace for the Philippines",
@@ -207,6 +151,28 @@ export const homePageData: HomePageData = {
         featured: true,
       },
       {
+        id: 'asfwatchph',
+        githubRepo: 'CasieSyn/ASFWatch-PH',
+        thumbUrl: '/images/projects/asfwatchph.png',
+        title: 'ASFWatchPH',
+        tagline: 'African Swine Fever Monitoring Dashboard for the Philippines',
+        description:
+          'ASFWatchPH is a dashboard for monitoring African Swine Fever (ASF) in the Philippines, built from official DA-BAI figures: zoning by city and municipality, and active cases by barangay.\n\nIt centers on a zoning map — shown as a Leaflet map or a grid of tiles — with zone, island-group, and town search, a national summary, and a detail panel for each province. Supporting pages cover the numbers, pig counts and prices from the PSA, vaccination, history, official reports, what changed, and where the data comes from.',
+        features: [
+          'Zoning map by city and municipality — switch between a Leaflet map and a grid of tiles',
+          'Search by zone, island group, and town',
+          'National summary and a detail panel for each province',
+          'Active ASF cases by barangay from official DA-BAI figures',
+          'Pigs and prices page using PSA data',
+          'Vaccination and History pages',
+          'Searchable Official reports with type and date filters',
+          'What changed and About the data pages',
+        ],
+        techStack: ['React 19', 'TypeScript', 'Astro', 'Leaflet'],
+        liveUrl: 'https://asf-watch-ph.vercel.app/',
+        status: 'Live',
+      },
+      {
         id: 'kinlahi',
         thumbUrl: '/images/projects/kinlahi.png',
         title: 'KinLahi',
@@ -229,10 +195,11 @@ export const homePageData: HomePageData = {
         challenge: 'Filipino families — especially those scattered across OFW diaspora — have no single platform that unifies genealogy, event coordination, memory preservation, fundraising, and daily communication. Existing tools serve either nuclear-household logistics or ancestry research in isolation.',
         approach: 'Building a private, invite-only mobile-first platform that merges genealogy and family coordination with OFW-ready tools, under a freemium model that removes adoption friction.',
         impact: 'Mission: preserve family identity, strengthen intergenerational bonds, and simplify extended family coordination — for Filipino families everywhere, whether together or apart. Vision: the most trusted digital home for Filipino families.',
-        status: 'Live',
+        status: 'In Development',
       },
       {
         id: 'sahod-io',
+        githubRepo: 'CasieSyn/Sahod.oi',
         thumbUrl: '/images/projects/sahod-io-featured.png',
         title: 'Sahod.io',
         tagline: 'Philippine Salary Tracker & Financial Dashboard',
@@ -259,6 +226,7 @@ export const homePageData: HomePageData = {
       },
       {
         id: 'eatease',
+        githubRepo: 'CasieSyn/EatEase',
         thumbUrl: '/images/projects/eatease-featured.png',
         title: 'EatEase',
         tagline: 'AI-Powered Ingredient Detection & Recipe Recommendation',
@@ -336,6 +304,27 @@ export const homePageData: HomePageData = {
         },
       },
       {
+        id: 'miranda-bar',
+        thumbUrl: '/images/projects/miranda-bar.png',
+        title: 'Miranda Bar',
+        subTitle: 'Tequila Bar • Melbourne • Live',
+        status: 'Live',
+        details: {
+          title: 'Premium Tequila Bar Website - Miranda Bar',
+          description:
+            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Launched a high-energy website for a premium Melbourne tequila bar with seamless event and booking integration.',
+          type: 'Bar & Nightlife Website',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress',
+          country: 'Australia',
+          url: 'mirandabar.com.au',
+          challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences.',
+          approach: 'Built a dynamic WordPress site with weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays), VIP booth booking, party packages, and happy hour promotions.',
+          impact: 'Launched a high-energy website with seamless event and booking integration for Melbourne\'s premium tequila bar.',
+          role: 'Full Stack WordPress Developer',
+        },
+      },
+      {
         id: 'matt-papa-coaching',
         thumbUrl: '/images/projects/matt-papa-coaching.png',
         title: 'Matt Papa Coaching',
@@ -378,51 +367,11 @@ export const homePageData: HomePageData = {
         },
       },
       {
-        id: 'hope-valley-care',
-        thumbUrl: '/images/projects/hopevalleycare.png',
-        title: 'Hope Valley Care',
-        subTitle: 'Healthcare • Australia • Live',
-        status: 'Live',
-        details: {
-          title: 'Nurse-Led Care Website - Hope Valley Care',
-          description:
-            '<strong>Client:</strong> Nurse-led home and community care provider in Perth, Western Australia<br><strong>Challenge:</strong> Redesign their outdated website with a fresh, modern look that better reflects their nurse-led clinical care philosophy and builds trust with prospective clients<br><br><strong>Solution Delivered:</strong><br>• Redesigned the entire website with a modern, calming healthcare-appropriate aesthetic<br>• Built a clean, professional WordPress site reflecting their nurse-led care philosophy<br>• Designed service pages covering how they care, who they support, and their clinical approach<br>• Implemented clear call-to-action elements for care enquiries and phone contact<br>• Created an accessible, mobile-responsive layout with refreshed branding<br>• Integrated contact and enquiry forms for prospective clients and families<br><br><strong>Result:</strong> Successfully launched a fully redesigned healthcare website that communicates quality doorstep care with clinical expertise — now live at hopevalleycare.com.au.',
-          type: 'Healthcare Website',
-          languages: 'PHP, HTML, Tailwind CSS, JS',
-          platform: 'WordPress',
-          country: 'Australia',
-          url: 'hopevalleycare.com.au',
-          challenge: 'A nurse-led home care provider in Perth needed a complete website redesign — their old site no longer reflected the quality and professionalism of their clinical care services.',
-          approach: 'Redesigned the entire website from scratch with modern branding, service pages covering care methodology and support categories, integrated enquiry forms, and clear CTAs to build trust with prospective clients.',
-          impact: 'Successfully launched a fully redesigned healthcare website that modernizes the brand and communicates quality doorstep care with clinical expertise.',
-          role: 'Full Stack WordPress Developer',
-        },
-      },
-      {
-        id: 'miranda-bar',
-        thumbUrl: '/images/projects/miranda-bar.png',
-        title: 'Miranda Bar',
-        subTitle: 'Tequila Bar • Melbourne • Staging Phase',
-        details: {
-          title: 'Premium Tequila Bar Website - Miranda Bar',
-          description:
-            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Currently in staging — delivering a high-energy website for a premium Melbourne tequila bar with seamless event and booking integration.',
-          type: 'Bar & Nightlife Website',
-          languages: 'PHP, HTML, Tailwind CSS, JS',
-          platform: 'WordPress',
-          country: 'Australia',
-          url: 'mirandabar.com.au',
-          challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences.',
-          approach: 'Built a dynamic WordPress site with weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays), VIP booth booking, party packages, and happy hour promotions.',
-          impact: 'Currently in staging — delivering a high-energy website with seamless event and booking integration for Melbourne\'s premium tequila bar.',
-          role: 'Full Stack WordPress Developer',
-        },
-      },
-      {
         id: 'touchpoint-massage',
         thumbUrl: '/images/projects/touch-point-massage.png',
         title: 'TouchPoint Massage',
         subTitle: 'Massage & Wellness • Australia • Staging Phase',
+        status: 'Staging',
         details: {
           title: 'Wellness Website - TouchPoint Massage',
           description:
@@ -443,6 +392,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/alpha-rides.png',
         title: 'Alpha Rides',
         subTitle: 'Scooter Rental • Australia • Mockup',
+        status: 'Mockup',
         details: {
           title: 'Scooter Rental Platform - Alpha Rides',
           description:
@@ -458,29 +408,11 @@ export const homePageData: HomePageData = {
         },
       },
       {
-        id: 'dazi-scoops',
-        thumbUrl: '/images/projects/dazi-scoops.png',
-        title: 'Dazi Scoops',
-        subTitle: 'Mystery Gift Box • Australia • Staging Phase',
-        details: {
-          title: 'Single-Page Marketing Site - Dazi Scoops',
-          description:
-            '<strong>Client:</strong> Australian mystery scoop gift box brand — tagline: "A Little Scoop of Happiness."<br><strong>Products:</strong> Bracelet Mystery Scoops, Mini Scoops, Stationery Packs, Plush & Accessories — all in mystery/surprise packaging<br><strong>Status:</strong> Mockup (Freshly started, no prior site)<br><br><strong>Mockup Deliverables:</strong><br>• Single-page marketing site with product showcase and pricing<br>• "How it Works" section guiding customers through the DM-to-order process<br>• New drops gallery featuring 28 product images<br>• Social media integration for Instagram and TikTok DM ordering<br>• Interactive Lucky Charm game section for brand engagement<br>• Gender-neutral pink + green/yellow/orange palette with Gluten display font and Poppins body text',
-          type: 'Mockup',
-          languages: 'HTML5, Tailwind CSS, JavaScript',
-          platform: 'Static Mockup',
-          country: 'Australia',
-          url: 'daziscoops.thefeatherapp.com.au',
-          challenge: 'A brand-new Australian mystery gift box brand with no prior website needed a fun, engaging single-page marketing site to drive DM-to-order sales via Instagram and TikTok — with no live checkout required.',
-          approach: 'Designed a vibrant single-page site with a product showcase, "How it Works" flow, a 28-image new drops gallery, social media CTAs, and an interactive Lucky Charm game — using a gender-neutral pink/green/orange palette with Gluten and Poppins fonts.',
-          role: 'Frontend Developer & UI Designer',
-        },
-      },
-      {
         id: 'aero-supplements',
         thumbUrl: '/images/projects/aero.png',
         title: 'Aero',
         subTitle: 'Fitness Supplements • Australia • Mockup Only',
+        status: 'Mockup',
         details: {
           title: 'E-Commerce Website - Aero Supplements',
           description:
@@ -493,6 +425,47 @@ export const homePageData: HomePageData = {
           challenge: 'A fitness supplement retailer in Australia needed an e-commerce platform to sell supplements online with product catalog and checkout flow.',
           approach: 'Designed a complete e-commerce UI mockup with product catalog, category filtering, shopping cart, checkout system, and customer account management.',
           role: 'UI/UX Designer',
+        },
+      },
+      {
+        id: 'hope-valley-care',
+        thumbUrl: '/images/projects/hopevalleycare.png',
+        title: 'Hope Valley Care',
+        subTitle: 'Healthcare • Australia • Taken Over',
+        status: 'Taken Over',
+        details: {
+          title: 'Nurse-Led Care Website - Hope Valley Care',
+          description:
+            '<strong>Client:</strong> Nurse-led home and community care provider in Perth, Western Australia<br><strong>Challenge:</strong> Redesign their outdated website with a fresh, modern look that better reflects their nurse-led clinical care philosophy and builds trust with prospective clients<br><br><strong>Solution Delivered:</strong><br>• Redesigned the entire website with a modern, calming healthcare-appropriate aesthetic<br>• Built a clean, professional WordPress site reflecting their nurse-led care philosophy<br>• Designed service pages covering how they care, who they support, and their clinical approach<br>• Implemented clear call-to-action elements for care enquiries and phone contact<br>• Created an accessible, mobile-responsive layout with refreshed branding<br>• Integrated contact and enquiry forms for prospective clients and families<br><br><strong>Result:</strong> Successfully launched a fully redesigned healthcare website that communicates quality doorstep care with clinical expertise. The site has since been taken over and redesigned by another team.',
+          type: 'Healthcare Website',
+          languages: 'PHP, HTML, Tailwind CSS, JS',
+          platform: 'WordPress',
+          country: 'Australia',
+          url: '', // client's new team redesigned the site, so no link
+          challenge: 'A nurse-led home care provider in Perth needed a complete website redesign — their old site no longer reflected the quality and professionalism of their clinical care services.',
+          approach: 'Redesigned the entire website from scratch with modern branding, service pages covering care methodology and support categories, integrated enquiry forms, and clear CTAs to build trust with prospective clients.',
+          impact: 'Successfully launched a fully redesigned healthcare website that modernizes the brand and communicates quality doorstep care with clinical expertise.',
+          role: 'Full Stack WordPress Developer',
+        },
+      },
+      {
+        id: 'dazi-scoops',
+        thumbUrl: '/images/projects/dazi-scoops.png',
+        title: 'Dazi Scoops',
+        subTitle: 'Mystery Gift Box • Australia • Taken Over',
+        status: 'Taken Over',
+        details: {
+          title: 'Single-Page Marketing Site - Dazi Scoops',
+          description:
+            '<strong>Client:</strong> Australian mystery scoop gift box brand — tagline: "A Little Scoop of Happiness."<br><strong>Products:</strong> Bracelet Mystery Scoops, Mini Scoops, Stationery Packs, Plush & Accessories — all in mystery/surprise packaging<br><strong>Status:</strong> Built from scratch (no prior website); since taken over by another team<br><br><strong>Solution Delivered:</strong><br>• Single-page marketing site with product showcase and pricing<br>• "How it Works" section guiding customers through the DM-to-order process<br>• New drops gallery featuring 28 product images<br>• Social media integration for Instagram and TikTok DM ordering<br>• Interactive Lucky Charm game section for brand engagement<br>• Gender-neutral pink + green/yellow/orange palette with Gluten display font and Poppins body text',
+          type: 'Marketing Website',
+          languages: 'HTML5, Tailwind CSS, JavaScript',
+          platform: 'Static Site',
+          country: 'Australia',
+          url: '', // no longer the site I built, so no link
+          challenge: 'A brand-new Australian mystery gift box brand with no prior website needed a fun, engaging single-page marketing site to drive DM-to-order sales via Instagram and TikTok — with no live checkout required.',
+          approach: 'Designed a vibrant single-page site with a product showcase, "How it Works" flow, a 28-image new drops gallery, social media CTAs, and an interactive Lucky Charm game — using a gender-neutral pink/green/orange palette with Gluten and Poppins fonts.',
+          role: 'Frontend Developer & UI Designer',
         },
       },
     ],
@@ -564,13 +537,13 @@ export const homePageData: HomePageData = {
     },
     allExperience: [
       {
-        designation: 'Full Stack Developer — Marketing Site Lead',
+        designation: 'Full Stack Developer',
         company: 'REALTY ONE GROUP PHILIPPINES (ROG PH) | REMOTE',
         duration: 'MAY 2026 - PRESENT',
         jobType: 'Contract',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Full Stack Developer contributing to the public marketing site at <strong>realtyonegroup.ph</strong>, built on a modern Next.js App Router stack<br>• Working alongside the engineering team on front-end and back-end development<br>• End-to-end delivery across the stack — from UI implementation through to production deployment<br>• Building public-facing features that serve real-estate use cases in the Philippine market<br>• Engineering to modern web performance and SEO best practices appropriate for real-estate websites<br>• Technologies: Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui',
+          '• Build the core operations platform using Next.js, TypeScript, and Supabase/PostgreSQL for managing offices, agents, listings, and transactions<br>• Wrote the commission logic for deals, so each person (agent, broker, office) sees the correct payout<br>• Built our own listings module to replace the old Caspio setup, and moved the existing listings and photos over<br>• Set up online contract signing with BoldSign, so agents don\'t need to print and scan agreements<br>• Built an Excel import (SheetJS) for bank foreclosure lists, so agents can browse those properties and send them to clients<br>• Added email (Resend) and in-app alerts, such as reminders before a listing expires<br>• Fixed many production bugs and wrote tests to keep them from coming back<br>• Technologies: Next.js 16, React 19, TypeScript, Supabase, PostgreSQL, Tailwind CSS, shadcn/ui, Bun, Resend, Zod, Playwright, Vercel, GitHub Actions',
       },
       {
         designation: 'BAU Unit Manager',
@@ -579,7 +552,7 @@ export const homePageData: HomePageData = {
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Sustained high-performance websites for more than 27 Australian businesses in varied industries—including digital services, nightlife & hospitality, travel/cruises, fitness & healthcare, childcare, legal practices, moving & relocation, property management, safety tools, productivity SaaS, professional careers, and home buyer platforms—through regular updates, security monitoring, speed optimizations, content refreshes, and responsive troubleshooting to minimize downtime and maximize client results. Acted as bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinated remote team workflows across different time zones<br>• Technologies: WordPress, PHP, Tailwind CSS, JavaScript, SEO Tools',
+          '• Sustained high-performance websites for more than 27 Australian businesses in varied industries—including digital services, nightlife & hospitality, travel/cruises, fitness & healthcare, childcare, legal practices, moving & relocation, property management, safety tools, productivity SaaS, and home buyer platforms—through regular updates, security monitoring, speed optimizations, content refreshes, and responsive troubleshooting to minimize downtime and maximize client results. Acted as bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinated remote team workflows across different time zones<br>• Technologies: WordPress, PHP, Tailwind CSS, JavaScript, SEO Tools',
       },
       {
         designation: 'Software Developer',
@@ -588,12 +561,12 @@ export const homePageData: HomePageData = {
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Delivered 9 client projects for Australian businesses across healthcare, fitness, creative agency, nightlife & hospitality, wellness, and e-commerce<br>• Live (4): Carrier Street Chiropractic, Matt Papa Coaching, Athru Creative, Hope Valley Care<br>• Staging (3): Miranda Bar, TouchPoint Massage, Dazi Scoops<br>• Mockup (2): Alpha Rides, Aero Supplements<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple concurrent client projects using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
+          '• Delivered 9 client projects for Australian businesses across healthcare, fitness, creative agency, nightlife & hospitality, wellness, and e-commerce<br>• Live (4): Carrier Street Chiropractic, Miranda Bar, Matt Papa Coaching, Athru Creative<br>• Staging (1): TouchPoint Massage Therapy<br>• Mockup (2): Alpha Rides, Aero Supplements<br>• Taken over by another team (2): Hope Valley Care, Dazi Scoops<br>• Built responsive WordPress sites with custom Tailwind CSS implementations<br>• Implemented technical SEO strategies including schema markup and Core Web Vitals optimization<br>• Managed multiple concurrent client projects using ManageWP for WordPress site management<br>• Technologies: PHP, WordPress, JavaScript, Tailwind CSS, MySQL, WooCommerce',
       },
       {
         designation: 'MIS Developer Intern',
         company: 'TSP MARINE INDUSTRIES | ON-SITE',
-        duration: 'JAN 2024 - MAY 2024',
+        duration: 'JAN 2025 - MAY 2025',
         jobType: 'Internship',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
@@ -642,7 +615,7 @@ export const homePageData: HomePageData = {
   education: {
     sectionHeading: {
       miniTitle: 'Education',
-      title: 'Academic <span>Background</span>',
+      title: 'Education & <span>Certifications</span>',
     },
     allEducation: [
       {
@@ -651,6 +624,7 @@ export const homePageData: HomePageData = {
         location: 'J. Catolico Sr. Ave, General Santos City',
         duration: '2021 - 2025',
         honors: 'Cum Laude',
+        award: 'Best Thesis Nomination',
         gwa: '1.37 (Philippine scale, ~3.9/4.0 GPA equivalent)',
         description: 'Graduated with Latin honors. Best Thesis Nomination for DermoCura - a mobile application for skin diagnosis with appointment system.',
       },
@@ -661,6 +635,22 @@ export const homePageData: HomePageData = {
         duration: '2019 - 2021',
         honors: 'With Honor',
         description: 'Senior High School track focused on mobile and web development technologies.',
+      },
+      {
+        icon: 'bi:patch-check-fill',
+        degree: 'DICT General Virtual Assistant 2.0',
+        school: 'Dept. of Information & Communications Technology, PH',
+        location: 'Onsite & Online Workshop',
+        duration: 'Jul 28 - Aug 27, 2025',
+        honors: 'Grade: 85%',
+        description: 'A Paradigm Shift in AI-Powered Interaction — completed a month-long hybrid workshop with onsite and online sessions.',
+      },
+      {
+        icon: 'bi:patch-check-fill',
+        degree: 'Presidential Decree No. 907 — Honor Graduate Eligibility',
+        school: 'Civil Service Commission, Philippines',
+        duration: 'May 30, 2025',
+        description: 'Civil-service eligibility granted to Cum Laude graduates of accredited higher education institutions.',
       },
     ],
   },

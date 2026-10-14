@@ -51,7 +51,7 @@ export default function Education({ data }: EducationProps) {
           {allEducation?.map((item, index) => (
             <div className="education-card" key={index}>
               <div className="education-card-icon">
-                <Icon icon="bi:mortarboard-fill" />
+                <Icon icon={item.icon ?? 'bi:mortarboard-fill'} />
               </div>
               <div className="education-card-content">
                 <div className="education-header">
@@ -68,10 +68,12 @@ export default function Education({ data }: EducationProps) {
                     <Icon icon="bi:building" />
                     {item.school}
                   </span>
-                  <span className="location">
-                    <Icon icon="bi:geo-alt" />
-                    {item.location}
-                  </span>
+                  {item.location && (
+                    <span className="location">
+                      <Icon icon="bi:geo-alt" />
+                      {item.location}
+                    </span>
+                  )}
                 </div>
                 <div className="education-meta">
                   <span className="duration">

@@ -10,14 +10,17 @@ import type { PersonalProjectsData } from '@/types'
 
 interface PersonalProjectsPreviewProps {
   data: PersonalProjectsData
+  // Keyed by "owner/repo"; empty when GitHub counts aren't available
+  commitCounts?: Record<string, number>
 }
 
-export default function PersonalProjectsPreview({ data }: PersonalProjectsPreviewProps) {
+export default function PersonalProjectsPreview({ data, commitCounts = {} }: PersonalProjectsPreviewProps) {
   const { sectionHeading, allProjects } = data
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
 
-  const previewProjects = allProjects.filter((p) => !p.hiddenFromHome).slice(0, 3)
+  // 4 so the 2-column tablet layout has full rows; CSS hides the 4th elsewhere
+  const previewProjects = allProjects.filter((p) => !p.hiddenFromHome).slice(0, 4)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,6 +91,12 @@ export default function PersonalProjectsPreview({ data }: PersonalProjectsPrevie
               <div className="preview-card-body">
                 <h3 className="preview-card-title">{project.title}</h3>
                 <p className="preview-card-tagline">{project.tagline}</p>
+                {project.githubRepo && commitCounts[project.githubRepo] > 0 && (
+                  <p className="preview-card-commits">
+                    <Icon icon="bi:git" />
+                    {commitCounts[project.githubRepo].toLocaleString('en-US')} commits
+                  </p>
+                )}
                 <div className="preview-card-tags">
                   {project.techStack.slice(0, 4).map((tech, idx) => (
                     <span className="tech-tag" key={idx}>

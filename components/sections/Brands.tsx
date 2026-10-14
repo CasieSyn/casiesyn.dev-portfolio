@@ -1,12 +1,11 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Image from 'next/image'
 import gsap from 'gsap'
-import type { Brand } from '@/types'
+import type { SkillLogo } from '@/types'
 
 interface BrandsProps {
-  data: Brand[]
+  data: SkillLogo[]
 }
 
 export default function Brands({ data }: BrandsProps) {
@@ -35,30 +34,13 @@ export default function Brands({ data }: BrandsProps) {
     return () => ctx.revert()
   }, [])
 
-  // Pause marquee CSS animations when off-screen to reduce CPU/GPU work
-  useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
-
-    const marquees = section.querySelectorAll<HTMLElement>('.marquee-content')
-    // Start paused
-    marquees.forEach((el) => { el.style.animationPlayState = 'paused' })
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const state = entry.isIntersecting ? 'running' : 'paused'
-        marquees.forEach((el) => { el.style.animationPlayState = state })
-      },
-      { threshold: 0 }
-    )
-
-    observer.observe(section)
-    return () => observer.disconnect()
+  // Group by category, keeping the order categories first appear in the data
+  const categories = data.reduce<{ title: string; items: SkillLogo[] }[]>((groups, item) => {
+    const group = groups.find((g) => g.title === item.category)
+    if (group) group.items.push(item)
+    else groups.push({ title: item.category, items: [item] })
+    return groups
   }, [])
-
-  const midpoint = Math.ceil(data.length / 2)
-  const row1 = data.slice(0, midpoint)
-  const row2 = data.slice(midpoint)
 
   return (
     <div className="py-4 py-md-5 brand-section gray-bg" ref={sectionRef}>
@@ -70,49 +52,29 @@ export default function Brands({ data }: BrandsProps) {
             </h6>
             <h3>Technologies & Tools I Work With</h3>
           </div>
-        </div>
-        <div className="marquee-wrapper">
-          <div className="marquee-track">
-            <div className="marquee-content">
-              {[...row1, ...row1, ...row1].map((item, index) => (
-                <div className="brand-item" key={index}>
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={60}
-                    height={60}
-                    style={{
-                      maxHeight: '60px',
-                      width: 'auto',
-                      objectFit: 'contain',
-                    }}
-                    className="brand-icon"
-                  />
-                  <span className="brand-label">{item.alt}</span>
+          <div className="skill-categories">
+            {categories.map((category) => (
+              <div className="skill-category" key={category.title}>
+                <div className="skill-category-head">
+                  <h4>{category.title}</h4>
+                  <span className="skill-count">{category.items.length}</span>
                 </div>
-              ))}
-            </div>
-          </div>
-          <div className="marquee-track marquee-reverse">
-            <div className="marquee-content">
-              {[...row2, ...row2, ...row2].map((item, index) => (
-                <div className="brand-item" key={index}>
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={60}
-                    height={60}
-                    style={{
-                      maxHeight: '60px',
-                      width: 'auto',
-                      objectFit: 'contain',
-                    }}
-                    className="brand-icon"
-                  />
-                  <span className="brand-label">{item.alt}</span>
+                <div className="skill-grid">
+                  {category.items.map((item) => (
+                    <div className="brand-item" key={item.alt}>
+                      {/* The logo is a CSS mask so every icon gets the same theme gradient;
+                          the visible label carries the name for screen readers */}
+                      <span
+                        className="brand-icon"
+                        aria-hidden="true"
+                        style={{ '--brand-icon': `url(${item.src})` } as React.CSSProperties}
+                      />
+                      <span className="brand-label">{item.alt}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

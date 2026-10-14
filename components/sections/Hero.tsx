@@ -14,11 +14,12 @@ interface HeroProps {
 }
 
 export default function Hero({ data, socialData }: HeroProps) {
-  const { imgUrl, name, heading, typingText, description, statusBadge, buttons } = data
+  const { imgUrl, name, heading, typingText, description, statusBadge, location, buttons } = data
 
   const sectionRef = useRef<HTMLElement>(null)
   const nameRef = useRef<HTMLHeadingElement>(null)
   const headlineRef = useRef<HTMLParagraphElement>(null)
+  const locationRef = useRef<HTMLParagraphElement>(null)
   const roleRef = useRef<HTMLParagraphElement>(null)
   const descRef = useRef<HTMLParagraphElement>(null)
   const badgeRef = useRef<HTMLDivElement>(null)
@@ -38,7 +39,7 @@ export default function Hero({ data, socialData }: HeroProps) {
     // Defer to yield to main thread
     const timeoutId = setTimeout(() => {
       const ctx = gsap.context(() => {
-        gsap.set([nameRef.current, headlineRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
+        gsap.set([nameRef.current, headlineRef.current, locationRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
           y: 40,
           opacity: 0,
         })
@@ -49,6 +50,7 @@ export default function Hero({ data, socialData }: HeroProps) {
 
         tl.to(nameRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.2)
           .to(headlineRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.35)
+          .to(locationRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.42)
           .to(roleRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.5)
           .to(descRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.65)
           .to(badgeRef.current, { y: 0, opacity: 1, duration: 0.6 }, 0.8)
@@ -150,6 +152,12 @@ export default function Hero({ data, socialData }: HeroProps) {
               <h2 className="hero-name" ref={headlineRef}>
                 {name}
               </h2>
+              {location && (
+                <p className="hero-location" ref={locationRef}>
+                  <Icon icon="bi:geo-alt-fill" />
+                  {location}
+                </p>
+              )}
               <p className="hero-typing" ref={roleRef}>
                 <span ref={roleTextRef} className="role-text">{roles[0]}</span>
               </p>
@@ -216,7 +224,7 @@ export default function Hero({ data, socialData }: HeroProps) {
               </div>
             </div>
           </div>
-          <div className="col-lg-6">
+          <div className="col-lg-6 hs-banner-col">
             <div className="hs-banner" ref={imageRef}>
               {/* Animated glow effect behind image */}
               <div className="hero-glow" ref={glowRef}>
@@ -227,13 +235,12 @@ export default function Hero({ data, socialData }: HeroProps) {
               <Image
                 src={imgUrl}
                 alt="Casey Sinoy"
-                width={600}
-                height={600}
+                width={896}
+                height={1152}
                 priority
                 sizes="(max-width: 991px) 100vw, 50vw"
                 placeholder="blur"
                 blurDataURL="data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoIAAgAAkA4JZQCdAEO/hepgAAA/vxGuf/YLDf/xKD/5mLn/7jQv/VJn/+2gj/9b6AAAA=="
-                style={{ width: '100%', height: 'auto' }}
                 className="hero-image"
               />
             </div>

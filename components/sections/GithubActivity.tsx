@@ -1,8 +1,15 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { GitHubCalendar } from 'react-github-calendar'
+import dynamic from 'next/dynamic'
 import gsap from 'gsap'
+
+// The calendar reads window/matchMedia during render, so its server HTML never
+// matches the client's — render it on the client only to avoid a hydration error.
+const GitHubCalendar = dynamic(
+  () => import('react-github-calendar').then((mod) => mod.GitHubCalendar),
+  { ssr: false, loading: () => <div style={{ minHeight: 170 }} /> }
+)
 
 interface GithubActivityProps {
   username: string

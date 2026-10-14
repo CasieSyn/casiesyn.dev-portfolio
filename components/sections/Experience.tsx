@@ -20,7 +20,7 @@ export default function Experience({ data }: ExperienceProps) {
   const extractTechnologies = (description: string): string[] => {
     const techMatch = description.match(/Technologies?:\s*([^<]+)/i)
     if (techMatch) {
-      return techMatch[1].split(',').map(t => t.trim()).slice(0, 4)
+      return techMatch[1].split(',').map(t => t.trim())
     }
     return []
   }
