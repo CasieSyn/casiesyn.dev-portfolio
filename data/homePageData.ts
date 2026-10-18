@@ -171,6 +171,7 @@ export const homePageData: HomePageData = {
         techStack: ['React 19', 'TypeScript', 'Astro', 'Leaflet'],
         liveUrl: 'https://asf-watch-ph.vercel.app/',
         status: 'Live',
+        featured: true,
       },
       {
         id: 'kinlahi',
@@ -411,12 +412,12 @@ export const homePageData: HomePageData = {
         id: 'aero-supplements',
         thumbUrl: '/images/projects/aero.png',
         title: 'Aero',
-        subTitle: 'Fitness Supplements • Australia • Mockup Only',
+        subTitle: 'Fitness Supplements • Australia • Mockup',
         status: 'Mockup',
         details: {
           title: 'E-Commerce Website - Aero Supplements',
           description:
-            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Mockup Only (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• E-commerce platform UI design for supplement sales<br>• Product catalog with categories and filtering layout<br>• Shopping cart and checkout system concept<br>• Customer account management pages<br>• Mobile-responsive design',
+            '<strong>Client:</strong> Fitness supplement retailer in Australia<br><strong>Status:</strong> Mockup (Client did not proceed)<br><br><strong>Mockup Deliverables:</strong><br>• E-commerce platform UI design for supplement sales<br>• Product catalog with categories and filtering layout<br>• Shopping cart and checkout system concept<br>• Customer account management pages<br>• Mobile-responsive design',
           type: 'Mockup',
           languages: 'HTML, Tailwind CSS, JS',
           platform: 'Static Mockup',
