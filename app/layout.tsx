@@ -18,11 +18,11 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.dev'
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Hire Software Developer | Casey Sinoy - WordPress Developer for Hire',
+    default: 'Hire Casey Sinoy | Builder of LotAtlasPH & ASFWatchPH',
     template: '%s | Casey Sinoy',
   },
   description:
-    'Hire Casey Sinoy - Software Developer available for remote work. PHP Developer | WordPress Expert | Flutter & AI Developer. Builder of LotAtlasPH (map-first land marketplace), ASFWatchPH (African Swine Fever monitoring dashboard), and EatEase (AI-powered ingredient detection & recipe recommendation app). CS graduate (Cum Laude) with experience delivering websites for Australian businesses. Open to freelance, contract, and full-time positions.',
+    'Philippines-based software developer. Builder of LotAtlasPH, a map-first land marketplace, and ASFWatchPH, an African Swine Fever tracker. Open to remote work.',
   keywords: [
     'Hire PHP Developer',
     'Hire WordPress Developer',
