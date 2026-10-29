@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import parser from 'html-react-parser'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { ExperienceData } from '@/types'
 
@@ -26,7 +27,8 @@ export default function Experience({ data }: ExperienceProps) {
   }
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       if (timelineRef.current) {
         const items = timelineRef.current.querySelectorAll('.timeline-item')
 
@@ -109,9 +111,9 @@ export default function Experience({ data }: ExperienceProps) {
           }
         })
       }
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (

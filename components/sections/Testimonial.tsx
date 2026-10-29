@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { TestimonialData } from '@/types'
 
@@ -16,7 +17,8 @@ export default function Testimonial({ data }: TestimonialProps) {
   const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       if (!gridRef.current) return
       const cards = gridRef.current.querySelectorAll('.testimonial-card')
       gsap.fromTo(
@@ -35,9 +37,9 @@ export default function Testimonial({ data }: TestimonialProps) {
           },
         }
       )
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   const items = allTestimonial ?? []

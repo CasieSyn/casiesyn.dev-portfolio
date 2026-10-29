@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { EducationData } from '@/types'
 
@@ -16,7 +17,8 @@ export default function Education({ data }: EducationProps) {
   const cardsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       if (cardsRef.current) {
         const cards = cardsRef.current.querySelectorAll('.education-card')
 
@@ -38,9 +40,9 @@ export default function Education({ data }: EducationProps) {
           )
         })
       }
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (

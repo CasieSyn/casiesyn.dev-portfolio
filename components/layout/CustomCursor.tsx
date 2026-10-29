@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState } from 'react'
 import gsap from 'gsap'
+import { prefersReducedMotion } from '@/lib/motion'
 
 interface CursorState {
   isHovering: boolean
@@ -10,7 +11,7 @@ interface CursorState {
 }
 
 export default function CustomCursor() {
-  const [isTouchDevice, setIsTouchDevice] = useState(false)
+  const [isDisabled, setIsDisabled] = useState(false)
   const cursorRef = useRef<HTMLDivElement>(null)
   const cursorDotRef = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<CursorState>({
@@ -19,15 +20,16 @@ export default function CustomCursor() {
     text: '',
   })
 
+  // No custom cursor on touch screens, or when the visitor asked for reduced motion
   useEffect(() => {
-    setIsTouchDevice(window.matchMedia('(pointer: coarse)').matches)
+    setIsDisabled(window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion())
   }, [])
 
   const mousePos = useRef({ x: 0, y: 0 })
   const cursorPos = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
-    if (isTouchDevice) return
+    if (isDisabled) return
 
     const cursor = cursorRef.current
     const cursorDot = cursorDotRef.current
@@ -39,6 +41,7 @@ export default function CustomCursor() {
     }
 
     // Animation loop for smooth following
+    let frameId = 0
     const animate = () => {
       // Smooth interpolation
       cursorPos.current.x += (mousePos.current.x - cursorPos.current.x) * 0.15
@@ -48,7 +51,7 @@ export default function CustomCursor() {
       cursor.style.transform = `translate3d(${cursorPos.current.x}px, ${cursorPos.current.y}px, 0)`
       cursorDot.style.transform = `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0)`
 
-      requestAnimationFrame(animate)
+      frameId = requestAnimationFrame(animate)
     }
 
     // Hover detection
@@ -91,12 +94,13 @@ export default function CustomCursor() {
     document.documentElement.addEventListener('mouseleave', handleMouseLeave)
 
     return () => {
+      cancelAnimationFrame(frameId)
       document.removeEventListener('mousemove', handleMouseMove)
       document.removeEventListener('mouseover', handleMouseOver)
       document.documentElement.removeEventListener('mouseenter', handleMouseEnter)
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
     }
-  }, [isTouchDevice])
+  }, [isDisabled])
 
   // Animate cursor state changes
   useEffect(() => {
@@ -127,7 +131,7 @@ export default function CustomCursor() {
     }
   }, [state])
 
-  if (isTouchDevice) return null
+  if (isDisabled) return null
 
   return (
     <>

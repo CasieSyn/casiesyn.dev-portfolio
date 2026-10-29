@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { PersonalProjectsData } from '@/types'
 
@@ -23,7 +24,8 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
   const previewProjects = allProjects.filter((p) => !p.hiddenFromHome).slice(0, 4)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       if (gridRef.current) {
         const cards = gridRef.current.querySelectorAll('.preview-project-card')
         gsap.fromTo(
@@ -43,9 +45,9 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
           }
         )
       }
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (

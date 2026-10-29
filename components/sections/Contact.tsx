@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import SocialBtns from '@/components/ui/SocialBtns'
 import ContactInfo from '@/components/ui/ContactInfo'
 import ContactForm from '@/components/ui/ContactForm'
@@ -20,7 +21,8 @@ export default function Contact({ data, socialData }: ContactProps) {
   const formRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       // Title reveal
       gsap.fromTo(
         titleRef.current,
@@ -55,9 +57,9 @@ export default function Contact({ data, socialData }: ContactProps) {
           },
         }
       )
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
+import { prefersReducedMotion } from '@/lib/motion'
 import type { UnifiedProject, ProjectCategory } from '@/types'
 
 interface ProjectExplorerProps {
@@ -27,7 +28,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
   const clientWorkCount = projects.filter((p) => p.category === 'Client Work').length
 
   const animateCards = useCallback(() => {
-    if (!gridRef.current) return
+    if (!gridRef.current || prefersReducedMotion()) return
     const cards = gridRef.current.querySelectorAll('.project-grid-card')
     gsap.fromTo(
       cards,

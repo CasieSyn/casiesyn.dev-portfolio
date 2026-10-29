@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 
 interface PageHeroProps {
   title: string
@@ -28,7 +29,8 @@ export default function PageHero({ title, subtitle, projectCount, breadcrumbs }:
       lineRef.current,
     ].filter(Boolean)
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       gsap.set(elements, { y: 30, opacity: 0 })
 
       elements.forEach((el, i) => {
@@ -40,9 +42,9 @@ export default function PageHero({ title, subtitle, projectCount, breadcrumbs }:
           delay: 0.15 + i * 0.12,
         })
       })
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (
