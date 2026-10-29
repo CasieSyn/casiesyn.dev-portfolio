@@ -4,17 +4,13 @@ import { createContext, useContext, useEffect, useRef, useState, ReactNode } fro
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { prefersReducedMotion } from '@/lib/motion'
 
-// Register GSAP plugins once globally
+// Register GSAP plugins once globally.
+// Reduced motion is handled per component (see lib/motion.ts). Don't stop GSAP's
+// global timeline here: fromTo() reveals would then stay stuck at opacity 0.
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
-
-  // Respect user's motion preferences
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (prefersReducedMotion) {
-    gsap.globalTimeline.timeScale(0)
-    gsap.defaults({ duration: 0 })
-  }
 }
 
 interface AnimationContextType {
@@ -43,6 +39,9 @@ export default function AnimationProvider({ children }: AnimationProviderProps) 
     ScrollTrigger.defaults({
       scroller: document.documentElement,
     })
+
+    // Reduced motion: keep native scrolling instead of Lenis smoothing
+    if (prefersReducedMotion()) return
 
     // Defer Lenis initialization to reduce main-thread blocking
     const scheduleInit = window.requestIdleCallback || ((cb: () => void) => setTimeout(cb, 1))

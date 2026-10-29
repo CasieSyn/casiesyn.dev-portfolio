@@ -5,6 +5,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import parser from 'html-react-parser'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import type { AboutData } from '@/types'
 
 interface AboutProps {
@@ -29,7 +30,8 @@ export default function About({ data, techCount }: AboutProps) {
   const statsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       // Single ScrollTrigger for section entrance (image + text + effects)
       const entranceTl = gsap.timeline({
         scrollTrigger: {
@@ -95,9 +97,18 @@ export default function About({ data, techCount }: AboutProps) {
           )
         })
       }
-    }, sectionRef)
 
-    return () => ctx.revert()
+      // The counters write innerHTML, which mm.revert() can't undo. Put the real
+      // numbers back if the animation is torn down (e.g. reduced motion turned on).
+      return () => {
+        statsRef.current?.querySelectorAll('.r-box h3').forEach((numberEl, i) => {
+          const item = dynamicFunfacts[i]
+          if (item) numberEl.innerHTML = `${item.number}${item.showPlus !== false ? '<span>+</span>' : ''}`
+        })
+      }
+    })
+
+    return () => mm.revert()
   }, [dynamicFunfacts])
 
   const handleScrollTo = (target: string) => {

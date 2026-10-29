@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import type { ExperienceLogo, ExperienceLogoGroup, SectionHeading } from '@/types'
 
 interface ExperienceLogosProps {
@@ -62,7 +63,8 @@ export default function ExperienceLogos({
   const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       gsap.fromTo(
         contentRef.current,
         { y: 30, opacity: 0 },
@@ -78,9 +80,9 @@ export default function ExperienceLogos({
           },
         }
       )
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   // Pause marquee animations when off-screen

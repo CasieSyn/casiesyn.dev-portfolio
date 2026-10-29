@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import type { SkillLogo } from '@/types'
 
 interface BrandsProps {
@@ -13,7 +14,8 @@ export default function Brands({ data }: BrandsProps) {
   const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       gsap.fromTo(
         contentRef.current,
         { y: 30, opacity: 0 },
@@ -29,9 +31,9 @@ export default function Brands({ data }: BrandsProps) {
           },
         }
       )
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   // Group by category, keeping the order categories first appear in the data

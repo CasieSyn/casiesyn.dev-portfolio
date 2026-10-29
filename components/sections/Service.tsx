@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { ServiceData } from '@/types'
 
@@ -23,7 +24,8 @@ export default function Service({ data }: ServiceProps) {
   }, [])
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       if (cardsRef.current) {
         const cards = cardsRef.current.querySelectorAll('.service-card')
 
@@ -45,9 +47,9 @@ export default function Service({ data }: ServiceProps) {
           }
         )
       }
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (

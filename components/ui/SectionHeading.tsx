@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import parser from 'html-react-parser'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 
 interface SectionHeadingProps {
   miniTitle: string
@@ -14,7 +15,8 @@ export default function SectionHeading({ miniTitle, title, variant }: SectionHea
   const headingRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(headingRef)
+    mm.add(MOTION_OK, () => {
       const miniEl = headingRef.current?.querySelector('.mini-title')
       const h2 = headingRef.current?.querySelector('h2')
 
@@ -44,9 +46,9 @@ export default function SectionHeading({ miniTitle, title, variant }: SectionHea
           0.1
         )
       }
-    }, headingRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [variant])
 
   return (

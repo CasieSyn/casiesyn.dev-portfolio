@@ -5,6 +5,7 @@ import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import gsap from 'gsap'
+import { MOTION_OK, prefersReducedMotion } from '@/lib/motion'
 import SocialBtns from '@/components/ui/SocialBtns'
 import type { HeroData, SocialButton } from '@/types'
 
@@ -27,7 +28,6 @@ export default function Hero({ data, socialData }: HeroProps) {
   const socialRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLDivElement>(null)
   const glowRef = useRef<HTMLDivElement>(null)
-  const ctxRef = useRef<gsap.Context | null>(null)
 
   // Get the role titles from typingText (filter out numbers)
   const roles = typingText.filter((item): item is string => typeof item === 'string')
@@ -36,9 +36,10 @@ export default function Hero({ data, socialData }: HeroProps) {
 
   // Hero entrance animation (deferred to reduce TBT)
   useEffect(() => {
+    const mm = gsap.matchMedia(sectionRef)
     // Defer to yield to main thread
     const timeoutId = setTimeout(() => {
-      const ctx = gsap.context(() => {
+      mm.add(MOTION_OK, () => {
         gsap.set([nameRef.current, headlineRef.current, locationRef.current, roleRef.current, descRef.current, badgeRef.current, btnBarRef.current, socialRef.current], {
           y: 40,
           opacity: 0,
@@ -58,20 +59,18 @@ export default function Hero({ data, socialData }: HeroProps) {
           .to(socialRef.current, { y: 0, opacity: 1, duration: 0.6 }, 1.0)
           .to(glowRef.current, { scale: 1, opacity: 1, duration: 1.2, ease: 'power2.out' }, 0.3)
           .to(imageRef.current, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(1.2)' }, 0.5)
-      }, sectionRef)
-
-      ctxRef.current = ctx
+      })
     }, 0)
 
     return () => {
       clearTimeout(timeoutId)
-      ctxRef.current?.revert()
+      mm.revert()
     }
   }, [])
 
   // Role text scramble/cycle animation
   useEffect(() => {
-    if (!roleTextRef.current || roles.length === 0) return
+    if (!roleTextRef.current || roles.length === 0 || prefersReducedMotion()) return
 
     const animateRole = () => {
       const el = roleTextRef.current
@@ -107,7 +106,7 @@ export default function Hero({ data, socialData }: HeroProps) {
 
   // Mouse parallax effect (desktop only)
   useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion()) return
 
     const handleMouseMove = (e: MouseEvent) => {
       if (!sectionRef.current) return

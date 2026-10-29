@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import gsap from 'gsap'
+import { MOTION_OK } from '@/lib/motion'
 
 // The calendar reads window/matchMedia during render, so its server HTML never
 // matches the client's — render it on the client only to avoid a hydration error.
@@ -27,7 +28,8 @@ export default function GithubActivity({ username }: GithubActivityProps) {
   const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef)
+    mm.add(MOTION_OK, () => {
       gsap.fromTo(
         contentRef.current,
         { y: 30, opacity: 0 },
@@ -43,9 +45,9 @@ export default function GithubActivity({ username }: GithubActivityProps) {
           },
         }
       )
-    }, sectionRef)
+    })
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (
