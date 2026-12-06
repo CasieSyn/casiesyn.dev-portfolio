@@ -136,7 +136,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
                   <span className="view-details-link">
                     View Details <Icon icon="bi:arrow-right" />
                   </span>
-                  {project.liveUrl && (
+                  {project.liveUrl && project.status !== 'Offline' && (
                     <a
                       href={project.liveUrl}
                       target="_blank"

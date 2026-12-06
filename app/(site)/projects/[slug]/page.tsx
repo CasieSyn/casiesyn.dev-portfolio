@@ -179,7 +179,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           <div className="detail-sidebar">
             <div className="detail-actions">
-              {project.liveUrl && (
+              {project.liveUrl && project.status !== 'Offline' && (
                 <a
                   href={project.liveUrl}
                   target="_blank"

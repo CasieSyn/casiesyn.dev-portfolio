@@ -147,7 +147,7 @@ export const homePageData: HomePageData = {
         challenge: 'OFWs and ordinary Filipino land buyers have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, no boundaries, and limited verification. Buyers face risks like title disputes, pricing opacity, and unclear boundaries, and existing property portals are built for condos in Metro Manila, not land in the provinces.',
         approach: 'Built a map-first, land-only marketplace where sellers draw real lot boundaries during listing creation, buyers browse and inquire anonymously, and a 3-tier trust system (Unclaimed/Claimed/Verified) makes the verification level visible. Dedicated OFW tools include an SPA template library, a 9-step Due Diligence Checklist covering typical Philippine land transaction steps, and progress tracking per lot. Free for all — no listing fees, no subscriptions.',
         impact: 'Live and fully functional end-to-end marketplace serving the SOCCSKSARGEN region (General Santos, Sarangani, South Cotabato) with organic growth already happening into Palawan, Bicol, Davao, and Batangas. Built solo, zero-peso budget, free-tier infrastructure. Featured by BetterGov.PH and gaining organic traction across Philippine developer and OFW communities, which has informed product direction. Mission: shift the information asymmetry back toward ordinary Filipino buyers and honest small sellers. Open for collaboration with LGUs, DRRM offices, academic researchers, brokers, legal professionals, and press.',
-        status: 'Live',
+        status: 'Offline',
         featured: true,
       },
       {
@@ -169,7 +169,7 @@ export const homePageData: HomePageData = {
           'What changed and About the data pages',
         ],
         techStack: ['React 19', 'TypeScript', 'Astro', 'Leaflet'],
-        liveUrl: 'https://asf-watch-ph.vercel.app/',
+        liveUrl: 'https://asfwatchph.com/',
         status: 'Live',
         featured: true,
       },
@@ -196,7 +196,7 @@ export const homePageData: HomePageData = {
         challenge: 'Filipino families — especially those scattered across OFW diaspora — have no single platform that unifies genealogy, event coordination, memory preservation, fundraising, and daily communication. Existing tools serve either nuclear-household logistics or ancestry research in isolation.',
         approach: 'Building a private, invite-only mobile-first platform that merges genealogy and family coordination with OFW-ready tools, under a freemium model that removes adoption friction.',
         impact: 'Mission: preserve family identity, strengthen intergenerational bonds, and simplify extended family coordination — for Filipino families everywhere, whether together or apart. Vision: the most trusted digital home for Filipino families.',
-        status: 'In Development',
+        status: 'Live',
       },
       {
         id: 'sahod-io',
@@ -680,7 +680,7 @@ export const homePageData: HomePageData = {
         reviewText:
           'I\'ve had the pleasure of seeing Casey Sinoy in action, and I can truly say she has a genuine heart for community service. She\'s always ready to lend a hand, whether it was during the 22nd, 23rd, and 24th National Tuna Congress, the 33rd Mindanao Business Conference, or the 8th Philippine International Farm Tourism Conference. Casey shows up, works hard, and does it all with a positive attitude. Her commitment and willingness to serve not only helped make those events successful but also made our school proud. Casey truly deserves the Community Service Award because she\'s always all in when it comes to helping others.',
         avatarImg: '/images/avatar-3.jpg',
-        avatarName: 'Ali Nur',
+        avatarName: 'Nur Ali Padasan',
         avatarCompany: 'Event Coordinator, Conference Secretariat Team',
       },
       {
