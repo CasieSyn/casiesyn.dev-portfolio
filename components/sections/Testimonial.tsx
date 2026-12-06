@@ -1,20 +1,79 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
+import { Icon } from '@iconify/react'
 import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
-import type { TestimonialData } from '@/types'
+import type { Testimonial as TestimonialItem, TestimonialData } from '@/types'
 
 interface TestimonialProps {
   data: TestimonialData
+}
+
+interface TestimonialCardProps {
+  item: TestimonialItem
+  id: string
+  expanded: boolean
+  onToggle: () => void
+}
+
+function TestimonialCard({ item, id, expanded, onToggle }: TestimonialCardProps) {
+  const textRef = useRef<HTMLDivElement>(null)
+  const [canExpand, setCanExpand] = useState(false)
+
+  // Show the toggle only when the clamped text is actually cut off. Re-check on
+  // resize, since the card width (and so the line count) changes at breakpoints.
+  useEffect(() => {
+    const el = textRef.current
+    if (!el || expanded) return
+
+    const check = () => setCanExpand(el.scrollHeight > el.clientHeight + 1)
+    check()
+
+    const observer = new ResizeObserver(check)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [expanded, item.reviewText])
+
+  const showToggle = canExpand || expanded
+
+  return (
+    <div className="testimonial-card">
+      <div className="testimonial-quote-icon">&ldquo;</div>
+      <div
+        id={id}
+        ref={textRef}
+        className={`t-text${expanded ? '' : ' is-clamped'}${showToggle ? ' has-toggle' : ''}`}
+      >
+        {item.reviewText}
+      </div>
+      {showToggle && (
+        <button
+          type="button"
+          className="t-toggle"
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={onToggle}
+        >
+          {expanded ? 'Show less' : 'Read more'}
+          <Icon icon="bi:chevron-down" aria-hidden="true" />
+        </button>
+      )}
+      <div className="t-person">
+        <h6>{item.avatarName}</h6>
+        <span>{item.avatarCompany}</span>
+      </div>
+    </div>
+  )
 }
 
 export default function Testimonial({ data }: TestimonialProps) {
   const { sectionHeading, allTestimonial } = data
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   useEffect(() => {
     const mm = gsap.matchMedia(sectionRef)
@@ -58,16 +117,18 @@ export default function Testimonial({ data }: TestimonialProps) {
           title={sectionHeading.title}
           variant="text-center"
         />
-        <div className={`testimonials-grid count-${items.length}`} ref={gridRef}>
+        <div
+          className={`testimonials-grid count-${items.length}${openIndex !== null ? ' has-expanded' : ''}`}
+          ref={gridRef}
+        >
           {items.map((item, index) => (
-            <div className="testimonial-card" key={index}>
-              <div className="testimonial-quote-icon">&ldquo;</div>
-              <div className="t-text">{item.reviewText}</div>
-              <div className="t-person">
-                <h6>{item.avatarName}</h6>
-                <span>{item.avatarCompany}</span>
-              </div>
-            </div>
+            <TestimonialCard
+              key={index}
+              item={item}
+              id={`testimonial-text-${index}`}
+              expanded={openIndex === index}
+              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+            />
           ))}
         </div>
       </div>

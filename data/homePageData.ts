@@ -680,7 +680,7 @@ export const homePageData: HomePageData = {
         reviewText:
           'I\'ve had the pleasure of seeing Casey Sinoy in action, and I can truly say she has a genuine heart for community service. She\'s always ready to lend a hand, whether it was during the 22nd, 23rd, and 24th National Tuna Congress, the 33rd Mindanao Business Conference, or the 8th Philippine International Farm Tourism Conference. Casey shows up, works hard, and does it all with a positive attitude. Her commitment and willingness to serve not only helped make those events successful but also made our school proud. Casey truly deserves the Community Service Award because she\'s always all in when it comes to helping others.',
         avatarImg: '/images/avatar-3.jpg',
-        avatarName: 'Ali Nur',
+        avatarName: 'Nur Ali Padasan',
         avatarCompany: 'Event Coordinator, Conference Secretariat Team',
       },
       {

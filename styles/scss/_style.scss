@@ -2904,6 +2904,12 @@ a {
     justify-content: center;
   }
 
+  // While a card is expanded, let each card keep its own height so the
+  // other card doesn't stretch to match and show a big empty gap.
+  &.has-expanded {
+    align-items: start;
+  }
+
   @media (max-width: 991px) {
     grid-template-columns: 1fr;
     max-width: 640px;
@@ -2951,6 +2957,59 @@ a {
     line-height: 1.7;
     color: rgba(255, 255, 255, 0.85);
     flex: 1;
+
+    &.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 0 1 auto;
+    }
+
+    &.has-toggle {
+      margin-bottom: 12px;
+    }
+  }
+  .t-toggle {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 4px 0;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: var(--px-theme);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--px-theme);
+      outline-offset: 4px;
+    }
   }
   .t-person {
     position: relative;
