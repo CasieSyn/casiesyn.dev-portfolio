@@ -16,6 +16,7 @@ interface ContactProps {
 
 export default function Contact({ data, socialData }: ContactProps) {
   const { sectionHeading, contactImg, contactInfo } = data
+  const fallbackEmail = contactInfo.find((item) => item.email)?.email
   const sectionRef = useRef<HTMLElement>(null)
   const titleRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
@@ -78,7 +79,7 @@ export default function Contact({ data, socialData }: ContactProps) {
           <div className="row g-0 contactus-form p-4 p-lg-5 flex-row-reverse" ref={formRef}>
             <div className="col-lg-8">
               <div className="contact-form">
-                <ContactForm />
+                <ContactForm fallbackEmail={fallbackEmail} />
               </div>
             </div>
             <div className="col-lg-4 pe-md-5">
