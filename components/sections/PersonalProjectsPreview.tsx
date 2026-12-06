@@ -85,7 +85,9 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
                     Featured
                   </div>
                 )}
-                <div className="status-badge">
+                <div
+                  className={`status-badge${project.status ? ` status-${project.status.toLowerCase().replace(/\s+/g, '-')}` : ''}`}
+                >
                   <span className="status-dot" />
                   {project.status}
                 </div>

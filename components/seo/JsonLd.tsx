@@ -254,7 +254,7 @@ export function PersonalProjectsSchema() {
       name: 'ASFWatchPH',
       description:
         'Dashboard for monitoring African Swine Fever (ASF) in the Philippines from official DA-BAI figures: zoning by city/municipality and active cases by barangay, with a zoning map, province detail panels, PSA pig and price data, vaccination, history, and official reports.',
-      url: 'https://asf-watch-ph.vercel.app/',
+      url: 'https://asfwatchph.com/',
       image: `${baseUrl}/images/projects/asfwatchph.png`,
       applicationCategory: 'ReferenceApplication',
       operatingSystem: 'Web',
@@ -381,7 +381,7 @@ export function ProjectCollectionSchema() {
         '@type': 'ListItem',
         position: 3,
         name: 'ASFWatchPH - African Swine Fever Monitoring Dashboard',
-        url: 'https://asf-watch-ph.vercel.app/',
+        url: 'https://asfwatchph.com/',
         item: { '@id': `${baseUrl}/#asfwatchph` },
       },
       {

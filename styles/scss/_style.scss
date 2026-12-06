@@ -3979,6 +3979,11 @@ a {
           background: #4ade80;
           animation: pulse 2s ease-in-out infinite;
         }
+
+        &.status-offline .status-dot {
+          background: #9ca3af;
+          animation: none;
+        }
       }
     }
 
@@ -4544,7 +4549,8 @@ a {
         animation: none;
       }
 
-      &.status-taken-over .status-dot {
+      &.status-taken-over .status-dot,
+      &.status-offline .status-dot {
         background: #9ca3af;
         animation: none;
       }
