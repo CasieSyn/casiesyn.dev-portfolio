@@ -89,6 +89,8 @@ export interface PersonalProject {
   thumbUrl: string
   title: string
   tagline: string
+  // Casey's part in the project, shown on the project page
+  role?: string
   description: string
   features: string[]
   techStack: string[]
@@ -174,6 +176,11 @@ export interface Experience {
 
 export interface ExperienceLogo extends Brand {
   href?: string
+  // Real pixel size of the file, so the page can reserve the right shape
+  width?: number
+  height?: number
+  // Dark logo: show it in white on the dark background
+  mono?: boolean
 }
 
 export interface ExperienceLogoGroup {

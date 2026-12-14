@@ -11,11 +11,8 @@ export default function ContactInfo({ contactInfoData }: ContactInfoProps) {
         <div
           className="contact-info-in"
           key={index}
-          data-aos="fade-up"
-          data-aos-duration="1200"
-          data-aos-delay={index * 100}
         >
-          <label>{item.title}</label>
+          <span className="contact-info-label">{item.title}</span>
           {item.email && <a href={`mailto:${item.email}`}>{item.email}</a>}
           {item.tel && <a href={`tel:${item.tel}`}>{item.tel}</a>}
         </div>

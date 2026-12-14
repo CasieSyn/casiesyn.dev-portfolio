@@ -1,3 +1,5 @@
+@use 'variable' as *;
+
 // Media Responsive
 @mixin up-xsm {
 	@media(min-width: $px-media-xsm + 1 ){
@@ -45,4 +47,87 @@
 	@media(max-width: $px-media-lg){
 		@content;
 	}
+}
+
+// ---------------------------------------------------------------
+// Design-system mixins
+// ---------------------------------------------------------------
+
+// Small monospace label: eyebrows, dates, status, tags.
+@mixin mono-label($size: 12px) {
+  font-family: var(--font-mono);
+  font-size: $size;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+// "Plat" surface: the one card style on the site. A hairline box with a short
+// brighter tick at each corner, like the corner marks of a surveyed lot.
+// The ticks are background layers, so the element needs no pseudo-elements.
+@mixin plat($tick: 10px) {
+  --tick: #{$tick};
+  --tick-color: var(--line-strong);
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface-1);
+  background-image:
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color)),
+    linear-gradient(var(--tick-color), var(--tick-color));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+  background-size:
+    var(--tick) 1px, 1px var(--tick),
+    var(--tick) 1px, 1px var(--tick),
+    var(--tick) 1px, 1px var(--tick),
+    var(--tick) 1px, 1px var(--tick);
+  transition:
+    background-size var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+// Hover/focus state of a plat: ticks grow and turn blue.
+@mixin plat-active($tick: 22px) {
+  --tick: #{$tick};
+  --tick-color: var(--accent-text);
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+// Small outlined tag (tech names, work mode).
+@mixin tag {
+  @include mono-label(11px);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+// Status pin: a small dot, coloured by state.
+@mixin pin($size: 7px) {
+  display: inline-block;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: var(--pin, var(--ok));
 }

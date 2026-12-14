@@ -13,7 +13,7 @@ export function PersonSchema() {
     additionalName: 'CasieSyn',
     jobTitle: 'Full Stack Developer',
     description:
-      'Hire Casey Sinoy - Computer Science graduate and Software Developer specialized in PHP, JavaScript, WordPress, and modern web technologies. Available for freelance, contract, and full-time remote opportunities worldwide.',
+      'Hire Casey Sinoy - Computer Science graduate and Full Stack Developer specialized in PHP, JavaScript, WordPress, and modern web technologies. Available for freelance, contract, and full-time remote opportunities worldwide.',
     url: baseUrl,
     image: `${baseUrl}/images/banners/home-banner-full.png`,
     email: 'casey.sinoy323@gmail.com',
@@ -122,9 +122,9 @@ export function WebSiteSchema() {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
     url: baseUrl,
-    name: 'Casey Sinoy - Software Developer Portfolio',
+    name: 'Casey Sinoy - Full Stack Developer Portfolio',
     description:
-      'Hire Casey Sinoy - PHP Developer, WordPress Developer, and Full Stack Web Developer based in the Philippines. Available for remote work and freelance projects.',
+      'Hire Casey Sinoy - Full Stack Developer based in the Philippines. Available for remote work and freelance projects.',
     publisher: {
       '@id': `${baseUrl}/#person`,
     },
@@ -138,7 +138,7 @@ export function ProfilePageSchema() {
     '@type': 'ProfilePage',
     '@id': `${baseUrl}/#profilepage`,
     url: baseUrl,
-    name: 'Casey Sinoy - Software Developer Portfolio',
+    name: 'Casey Sinoy - Full Stack Developer Portfolio',
     description:
       'Professional portfolio of Casey Sinoy showcasing web development projects, skills, and experience.',
     mainEntity: {

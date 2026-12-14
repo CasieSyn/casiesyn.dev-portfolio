@@ -14,8 +14,9 @@ interface ServiceProps {
 export default function Service({ data }: ServiceProps) {
   const { sectionHeading, allService } = data
   const sectionRef = useRef<HTMLElement>(null)
-  const cardsRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
+  // Jump to the contact form and prefill its subject with this service
   const handleCardClick = useCallback((subject?: string) => {
     document.getElementById('contactus')?.scrollIntoView({ behavior: 'smooth' })
     if (subject) {
@@ -26,27 +27,23 @@ export default function Service({ data }: ServiceProps) {
   useEffect(() => {
     const mm = gsap.matchMedia(sectionRef)
     mm.add(MOTION_OK, () => {
-      if (cardsRef.current) {
-        const cards = cardsRef.current.querySelectorAll('.service-card')
-
-        gsap.fromTo(
-          cards,
-          { y: 80, opacity: 0, rotateX: -15 },
-          {
-            y: 0,
-            opacity: 1,
-            rotateX: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 75%',
-              toggleActions: 'play none none none',
-            },
-          }
-        )
-      }
+      if (!listRef.current) return
+      gsap.fromTo(
+        listRef.current.querySelectorAll('.service-row'),
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: listRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        }
+      )
     })
 
     return () => mm.revert()
@@ -55,37 +52,32 @@ export default function Service({ data }: ServiceProps) {
   return (
     <section className="section services-section" id="services" ref={sectionRef}>
       <div className="container">
-        <SectionHeading miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
-        <div className="services-grid" ref={cardsRef}>
+        <SectionHeading index="06" miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
+        <ul className="services-list" ref={listRef}>
           {allService?.map((item, index) => (
-            <div
-              className="service-card"
-              key={index}
-              data-cursor-text="Inquire"
-              role="button"
-              tabIndex={0}
-              onClick={() => handleCardClick(item.subject)}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleCardClick(item.subject) }}
-            >
-              <div className="service-card-glow" />
-              <div className="service-card-border" />
-              <div className="service-card-content">
-                <div className="service-number">0{index + 1}</div>
-                <div className="service-icon">
-                  <div className="service-icon-inner">
-                    <Icon icon={item.icon} />
-                  </div>
-                  <div className="service-icon-ring" />
-                </div>
-                <h4 className="service-title">{item.title}</h4>
-                <p className="service-desc">{item.subTitle}</p>
-                <div className="service-arrow">
-                  <Icon icon="bi:arrow-right" />
-                </div>
-              </div>
-            </div>
+            <li key={index}>
+              <button
+                type="button"
+                className="service-row"
+                data-cursor-text="Inquire"
+                onClick={() => handleCardClick(item.subject)}
+              >
+                <span className="service-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="service-icon" aria-hidden="true">
+                  <Icon icon={item.icon} />
+                </span>
+                <span className="service-title">{item.title}</span>
+                <span className="service-desc">{item.subTitle}</span>
+                <span className="service-arrow">
+                  <span className="sr-only">Ask about {item.title}</span>
+                  <Icon icon="bi:arrow-right" aria-hidden="true" />
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

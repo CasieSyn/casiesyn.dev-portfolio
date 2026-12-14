@@ -9,43 +9,35 @@ interface SectionHeadingProps {
   miniTitle: string
   title: string
   variant?: string
+  // Two-digit section number shown before the label, e.g. "02"
+  index?: string
 }
 
-export default function SectionHeading({ miniTitle, title, variant }: SectionHeadingProps) {
+export default function SectionHeading({ miniTitle, title, variant, index }: SectionHeadingProps) {
   const headingRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const mm = gsap.matchMedia(headingRef)
     mm.add(MOTION_OK, () => {
-      const miniEl = headingRef.current?.querySelector('.mini-title')
-      const h2 = headingRef.current?.querySelector('h2')
+      const targets = headingRef.current?.querySelectorAll('.mini-title, h2')
+      if (!targets?.length) return
 
-      // Single ScrollTrigger for both elements
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: headingRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
-      })
-
-      if (miniEl) {
-        tl.fromTo(
-          miniEl,
-          { x: variant === 'text-center' ? 0 : -30, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
-          0
-        )
-      }
-
-      if (h2) {
-        tl.fromTo(
-          h2,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
-          0.1
-        )
-      }
+      gsap.fromTo(
+        targets,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.08,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: headingRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        }
+      )
     })
 
     return () => mm.revert()
@@ -54,6 +46,7 @@ export default function SectionHeading({ miniTitle, title, variant }: SectionHea
   return (
     <div className={`section-heading ${variant ? variant : ''}`} ref={headingRef}>
       <p className="mini-title">
+        {index && <span className="mini-index">{index}</span>}
         <span>{miniTitle}</span>
       </p>
       <h2>{parser(title)}</h2>

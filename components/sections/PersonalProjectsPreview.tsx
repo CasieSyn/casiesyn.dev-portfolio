@@ -20,26 +20,29 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
   const sectionRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
 
-  // 4 so the 2-column tablet layout has full rows; CSS hides the 4th elsewhere
-  const previewProjects = allProjects.filter((p) => !p.hiddenFromHome).slice(0, 4)
+  // Same four projects as the data lists. The wide lead card goes to the first
+  // one that is featured and still live, so the section never opens on an
+  // offline project; the rest keep their data order.
+  const homeProjects = allProjects.filter((p) => !p.hiddenFromHome).slice(0, 4)
+  const lead = homeProjects.find((p) => p.featured && p.status === 'Live') ?? homeProjects[0]
+  const previewProjects = lead ? [lead, ...homeProjects.filter((p) => p !== lead)] : []
 
   useEffect(() => {
     const mm = gsap.matchMedia(sectionRef)
     mm.add(MOTION_OK, () => {
       if (gridRef.current) {
-        const cards = gridRef.current.querySelectorAll('.preview-project-card')
         gsap.fromTo(
-          cards,
-          { y: 50, opacity: 0 },
+          gridRef.current.querySelectorAll('.preview-project-card'),
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.15,
+            duration: 0.5,
+            stagger: 0.1,
             ease: 'power3.out',
             scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 75%',
+              trigger: gridRef.current,
+              start: 'top 85%',
               toggleActions: 'play none none none',
             },
           }
@@ -57,69 +60,82 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
       ref={sectionRef}
     >
       <div className="container">
-        <SectionHeading miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
+        <SectionHeading index="02" miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
         <div className="preview-projects-grid" ref={gridRef}>
-          {previewProjects.map((project) => (
-            <Link
-              key={project.id}
-              href={`/projects/${project.id}`}
-              className={`preview-project-card${project.featured ? ' preview-project-card--featured' : ''}`}
-            >
-              <div className="preview-card-image">
-                {project.thumbUrl ? (
-                  <Image
-                    src={project.thumbUrl}
-                    alt={project.title}
-                    width={400}
-                    height={250}
-                  />
-                ) : (
-                  <div className="project-thumb-placeholder">
-                    <Icon icon="bi:image" />
-                    <span>Preview Coming Soon</span>
-                  </div>
-                )}
-                {project.featured && (
-                  <div className="featured-badge">
-                    <Icon icon="bi:star-fill" />
-                    Featured
-                  </div>
-                )}
-                <div
-                  className={`status-badge${project.status ? ` status-${project.status.toLowerCase().replace(/\s+/g, '-')}` : ''}`}
-                >
-                  <span className="status-dot" />
-                  {project.status}
+          {previewProjects.map((project, index) => {
+            const isLead = index === 0
+            const commits = project.githubRepo ? commitCounts[project.githubRepo] : 0
+            // Lead card has room for the problem the project solves
+            const summary = isLead ? project.challenge || project.description.split('\n')[0] : ''
+            const statusClass = project.status
+              ? ` status-${project.status.toLowerCase().replace(/\s+/g, '-')}`
+              : ''
+
+            return (
+              <Link
+                key={project.id}
+                href={`/projects/${project.id}`}
+                className={`preview-project-card${isLead ? ' preview-project-card--lead' : ''}`}
+                data-cursor-text="View"
+              >
+                <div className="preview-card-image">
+                  {project.thumbUrl ? (
+                    <Image
+                      src={project.thumbUrl}
+                      alt={`${project.title} screenshot`}
+                      width={isLead ? 960 : 640}
+                      height={isLead ? 600 : 400}
+                      sizes={isLead ? '(max-width: 991px) 100vw, 60vw' : '(max-width: 767px) 100vw, 50vw'}
+                    />
+                  ) : (
+                    <div className="project-thumb-placeholder">
+                      <Icon icon="bi:image" />
+                      <span>Preview Coming Soon</span>
+                    </div>
+                  )}
                 </div>
-              </div>
-              <div className="preview-card-body">
-                <h3 className="preview-card-title">{project.title}</h3>
-                <p className="preview-card-tagline">{project.tagline}</p>
-                {project.githubRepo && commitCounts[project.githubRepo] > 0 && (
-                  <p className="preview-card-commits">
-                    <Icon icon="bi:git" />
-                    {commitCounts[project.githubRepo].toLocaleString('en-US')} commits
+                <div className="preview-card-body">
+                  <p className="preview-card-meta">
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    {project.status && (
+                      <span className={`status-badge${statusClass}`}>
+                        <span className="status-dot" aria-hidden="true" />
+                        {project.status}
+                      </span>
+                    )}
+                    {project.featured && <span className="featured-badge">Featured</span>}
                   </p>
-                )}
-                <div className="preview-card-tags">
-                  {project.techStack.slice(0, 4).map((tech, idx) => (
-                    <span className="tech-tag" key={idx}>
-                      {tech}
+                  <h3 className="preview-card-title">{project.title}</h3>
+                  <p className="preview-card-tagline">{project.tagline}</p>
+                  {summary && <p className="preview-card-summary">{summary}</p>}
+                  <div className="preview-card-tags">
+                    {project.techStack.slice(0, isLead ? 6 : 4).map((tech, idx) => (
+                      <span className="tech-tag" key={idx}>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="preview-card-foot">
+                    <span className="preview-card-link">
+                      View details <Icon icon="bi:arrow-right" aria-hidden="true" />
                     </span>
-                  ))}
+                    {commits > 0 && (
+                      <span className="preview-card-commits">
+                        <Icon icon="bi:git" aria-hidden="true" />
+                        {commits.toLocaleString('en-US')} commits
+                      </span>
+                    )}
+                  </div>
                 </div>
-                <span className="preview-card-link">
-                  View Details <Icon icon="bi:arrow-right" />
-                </span>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            )
+          })}
         </div>
         <div className="preview-view-all">
-          <Link href="/projects" className="px-btn">
-            <span>View All Projects</span>{' '}
-            <i className="d-flex">
-              <Icon icon="bi:arrow-right" />
+          <Link href="/projects" className="px-btn px-btn-secondary">
+            <span>View all projects</span>
+            <i>
+              <Icon icon="bi:arrow-right" aria-hidden="true" />
             </i>
           </Link>
         </div>

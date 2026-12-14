@@ -1,0 +1,123 @@
+@use '../mixin' as *;
+
+/* ----------------------
+*   Testimonials
+---------------------------*/
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+
+  // Single testimonial: keep the line length readable
+  &.count-1 {
+    grid-template-columns: minmax(0, 680px);
+  }
+
+  // While a card is expanded, let each card keep its own height so the
+  // other card doesn't stretch to match and show a big empty gap.
+  &.has-expanded {
+    align-items: start;
+  }
+
+  @include down-md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.testimonial-card {
+  @include plat;
+  margin: 0; // <figure> comes with a default bottom margin
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 40px);
+
+  .testimonial-quote-icon {
+    height: 40px;
+    margin-bottom: 12px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 84px;
+    line-height: 1;
+    color: var(--accent-text);
+  }
+
+  .t-text {
+    flex: 1;
+    margin: 0 0 24px;
+    font-size: var(--step-1);
+    line-height: 1.65;
+    color: var(--text-2);
+
+    &.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 0 1 auto;
+    }
+
+    &.has-toggle {
+      margin-bottom: 12px;
+    }
+  }
+
+  .t-toggle {
+    @include mono-label(12px);
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--accent-text);
+    cursor: pointer;
+
+    // Taller tap area on touch screens; the text stays where it is
+    @media (pointer: coarse) {
+      margin-top: -10px;
+      margin-bottom: 10px;
+      padding: 14px 0;
+    }
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &[aria-expanded='true'] svg {
+      transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      svg {
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &:hover {
+      color: var(--text-1);
+    }
+  }
+
+  .t-person {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+
+    .t-name {
+      margin: 0 0 4px;
+      font-size: var(--step-1);
+      font-weight: 600;
+      color: var(--text-1);
+    }
+
+    span {
+      @include mono-label(11px);
+      display: block;
+      color: var(--text-3);
+    }
+  }
+}

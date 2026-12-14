@@ -1,0 +1,71 @@
+@use '../mixin' as *;
+
+/* ----------------------
+*   Custom Cursor - Enhanced
+---------------------------*/
+
+.custom-cursor {
+  position: fixed;
+  // A fixed element with no top/left stays where it falls in the page flow,
+  // which was the bottom of the page: the cursor was never on screen.
+  top: 0;
+  left: 0;
+  margin: -20px 0 0 -20px; // centre the ring on the pointer
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: difference;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+
+  &.is-hovering {
+    border-color: var(--px-theme);
+    background: rgba(var(--px-theme-rgb), 0.1);
+  }
+
+  // Labelled state ("View", "Download", "Inquire"): a small square tag beside
+  // the pointer, so it never covers the button or card it describes
+  &.has-text {
+    width: auto;
+    height: auto;
+    margin: 16px 0 0 16px;
+    padding: 6px 9px;
+    border-radius: var(--radius);
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    mix-blend-mode: normal;
+  }
+
+  .cursor-text {
+    @include mono-label(10px);
+    color: #fff;
+    white-space: nowrap;
+  }
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: -3px 0 0 -3px;
+  width: 6px;
+  height: 6px;
+  background-color: var(--px-white);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1000;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+@media screen and (max-width: 991px) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}

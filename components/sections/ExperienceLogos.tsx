@@ -14,22 +14,37 @@ interface ExperienceLogosProps {
   hideGroupTitles?: boolean
   variant?: 'default' | 'inline'
   inlineTagline?: string
+  // Two-digit section number for the heading, e.g. "02"
+  index?: string
 }
 
-function LogoItem({ logo, keySuffix }: { logo: ExperienceLogo; keySuffix?: string }) {
+// Width and height props for a logo shown at a fixed height. They follow the
+// file's real shape, so the image is never stretched and Next has nothing to
+// warn about. Falls back to a square when the data has no size.
+function logoSize(logo: ExperienceLogo, displayHeight: number) {
+  const ratio = logo.width && logo.height ? logo.width / logo.height : 1
+  return { width: Math.round(displayHeight * ratio), height: displayHeight }
+}
+
+function LogoItem({
+  logo,
+  keySuffix,
+  decorative = false,
+}: {
+  logo: ExperienceLogo
+  keySuffix?: string
+  // Marquee copies exist only to make the loop seamless: hidden from screen readers
+  decorative?: boolean
+}) {
   const inner = (
     <>
       <Image
         src={logo.src}
-        alt={logo.alt}
-        width={120}
-        height={80}
-        style={{
-          maxHeight: '80px',
-          width: 'auto',
-          objectFit: 'contain',
-        }}
-        className="experience-logo-img"
+        // The name is already in the visible label below (or in the link's
+        // aria-label), so an alt here would make it read twice
+        alt={decorative || !logo.href ? '' : logo.alt}
+        {...logoSize(logo, 80)}
+        className={`experience-logo-img${logo.mono ? ' experience-logo-img--mono' : ''}`}
       />
       <span className="experience-logo-label">{logo.alt}</span>
     </>
@@ -43,11 +58,17 @@ function LogoItem({ logo, keySuffix }: { logo: ExperienceLogo; keySuffix?: strin
       rel="noopener noreferrer"
       className="experience-logo-item experience-logo-link"
       aria-label={`Visit ${logo.alt}`}
+      aria-hidden={decorative || undefined}
+      tabIndex={decorative ? -1 : undefined}
     >
       {inner}
     </a>
   ) : (
-    <div className="experience-logo-item" key={`${logo.src}-${keySuffix ?? ''}`}>
+    <div
+      className="experience-logo-item"
+      key={`${logo.src}-${keySuffix ?? ''}`}
+      aria-hidden={decorative || undefined}
+    >
       {inner}
     </div>
   )
@@ -58,6 +79,7 @@ export default function ExperienceLogos({
   hideGroupTitles,
   variant = 'default',
   inlineTagline,
+  index,
 }: ExperienceLogosProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -134,9 +156,7 @@ export default function ExperienceLogos({
                       <Image
                         src={logo.src}
                         alt={logo.alt}
-                        width={160}
-                        height={56}
-                        style={{ maxHeight: '56px', width: 'auto', objectFit: 'contain' }}
+                        {...logoSize(logo, 56)}
                       />
                     </a>
                   ) : (
@@ -144,9 +164,7 @@ export default function ExperienceLogos({
                       <Image
                         src={logo.src}
                         alt={logo.alt}
-                        width={160}
-                        height={56}
-                        style={{ maxHeight: '56px', width: 'auto', objectFit: 'contain' }}
+                        {...logoSize(logo, 56)}
                       />
                     </span>
                   )}
@@ -166,18 +184,19 @@ export default function ExperienceLogos({
     <div className="py-5 experience-logos-section" ref={sectionRef}>
       <div ref={contentRef}>
         <div className="container">
-          <div className="experience-logos-heading">
-            <h6>
+          <div className="experience-logos-heading section-heading">
+            <p className="mini-title">
+              {index && <span className="mini-index">{index}</span>}
               <span>{data.sectionHeading.miniTitle}</span>
-            </h6>
-            <h3 dangerouslySetInnerHTML={{ __html: data.sectionHeading.title }} />
+            </p>
+            <h2 dangerouslySetInnerHTML={{ __html: data.sectionHeading.title }} />
           </div>
         </div>
         {data.groups.map((group) => (
           <div className="experience-logos-group" key={group.title}>
             {!hideGroupTitles && (
               <div className="container">
-                <h4 className="experience-logos-group-title">{group.title}</h4>
+                <h3 className="experience-logos-group-title">{group.title}</h3>
               </div>
             )}
             {group.marquee ? (
@@ -185,7 +204,12 @@ export default function ExperienceLogos({
                 <div className="marquee-track">
                   <div className="marquee-content">
                     {[...group.logos, ...group.logos, ...group.logos].map((logo, idx) => (
-                      <LogoItem key={`${logo.src}-${idx}`} logo={logo} keySuffix={String(idx)} />
+                      <LogoItem
+                        key={`${logo.src}-${idx}`}
+                        logo={logo}
+                        keySuffix={String(idx)}
+                        decorative={idx >= group.logos.length}
+                      />
                     ))}
                   </div>
                 </div>

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
 import gsap from 'gsap'
 import { Icon } from '@iconify/react'
 import { MOTION_OK } from '@/lib/motion'
@@ -20,7 +19,7 @@ interface TestimonialCardProps {
 }
 
 function TestimonialCard({ item, id, expanded, onToggle }: TestimonialCardProps) {
-  const textRef = useRef<HTMLDivElement>(null)
+  const textRef = useRef<HTMLQuoteElement>(null)
   const [canExpand, setCanExpand] = useState(false)
 
   // Show the toggle only when the clamped text is actually cut off. Re-check on
@@ -40,15 +39,15 @@ function TestimonialCard({ item, id, expanded, onToggle }: TestimonialCardProps)
   const showToggle = canExpand || expanded
 
   return (
-    <div className="testimonial-card">
-      <div className="testimonial-quote-icon">&ldquo;</div>
-      <div
+    <figure className="testimonial-card">
+      <div className="testimonial-quote-icon" aria-hidden="true">&ldquo;</div>
+      <blockquote
         id={id}
         ref={textRef}
         className={`t-text${expanded ? '' : ' is-clamped'}${showToggle ? ' has-toggle' : ''}`}
       >
         {item.reviewText}
-      </div>
+      </blockquote>
       {showToggle && (
         <button
           type="button"
@@ -61,11 +60,11 @@ function TestimonialCard({ item, id, expanded, onToggle }: TestimonialCardProps)
           <Icon icon="bi:chevron-down" aria-hidden="true" />
         </button>
       )}
-      <div className="t-person">
-        <h6>{item.avatarName}</h6>
+      <figcaption className="t-person">
+        <p className="t-name">{item.avatarName}</p>
         <span>{item.avatarCompany}</span>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -82,12 +81,12 @@ export default function Testimonial({ data }: TestimonialProps) {
       const cards = gridRef.current.querySelectorAll('.testimonial-card')
       gsap.fromTo(
         cards,
-        { y: 40, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          stagger: 0.15,
+          duration: 0.5,
+          stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -104,18 +103,12 @@ export default function Testimonial({ data }: TestimonialProps) {
   const items = allTestimonial ?? []
 
   return (
-    <section className="section effect-section" ref={sectionRef}>
-      <div className="effect-3">
-        <Image src="/images/effects/effect-3.svg" alt="Effect" width={140} height={140} />
-      </div>
-      <div className="effect-4">
-        <Image src="/images/effects/effect-4.svg" alt="Effect" width={200} height={450} />
-      </div>
+    <section className="section testimonials-section" id="testimonials" ref={sectionRef}>
       <div className="container">
         <SectionHeading
           miniTitle={sectionHeading.miniTitle}
           title={sectionHeading.title}
-          variant="text-center"
+          index="05"
         />
         <div
           className={`testimonials-grid count-${items.length}${openIndex !== null ? ' has-expanded' : ''}`}

@@ -1,15 +1,34 @@
 import type { Metadata } from 'next'
-import { Space_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import AnimationProvider from '@/components/providers/AnimationProvider'
 import JsonLd from '@/components/seo/JsonLd'
 import './globals.scss'
 
-const spaceGrotesk = Space_Grotesk({
+// Display and body: one variable font. The optical-size axis keeps it readable
+// at small sizes and sharper at display sizes. The width axis is left out on
+// purpose: it added 54 KB to the preloaded file.
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+  axes: ['opsz'],
+  variable: '--font-bricolage',
+  display: 'swap',
+})
+
+// Accent: only the italic, used for the emphasised word in headings
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  variable: '--font-instrument-serif',
+  display: 'swap',
+})
+
+// Labels: dates, coordinates, status, tags
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
   display: 'swap',
 })
 
@@ -22,7 +41,7 @@ export const metadata: Metadata = {
     template: '%s | Casey Sinoy',
   },
   description:
-    'Philippines-based software developer. Builder of LotAtlasPH, a map-first land marketplace, and ASFWatchPH, an African Swine Fever tracker. Open to remote work.',
+    'Philippines-based Full Stack Developer. Builder of LotAtlasPH, a map-first land marketplace, and ASFWatchPH, an African Swine Fever tracker. Open to remote work.',
   keywords: [
     'Hire PHP Developer',
     'Hire WordPress Developer',
@@ -37,7 +56,7 @@ export const metadata: Metadata = {
     'Next.js Developer',
     'Casey Sinoy',
     'Web Developer Available',
-    'Hire Software Developer',
+    'Hire Full Stack Developer',
     'Remote Developer Philippines',
     'Upwork PHP Developer',
     'Contract Web Developer',
@@ -75,16 +94,16 @@ export const metadata: Metadata = {
     type: 'profile',
     locale: 'en_US',
     url: baseUrl,
-    siteName: 'Casey Sinoy - Software Developer Portfolio',
-    title: 'Hire Casey Sinoy | WordPress Developer Available for Remote Work',
+    siteName: 'Casey Sinoy - Full Stack Developer Portfolio',
+    title: 'Hire Casey Sinoy | Full Stack Developer Available for Remote Work',
     description:
-      'Looking to hire a Software Developer? Casey Sinoy builds web apps, WordPress sites, and AI-powered mobile apps. Creator of LotAtlasPH, ASFWatchPH, and EatEase. Specialized in PHP, WordPress, React, Next.js, Flutter, and Python. Available for freelance and remote positions.',
+      'Looking to hire a Full Stack Developer? Casey Sinoy builds web apps, WordPress sites, and AI-powered mobile apps. Creator of LotAtlasPH, ASFWatchPH, and EatEase. Specialized in PHP, WordPress, React, Next.js, Flutter, and Python. Available for freelance and remote positions.',
     images: [
       {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Casey Sinoy - Hire Software Developer',
+        alt: 'Casey Sinoy - Full Stack Developer',
       },
     ],
     firstName: 'Casey',
@@ -93,9 +112,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Hire Casey Sinoy | Software Developer Available',
+    title: 'Hire Casey Sinoy | Full Stack Developer Available',
     description:
-      'PHP Developer, WordPress Expert, Flutter & AI Developer available for remote work. Creator of LotAtlasPH, ASFWatchPH, and EatEase. Open to freelance and full-time opportunities.',
+      'Full Stack Developer available for remote work. Creator of LotAtlasPH, ASFWatchPH, and EatEase. Open to freelance and full-time opportunities.',
     images: ['/images/og-image.png'],
   },
   robots: {
@@ -130,7 +149,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={spaceGrotesk.variable} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd />
       </head>

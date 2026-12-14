@@ -22,7 +22,7 @@ export default function ShareArticle({ title, url }: ShareArticleProps) {
 
   return (
     <div className="blog-share">
-      <h4 className="blog-share-title">Share This Article</h4>
+      <h3 className="blog-share-title">Share This Article</h3>
       <div className="blog-share-icons">
         <a
           href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}

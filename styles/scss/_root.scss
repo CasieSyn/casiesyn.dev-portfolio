@@ -1,10 +1,72 @@
+@use 'variable' as *;
+
+// Design tokens. Every colour, size and radius used on the site should come
+// from here, so a change in one place carries through every section.
 :root {
-  --bs-heading-color: var(--px-heading);
-  --px-theme: #{$px-theme};
-  --px-theme-rgb: #{$px-theme-rgb};
+  // Ink and surfaces
+  --bg-0: #050b14;
+  --bg-1: #08182a;
+  --surface-1: rgba(148, 190, 255, 0.045);
+  --surface-2: rgba(148, 190, 255, 0.085);
+  --line: rgba(190, 215, 255, 0.14);
+  --line-strong: rgba(214, 230, 255, 0.55);
+
+  // Brand
+  --accent: #{$px-theme};
+  --accent-rgb: #{$px-theme-rgb};
+  --accent-strong: #0b6fdb; // filled buttons: white text on it is 4.9:1
+  --accent-text: #58aeff; // links and accent words on the dark ink
+  --accent-2: #00d4ff;
+
+  // Status
+  --ok: #4ade80;
+  --warn: #f5b544;
+  --idle: #9ca3af;
+  --danger: #ff8a8a;
+
+  // Text hierarchy: primary, supporting, secondary
+  --text-1: #f4f8fd;
+  --text-2: rgba(244, 248, 253, 0.78);
+  --text-3: rgba(244, 248, 253, 0.6);
+
+  // Type families (the --font-* face variables are set by next/font in app/layout.tsx)
+  --font-display: var(--font-bricolage), 'Segoe UI', system-ui, sans-serif;
+  --font-body: var(--font-bricolage), 'Segoe UI', system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  // Type scale
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --step-2: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --step-4: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --step-5: clamp(4.75rem, 1.2rem + 11.5vw, 10.5rem);
+
+  // Shape: square corners, like a drawn plan
+  --radius: 2px;
+  --radius-sm: 2px;
+  --radius-pill: 2px;
+
+  // Motion
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.3s;
+
+  // Older names, still used by rules that were not rewritten
+  --px-theme: var(--accent);
+  --px-theme-rgb: var(--accent-rgb);
+  --px-theme-hover: var(--accent-text);
+  --px-theme-text: var(--text-1);
+  --px-accent: var(--accent-2);
   --px-black: #{$px-black};
   --px-white: #{$px-white};
-  --px-text: #{$px-text};
-  --px-heading: #{$px-heading};
-  --px-accent: #00d4ff;
+  --px-text: var(--text-2);
+  --px-heading: var(--text-1);
+  --px-bg: var(--bg-0);
+  --px-gray: rgba(255, 255, 255, 0.12);
+  --px-gray-2: rgba(255, 255, 255, 0.08);
+  --bs-heading-color: var(--text-1);
+  --bs-warning: var(--warn);
+  --bs-border-color: var(--line);
 }

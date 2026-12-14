@@ -1,0 +1,318 @@
+@use '../mixin' as *;
+
+/* ----------------------
+*   Hero: name set large, portrait standing in a surveyed "lot"
+---------------------------*/
+.home-section {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 110px 0 56px;
+  overflow: hidden;
+
+  @include down-md {
+    min-height: 0;
+    padding: 112px 0 40px;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+
+  @include down-md {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+// Entrance: plain CSS, so nothing is hidden while JavaScript loads
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.7s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-eyebrow {
+  @include mono-label(12px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  color: var(--text-3);
+
+  span + span {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    &::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+  }
+
+  span:first-child {
+    color: var(--accent-text);
+  }
+}
+
+.hero-name {
+  margin: 0 0 clamp(18px, 2.4vw, 28px);
+  font-size: var(--step-5);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.84;
+  color: var(--text-1);
+
+  .hero-name-first,
+  .hero-name-last {
+    display: block;
+  }
+
+  // Surname in the italic serif: the same accent every section heading uses
+  .hero-name-last {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    color: var(--accent-text);
+    padding-left: 0.42em;
+  }
+}
+
+.hero-role {
+  @include mono-label(13px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 22px;
+  margin: 0 0 20px;
+  color: var(--text-1);
+
+  .hero-role-key {
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: 10px;
+    color: var(--text-3);
+  }
+
+  .role-text {
+    display: inline-block;
+  }
+}
+
+.hero-lede {
+  max-width: 46ch;
+  margin: 0 0 clamp(24px, 3vw, 36px);
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+
+  @include down-xsm {
+    flex-direction: column;
+
+    .px-btn {
+      width: 100%;
+    }
+  }
+}
+
+/* Figure
+---------------------------*/
+.hero-figure-col {
+  display: flex;
+  justify-content: flex-end;
+
+  @include down-md {
+    justify-content: center;
+  }
+}
+
+.hero-figure {
+  position: relative;
+  // Sized by viewport height so the whole portrait fits under the header
+  width: min(100%, calc((100dvh - 170px) * 896 / 1152));
+
+  @include down-md {
+    width: min(100%, 380px);
+  }
+
+  // Small laptops and landscape tablets: the info panel sits below the photo
+  // here (see .title-block), so the photo gives up some height to keep both
+  // on the first screen.
+  @media (min-width: 992px) and (max-width: 1200px) {
+    width: min(100%, calc((100dvh - 330px) * 896 / 1152));
+  }
+}
+
+// The photo's box. The lot lines and corner marks are placed against this.
+.hero-figure-frame {
+  position: relative;
+  aspect-ratio: 896 / 1152;
+}
+
+.hero-lot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  // Units are the photo's own pixels (896 wide), so 2 units is about 1px on screen
+  polygon,
+  path {
+    stroke: var(--line-strong);
+    stroke-width: 2;
+  }
+
+  &--back polygon {
+    fill: rgba(var(--accent-rgb), 0.1);
+    stroke: rgba(214, 230, 255, 0.32);
+    stroke-dasharray: 14 12;
+  }
+
+  &--front path {
+    fill: none;
+    stroke: var(--text-1);
+    stroke-width: 2.5;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lot--front path {
+    stroke-dasharray: 1;
+    animation: lot-draw 1.6s var(--ease) 0.25s both;
+  }
+}
+
+@keyframes lot-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+
+  .hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+// Numbered corner mark. Shared by every lot frame on the site.
+.lot-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--text-1);
+  background: var(--bg-0);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  b {
+    @include mono-label(10px);
+    position: absolute;
+    left: 12px;
+    top: -14px;
+    font-weight: 500;
+    color: var(--text-3);
+  }
+}
+
+// Title block: real glass, because the portrait sits behind it
+.title-block {
+  @include plat(10px);
+  position: absolute;
+  right: -18px;
+  bottom: -6px;
+  z-index: 2;
+  width: min(280px, 78%);
+  margin: 0;
+  background-color: rgba(8, 20, 36, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+
+  // Up to 1200px wide the photo is too small for a panel laid over it: it
+  // hid a quarter or more of the portrait. It goes below the photo instead.
+  @include down-lg {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+    box-shadow: none;
+  }
+
+  > div {
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    gap: 10px;
+    padding: 9px 14px;
+
+    & + div {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  dt {
+    @include mono-label(10px);
+    padding-top: 2px;
+    color: var(--text-3);
+  }
+
+  dd {
+    @include mono-label(11px);
+    margin: 0;
+    letter-spacing: 0.03em;
+    color: var(--text-1);
+  }
+
+  .title-block-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .status-dot {
+      @include pin;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+  }
+}

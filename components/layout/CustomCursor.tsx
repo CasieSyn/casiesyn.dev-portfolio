@@ -25,8 +25,10 @@ export default function CustomCursor() {
     setIsDisabled(window.matchMedia('(pointer: coarse)').matches || prefersReducedMotion())
   }, [])
 
-  const mousePos = useRef({ x: 0, y: 0 })
-  const cursorPos = useRef({ x: 0, y: 0 })
+  // Start off-screen so nothing sits in the corner before the mouse first moves
+  const mousePos = useRef({ x: -100, y: -100 })
+  const cursorPos = useRef({ x: -100, y: -100 })
+  const hasMoved = useRef(false)
 
   useEffect(() => {
     if (isDisabled) return
@@ -35,9 +37,23 @@ export default function CustomCursor() {
     const cursorDot = cursorDotRef.current
     if (!cursor || !cursorDot) return
 
+    // GSAP owns the whole transform. Position (x, y) is written through its
+    // setters so it combines with the scale tween further down. Writing
+    // style.transform by hand here used to wipe the scale out every frame.
+    gsap.set([cursor, cursorDot], { x: -100, y: -100 })
+    const setRingX = gsap.quickSetter(cursor, 'x', 'px')
+    const setRingY = gsap.quickSetter(cursor, 'y', 'px')
+    const setDotX = gsap.quickSetter(cursorDot, 'x', 'px')
+    const setDotY = gsap.quickSetter(cursorDot, 'y', 'px')
+
     // Mouse move tracking
     const handleMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY }
+      // First move: jump straight to the pointer instead of sliding in from the corner
+      if (!hasMoved.current) {
+        hasMoved.current = true
+        cursorPos.current = { x: e.clientX, y: e.clientY }
+      }
     }
 
     // Animation loop for smooth following
@@ -47,9 +63,10 @@ export default function CustomCursor() {
       cursorPos.current.x += (mousePos.current.x - cursorPos.current.x) * 0.15
       cursorPos.current.y += (mousePos.current.y - cursorPos.current.y) * 0.15
 
-      // Apply transform
-      cursor.style.transform = `translate3d(${cursorPos.current.x}px, ${cursorPos.current.y}px, 0)`
-      cursorDot.style.transform = `translate3d(${mousePos.current.x}px, ${mousePos.current.y}px, 0)`
+      setRingX(cursorPos.current.x)
+      setRingY(cursorPos.current.y)
+      setDotX(mousePos.current.x)
+      setDotY(mousePos.current.y)
 
       frameId = requestAnimationFrame(animate)
     }
@@ -116,7 +133,8 @@ export default function CustomCursor() {
       })
     } else if (state.isHovering) {
       gsap.to(cursor, {
-        scale: state.text ? 2.5 : 1.8,
+        // A labelled cursor is a small tag and keeps its size; a plain hover grows the ring
+        scale: state.text ? 1 : 1.5,
         opacity: 1,
         duration: 0.3,
         ease: 'power2.out',

@@ -1,16 +1,20 @@
 import type { Metadata } from 'next'
+import { pageShare } from '@/lib/pageShare'
 import { homePageData } from '@/data/homePageData'
 import { getAllUnifiedProjects } from '@/lib/normalizeProjects'
 import PageHero from '@/components/ui/PageHero'
 import ProjectExplorer from '@/components/sections/ProjectExplorer'
 
+const description =
+  'Explore all projects by Casey Sinoy — personal side projects and client work across web development, WordPress, and full-stack applications.'
+
 export const metadata: Metadata = {
   title: 'Projects',
-  description:
-    'Explore all projects by Casey Sinoy — personal side projects and client work across web development, WordPress, and full-stack applications.',
+  description,
   alternates: {
     canonical: '/projects',
   },
+  ...pageShare({ title: 'Projects', description, path: '/projects' }),
 }
 
 export default function ProjectsPage() {

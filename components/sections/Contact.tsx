@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
+import parser from 'html-react-parser'
 import gsap from 'gsap'
 import { MOTION_OK } from '@/lib/motion'
 import SocialBtns from '@/components/ui/SocialBtns'
 import ContactInfo from '@/components/ui/ContactInfo'
 import ContactForm from '@/components/ui/ContactForm'
+import LotFrame from '@/components/ui/LotFrame'
 import type { ContactData, SocialButton } from '@/types'
 
 interface ContactProps {
@@ -27,7 +29,7 @@ export default function Contact({ data, socialData }: ContactProps) {
       // Title reveal
       gsap.fromTo(
         titleRef.current,
-        { y: 30, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -44,12 +46,12 @@ export default function Contact({ data, socialData }: ContactProps) {
       // Form reveal
       gsap.fromTo(
         formRef.current,
-        { y: 40, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          delay: 0.2,
+          duration: 0.5,
+          delay: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -66,34 +68,39 @@ export default function Contact({ data, socialData }: ContactProps) {
   return (
     <section id="contactus" className="section contactus-section" ref={sectionRef}>
       <div className="container">
-        <div className="contactus-box rounded overflow-hidden gray-bg">
-          <div className="row g-0 p-4 p-lg-5">
-            <div className="col-lg-4" />
-            <div className="col-lg-8">
-              <div className="contactus-title" ref={titleRef}>
-                <h5>{sectionHeading.title}</h5>
-                <p className="m-0">{sectionHeading.subTitle}</p>
-              </div>
-            </div>
+        <div className="contactus-box">
+          <div className="contactus-aside">
+            <LotFrame
+              className="contact-banner"
+              points={[
+                [6, 0],
+                [100, 6],
+                [92, 100],
+                [0, 92],
+              ]}
+            >
+              <Image
+                src={contactImg}
+                alt="Casey Sinoy"
+                width={400}
+                height={514}
+                sizes="(max-width: 991px) 0px, 300px"
+              />
+            </LotFrame>
+            <ContactInfo contactInfoData={contactInfo} />
+            <SocialBtns socialBtns={socialData} />
           </div>
-          <div className="row g-0 contactus-form p-4 p-lg-5 flex-row-reverse" ref={formRef}>
-            <div className="col-lg-8">
-              <div className="contact-form">
-                <ContactForm fallbackEmail={fallbackEmail} />
-              </div>
+          <div className="contactus-main">
+            <div className="contactus-title" ref={titleRef}>
+              <p className="mini-title">
+                <span className="mini-index">07</span>
+                <span>Contact</span>
+              </p>
+              <h2>{parser(sectionHeading.title)}</h2>
+              <p className="contactus-sub">{sectionHeading.subTitle}</p>
             </div>
-            <div className="col-lg-4 pe-md-5">
-              <div className="contact-banner d-none d-lg-block">
-                <Image
-                  src={contactImg}
-                  alt="Illustration of person working on laptop"
-                  width={400}
-                  height={400}
-                  style={{ width: '100%', height: 'auto' }}
-                />
-              </div>
-              <ContactInfo contactInfoData={contactInfo} />
-              <SocialBtns socialBtns={socialData} />
+            <div className="contact-form" ref={formRef}>
+              <ContactForm fallbackEmail={fallbackEmail} />
             </div>
           </div>
         </div>

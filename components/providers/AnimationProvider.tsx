@@ -77,8 +77,13 @@ export default function AnimationProvider({ children }: AnimationProviderProps) 
           if (href && href !== '#') {
             e.preventDefault()
             const targetEl = document.querySelector(href)
-            if (targetEl) {
-              lenis.scrollTo(targetEl as HTMLElement, { offset: -80 })
+            if (targetEl instanceof HTMLElement) {
+              lenis.scrollTo(targetEl, { offset: -80 })
+              // preventDefault above also cancels the browser's own jump, which is
+              // what moves keyboard focus to the target. Do that part by hand, or
+              // the next Tab press starts again from the link that was clicked.
+              if (!targetEl.hasAttribute('tabindex')) targetEl.setAttribute('tabindex', '-1')
+              targetEl.focus({ preventScroll: true })
             }
           }
         }

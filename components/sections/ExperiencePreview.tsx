@@ -15,22 +15,20 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
   return (
     <section className="section experience-preview-section" id="experience-preview">
       <div className="container">
-        <SectionHeading miniTitle="Experience" title={"WHERE I'VE <span>WORKED</span>"} />
+        <SectionHeading index="03" miniTitle="Experience" title={"Where I've <span>worked</span>"} />
+        <div className="experience-preview-grid">
         <ol className="experience-preview-list">
           {roles.map((role) => {
             // company reads like "FALCON MEDIA AUSTRALIA | REMOTE"
             const [company, workMode] = role.company.split(' | ')
             return (
               <li className="experience-preview-item" key={`${role.designation}-${role.duration}`}>
-                <span className="experience-preview-dot" />
+                <span className="experience-preview-duration">{role.duration}</span>
                 <div className="experience-preview-main">
                   <h3>{role.designation}</h3>
-                  <p className="experience-preview-company">
-                    {company}
-                    {workMode && <span className="experience-preview-mode">{workMode}</span>}
-                  </p>
+                  <p className="experience-preview-company">{company}</p>
                 </div>
-                <span className="experience-preview-duration">{role.duration}</span>
+                {workMode && <span className="experience-preview-mode">{workMode}</span>}
               </li>
             )
           })}
@@ -38,7 +36,10 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
 
         {education && (
           <div className="education-preview-card">
-            <Icon icon="bi:mortarboard-fill" className="education-preview-icon" />
+            <p className="education-preview-kicker">
+              <Icon icon="bi:mortarboard" className="education-preview-icon" aria-hidden="true" />
+              Education
+            </p>
             <div>
               <h3>{education.degree}</h3>
               <p>
@@ -51,12 +52,13 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
             </div>
           </div>
         )}
+        </div>
 
         <div className="preview-view-all">
-          <Link href="/experience" className="px-btn">
-            <span>View Full Experience</span>{' '}
-            <i className="d-flex">
-              <Icon icon="bi:arrow-right" />
+          <Link href="/experience" className="px-btn px-btn-secondary">
+            <span>View full experience</span>
+            <i>
+              <Icon icon="bi:arrow-right" aria-hidden="true" />
             </i>
           </Link>
         </div>
