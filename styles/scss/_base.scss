@@ -1,18 +1,71 @@
-// CSS Reset (replaces Bootstrap reboot essentials)
+@use 'mixin' as *;
+
+// Reset (replaces the Bootstrap reboot essentials)
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  // The ink colour sits on <html> so the fixed texture layers on <body> can
+  // sit between it and the page content.
+  background: var(--bg-0);
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-optical-sizing: auto;
+  line-height: 1.6;
+  color: var(--text-2);
+  background: transparent;
+}
+
+// Depth layer 1: ambient light over the ink
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(60vw 55vh at 10% -8%, rgba(var(--accent-rgb), 0.22), transparent 70%),
+    radial-gradient(45vw 50vh at 104% 38%, rgba(var(--accent-rgb), 0.09), transparent 70%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0) 55%);
+}
+
+// Depth layer 2: contour lines and fine grain
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .11 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url('/images/texture/contours.svg');
+  background-size: 180px 180px, cover;
+  background-position: 0 0, center;
 }
 
 h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-1);
 }
 
 p {
@@ -21,291 +74,218 @@ p {
 
 a {
   color: inherit;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    scroll-behavior: inherit;
-  }
-}
-
-html,
-body {
-  overflow-x: hidden;
+  text-decoration: none;
 }
 
 img {
   max-width: 100%;
 }
 
-// Focus styles for accessibility - visible outline on keyboard focus only
-*:focus-visible {
-  outline: 2px solid var(--px-theme);
-  outline-offset: 2px;
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
-// Remove default outline for mouse users
+::selection {
+  background: rgba(var(--accent-rgb), 0.45);
+  color: #fff;
+}
+
+// Focus styles for accessibility - visible outline on keyboard focus only
+*:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
 *:focus:not(:focus-visible) {
   outline: none;
 }
 
-/* ----------------------
-*   Loading
----------------------------*/
-#loading {
+/* Skip link: off-screen until a keyboard user tabs to it */
+.skip-link {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  //background: $px-theme;
-  z-index: 99999;
-}
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 12px 16px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transform: translateY(-200%);
 
-.load-circle {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-  width: 50px;
-  height: 50px;
-
-  span {
-    display: inline-block;
-    width: 64px;
-    height: 64px;
-
-    &:after {
-      content: ' ';
-      display: block;
-      width: 46px;
-      height: 46px;
-      margin: 1px;
-      border-radius: 50%;
-      animation: lds-dual-ring 1.2s linear infinite;
-    }
+  &:focus {
+    color: #fff;
+    transform: none;
   }
 }
 
-@keyframes lds-dual-ring {
-  0% {
-    transform: rotate(0deg);
+// The skip link moves focus to <main>; no ring around the whole page
+#main-content:focus {
+  outline: none;
+}
+
+/* Screen Reader Only - Hidden but crawlable */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  padding-left: clamp(20px, 4vw, 32px);
+  padding-right: clamp(20px, 4vw, 32px);
+
+  @media (min-width: 1320px) {
+    max-width: 1240px;
   }
 
-  100% {
-    transform: rotate(360deg);
+  // very wide screens: let the sheet grow so it does not float in the middle
+  @media (min-width: 1800px) {
+    max-width: 1440px;
   }
 }
 
+// A slightly raised band behind a whole section
 .gray-bg {
-  background: rgba(var(--px-theme-rgb), 0.1);
+  background: rgba(var(--accent-rgb), 0.035);
 }
 .theme-bg {
-  background: var(--px-theme);
+  background: var(--accent-strong);
 }
 
 /* Section
 ---------------------*/
+// anchor links (#contactus, #skills…) stop below the fixed header
+section[id] {
+  scroll-margin-top: 56px;
+}
+
 .section {
-  padding: 70px 0;
+  padding: clamp(56px, 8vw, 112px) 0;
   position: relative;
 }
 
-@include down-lg {
-  .section {
-    padding-top: 60px;
-    padding-bottom: 60px;
-  }
-}
-
-@include down-sm {
-  .section {
-    padding-top: 45px;
-    padding-bottom: 45px;
-  }
-}
-
-/* Gradient Text Utility */
+// Accent word. Kept under its old class name; no longer a gradient.
 .gradient-text {
-  background: linear-gradient(135deg, var(--px-theme), var(--px-accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: var(--text-1);
 }
 
-.section-heading {
-  margin-bottom: 50px;
-  position: relative;
-  @include down-sm {
-    margin-bottom: 38px;
+// Shared status-dot pulse
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
   }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Section heading: "01 — Label ————" over a sentence-case title
+---------------------*/
+.section-heading {
+  position: relative;
+  margin-bottom: clamp(32px, 5vw, 56px);
+
   .mini-title {
-    margin: 0 0 10px;
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--px-text);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    span {
-      background: rgba(var(--px-theme-rgb), 0.2);
-      border-radius: 4px;
-      padding: 5px 12px;
-      display: inline-block;
-      color: var(--px-white);
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 20px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+    @include mono-label(12px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: var(--text-3);
+
+    .mini-index {
+      color: var(--accent-text);
+    }
+
+    // hairline that runs out to the right, like a dimension line
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      max-width: 220px;
+      background: linear-gradient(90deg, var(--line-strong), transparent);
     }
   }
+
   h2 {
     margin: 0;
+    max-width: 20ch;
+    font-size: var(--step-4);
     font-weight: 700;
-    font-size: 40px;
-    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    text-wrap: balance;
+
+    // the emphasised word: italic serif, the way maps label places
     span {
-      background: linear-gradient(135deg, var(--px-theme), var(--px-accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--accent-text);
+      padding-right: 0.04em;
     }
-    @include down-sm {
-      font-size: 35px;
+  }
+
+  &.text-center {
+    .mini-title {
+      justify-content: center;
+
+      &::before {
+        content: '';
+        flex: 1;
+        height: 1px;
+        max-width: 220px;
+        background: linear-gradient(270deg, var(--line-strong), transparent);
+      }
+    }
+
+    h2 {
+      margin-left: auto;
+      margin-right: auto;
     }
   }
 }
 
-/* Modal
--------------------------------*/
-.px-modal {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 30px;
-  background-color: var(--px-white);
+/* Boundary rule: dashed line with a station mark, between sections
+---------------------*/
+.boundary-rule {
   position: relative;
-  border-radius: 12px;
-  overflow: hidden;
+  height: 1px;
+  max-width: 1240px;
+  margin: 0 auto;
 
-  @include down-lg {
-    padding: 18px;
-    max-width: 95vw;
+  @media (min-width: 1800px) {
+    max-width: 1440px;
   }
+  background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px);
 
-  @media (max-width: 576px) {
-    padding: 15px;
-    max-width: 100%;
-    border-radius: 8px;
-  }
-
-  .about-content {
-    ul {
-      padding: 0;
-      margin: 0;
-      list-style: none;
-      li {
-        padding: 5px 0;
-      }
-    }
-    .col-4 {
-      color: #111;
-    }
+  &::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-0);
+    transform: translate(-50%, -50%) rotate(45deg);
   }
 }
-.mfp-close {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: var(--px-gray-2);
-  color: var(--px-text);
-  z-index: 1;
-  opacity: 1;
-  border: none;
-  width: 40px;
-  height: 40px;
-  font-size: 30px;
+
+// Row of "view all" buttons under a section
+.preview-view-all {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.4s ease;
-  &:hover {
-    color: red;
-  }
-}
-.single-project-box {
-  h4 {
-    margin-bottom: 12px;
-    padding-bottom: 12px;
-    color: #111;
-    border-bottom: 1px solid var(--bs-border-color);
-  }
-  .row {
-    align-items: stretch;
-  }
-  .col-lg-5 {
-    max-height: 400px;
-    overflow-y: auto;
-    padding-right: 10px;
-
-    &::-webkit-scrollbar {
-      width: 5px;
-    }
-    &::-webkit-scrollbar-track {
-      background: #f1f1f1;
-      border-radius: 5px;
-    }
-    &::-webkit-scrollbar-thumb {
-      background: #ccc;
-      border-radius: 5px;
-    }
-
-    @media (max-width: 991px) {
-      max-height: none;
-      overflow-y: visible;
-    }
-  }
-
-  // Responsive styles for static mockup images
-  .col-lg-7 {
-    @media (max-width: 991px) {
-      margin-bottom: 20px;
-    }
-
-    img.border {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      object-fit: contain;
-    }
-  }
-
-  // Responsive detail list
-  .about-content {
-    ul {
-      li {
-        @media (max-width: 576px) {
-          flex-direction: column;
-          gap: 4px;
-          padding: 8px 0;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-
-          &:last-child {
-            border-bottom: none;
-          }
-
-          span:first-child {
-            font-weight: 600;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #666;
-          }
-        }
-      }
-    }
-  }
+  justify-content: flex-start;
 }

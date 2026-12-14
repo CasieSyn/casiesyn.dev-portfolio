@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
+import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import { Icon } from '@iconify/react'
 import { blogPosts } from '@/data/blogData'
 import BlogTableOfContents from '@/components/ui/BlogTableOfContents'
@@ -56,8 +57,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       images: [
         {
           url: imageUrl,
-          width: 1200,
-          height: 630,
+          // size is stated only for the site's own 1200x630 card
+          ...(post.coverImage ? {} : { width: 1200, height: 630 }),
           alt: post.title,
         },
       ],
@@ -105,10 +106,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <article className="blog-detail-page" style={{ paddingTop: '140px' }}>
       <div className="container">
-        <Link href="/blog" className="detail-back-link">
-          <Icon icon="bi:arrow-left" />
-          Back to Blog
-        </Link>
+        <Breadcrumbs
+          className="detail-breadcrumbs"
+          items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]}
+        />
 
         {post.coverImage && (
           <div className="blog-detail-cover">
@@ -194,7 +195,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         Featured In
                       </span>
                       {section.outlet && (
-                        <h3 className="blog-recognition-outlet">{section.outlet}</h3>
+                        <h2 className="blog-recognition-outlet">{section.outlet}</h2>
                       )}
                       {section.content && (
                         <p className="blog-recognition-quote">&ldquo;{section.content}&rdquo;</p>

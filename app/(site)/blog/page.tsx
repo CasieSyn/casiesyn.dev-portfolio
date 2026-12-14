@@ -1,17 +1,21 @@
 import type { Metadata } from 'next'
+import { pageShare } from '@/lib/pageShare'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
 import { blogPosts } from '@/data/blogData'
 import PageHero from '@/components/ui/PageHero'
 
+const description =
+  'Insights, tutorials, and lessons learned from building web applications — by Casey Sinoy.'
+
 export const metadata: Metadata = {
   title: 'Blog',
-  description:
-    'Insights, tutorials, and lessons learned from building web applications — by Casey Sinoy.',
+  description,
   alternates: {
     canonical: '/blog',
   },
+  ...pageShare({ title: 'Blog', description, path: '/blog' }),
 }
 
 function formatDate(dateStr: string) {
@@ -33,7 +37,7 @@ export default function BlogPage() {
       <section className="blog-section">
         <div className="container">
           <div className="blog-grid">
-            {blogPosts.map((post) => (
+            {blogPosts.map((post, index) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
@@ -46,6 +50,7 @@ export default function BlogPage() {
                       alt={post.title}
                       width={600}
                       height={340}
+                      priority={index === 0}
                     />
                   ) : (
                     <div className="blog-thumb-placeholder">

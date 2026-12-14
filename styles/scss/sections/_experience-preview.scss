@@ -1,0 +1,139 @@
+@use '../mixin' as *;
+
+/* ----------------------
+*   Experience preview (home): a traverse line with a station per role
+---------------------------*/
+.experience-preview-section {
+  .experience-preview-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 4vw, 56px);
+    margin-bottom: 32px;
+
+    @include down-md {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .experience-preview-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .experience-preview-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding: 22px 0 22px 28px;
+    border-bottom: 1px solid var(--line);
+
+    // the traverse line
+    &::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+
+    // station mark
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 28px;
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-0);
+    }
+
+    &:first-child::after {
+      border-color: var(--accent-text);
+      background: var(--accent);
+    }
+
+    @include down-sm {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  .experience-preview-duration {
+    @include mono-label(12px);
+    color: var(--text-3);
+  }
+
+  .experience-preview-main h3 {
+    margin: 0 0 4px;
+    font-size: var(--step-2);
+    letter-spacing: -0.02em;
+  }
+
+  .experience-preview-company {
+    @include mono-label(12px);
+    margin: 0;
+    letter-spacing: 0.04em;
+    color: var(--text-2);
+  }
+
+  .experience-preview-mode {
+    @include tag;
+    justify-self: start;
+    text-transform: uppercase;
+  }
+
+  .education-preview-card {
+    @include plat;
+    padding: 24px;
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: var(--step-2);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--text-3);
+    }
+  }
+
+  .education-preview-kicker {
+    @include mono-label(12px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin: 0 0 16px !important;
+    border-bottom: 1px dashed var(--line);
+    font-size: 12px !important;
+    color: var(--text-3);
+  }
+
+  .education-preview-icon {
+    font-size: 16px;
+    color: var(--accent-text);
+  }
+
+  .education-preview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    span {
+      @include tag;
+      border-color: rgba(var(--accent-rgb), 0.45);
+      color: var(--text-1);
+    }
+  }
+}

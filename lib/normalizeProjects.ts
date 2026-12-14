@@ -36,6 +36,7 @@ export function normalizePersonalProject(p: PersonalProject): UnifiedProject {
     impact: p.impact,
     features: p.features,
     status: p.status,
+    role: p.role,
   }
 }
 

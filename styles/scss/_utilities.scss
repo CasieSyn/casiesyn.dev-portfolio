@@ -1,3 +1,5 @@
+@use 'variable' as *;
+
 // Custom Bootstrap replacement utilities
 // Only includes the ~34 Bootstrap classes actually used in this project
 // Replaces the full 228KB bootstrap.min.css

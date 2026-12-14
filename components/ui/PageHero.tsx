@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import Link from 'next/link'
+import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import gsap from 'gsap'
 import { MOTION_OK } from '@/lib/motion'
 
@@ -14,7 +14,7 @@ interface PageHeroProps {
 
 export default function PageHero({ title, subtitle, projectCount, breadcrumbs }: PageHeroProps) {
   const sectionRef = useRef<HTMLElement>(null)
-  const breadcrumbsRef = useRef<HTMLDivElement>(null)
+  const breadcrumbsRef = useRef<HTMLElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const subtitleRef = useRef<HTMLParagraphElement>(null)
   const countRef = useRef<HTMLDivElement>(null)
@@ -31,15 +31,15 @@ export default function PageHero({ title, subtitle, projectCount, breadcrumbs }:
 
     const mm = gsap.matchMedia(sectionRef)
     mm.add(MOTION_OK, () => {
-      gsap.set(elements, { y: 30, opacity: 0 })
+      gsap.set(elements, { y: 24, opacity: 0 })
 
       elements.forEach((el, i) => {
         gsap.to(el, {
           y: 0,
           opacity: 1,
-          duration: 0.6,
+          duration: 0.5,
           ease: 'power3.out',
-          delay: 0.15 + i * 0.12,
+          delay: 0.1 + i * 0.08,
         })
       })
     })
@@ -50,21 +50,8 @@ export default function PageHero({ title, subtitle, projectCount, breadcrumbs }:
   return (
     <section className="page-hero-section" ref={sectionRef}>
       <div className="container">
-        {breadcrumbs && breadcrumbs.length > 0 && (
-          <div className="page-hero-breadcrumbs" ref={breadcrumbsRef}>
-            {breadcrumbs.map((crumb, i) => (
-              <span key={i}>
-                {crumb.href ? (
-                  <Link href={crumb.href}>{crumb.label}</Link>
-                ) : (
-                  <span className="current">{crumb.label}</span>
-                )}
-                {i < breadcrumbs.length - 1 && <span className="separator">/</span>}
-              </span>
-            ))}
-          </div>
-        )}
-        <h1 className="gradient-text" ref={titleRef}>{title}</h1>
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} ref={breadcrumbsRef} />}
+        <h1 ref={titleRef}>{title}</h1>
         {subtitle && <p ref={subtitleRef}>{subtitle}</p>}
         {projectCount !== undefined && (
           <div className="page-hero-count" ref={countRef}>

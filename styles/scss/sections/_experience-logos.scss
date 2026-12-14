@@ -1,0 +1,149 @@
+@use '../mixin' as *;
+
+/* Experience Logos */
+.experience-logos-section {
+  position: relative;
+  z-index: 10;
+
+  .experience-logos-heading {
+    margin-bottom: 40px;
+  }
+
+  .experience-logos-group {
+    margin-bottom: 48px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .experience-logos-group-title {
+    @include mono-label(12px);
+    margin-bottom: 24px;
+    color: var(--text-3);
+  }
+
+  .experience-logos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 32px 48px;
+  }
+
+  .experience-logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 160px;
+    text-align: center;
+  }
+
+  .experience-logo-link {
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .experience-logos-marquee {
+    .marquee-content {
+      gap: 64px;
+      padding: 0 32px;
+    }
+
+    .experience-logo-item {
+      flex-shrink: 0;
+    }
+  }
+
+  .experience-logo-img {
+    filter: grayscale(30%) brightness(0.9);
+    opacity: 0.7;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .experience-logo-item:hover .experience-logo-img {
+    filter: grayscale(0%) brightness(1);
+    opacity: 1;
+  }
+
+  // Dark logos (TSP) are drawn in white so they show on the dark page,
+  // the same treatment the home "Trusted by" strip uses
+  .experience-logo-img--mono,
+  .experience-logo-item:hover .experience-logo-img--mono {
+    filter: brightness(0) invert(1);
+  }
+
+  .experience-logo-label {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-3);
+    transition: color 0.3s ease;
+    line-height: 1.4;
+  }
+
+  .experience-logo-item:hover .experience-logo-label {
+    color: var(--text-2);
+  }
+
+  @media (max-width: 575px) {
+    .experience-logos-grid {
+      gap: 24px;
+    }
+
+    .experience-logo-item {
+      width: 130px;
+    }
+  }
+}
+
+
+/* Marquee */
+.marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.marquee-track {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+
+  &:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  & + & {
+    margin-top: 8px;
+  }
+}
+
+.marquee-content {
+  display: flex;
+  flex-shrink: 0;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-reverse .marquee-content {
+  animation-direction: reverse;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+

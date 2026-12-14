@@ -11,21 +11,9 @@ const Service = dynamic(() => import('@/components/sections/Service'))
 const Testimonial = dynamic(() => import('@/components/sections/Testimonial'))
 const Contact = dynamic(() => import('@/components/sections/Contact'))
 
-function WaveDivider({ flip }: { flip?: boolean }) {
-  return (
-    <div className="wave-divider" style={flip ? { transform: 'scaleY(-1)' } : undefined}>
-      <svg
-        viewBox="0 0 1440 100"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M0,60 C240,100 480,0 720,50 C960,100 1200,20 1440,60 L1440,100 L0,100 Z"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
-  )
+// Dashed boundary line with a station mark, between sections
+function BoundaryRule() {
+  return <div className="boundary-rule" aria-hidden="true" />
 }
 
 export default async function Home() {
@@ -48,10 +36,14 @@ export default async function Home() {
 
   return (
     <>
-      <Hero data={hero} socialData={socialBtns} />
-      <WaveDivider />
+      <Hero
+        data={hero}
+        socialData={socialBtns}
+        currentCompany={experience.allExperience[0]?.company.split(' | ')[0]}
+      />
+      <BoundaryRule />
       <Brands data={brands} />
-      <WaveDivider flip />
+      <BoundaryRule />
       <PersonalProjectsPreview data={personalProjects} commitCounts={commitCounts} />
       {experience.logos && (
         <ExperienceLogos
@@ -71,7 +63,7 @@ export default async function Home() {
         education={education.allEducation[0]}
       />
       <About data={about} techCount={brands.length} />
-      <WaveDivider />
+      <BoundaryRule />
       <Testimonial data={testimonial} />
       <Service data={service} />
       <Contact data={contact} socialData={socialBtns} />

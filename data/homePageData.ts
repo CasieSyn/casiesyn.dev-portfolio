@@ -5,7 +5,7 @@ export const homePageData: HomePageData = {
     imgUrl: '/images/banners/home-banner-full.webp',
     name: 'Casey Sinoy',
     heading: 'Full Stack Developer',
-    typingText: ['Full Stack Developer', 1500, 'WordPress Developer', 1500, 'Next.js Developer', 1500, 'Web Platform Builder', 1500],
+    typingText: ['Full Stack Developer'],
     description:
       'I build modern web applications, SaaS platforms, and client websites — specializing in Next.js, React, TypeScript, PHP, and WordPress.',
     statusBadge: 'Open for Remote Work',
@@ -27,17 +27,17 @@ export const homePageData: HomePageData = {
   },
   socialBtns: [
     {
-      icon: 'fa-brands:github',
+      icon: 'bi:github',
       iconBgClass: 'github',
       href: 'https://github.com/CasieSyn',
     },
     {
-      icon: 'fa-brands:linkedin-in',
+      icon: 'bi:linkedin',
       iconBgClass: 'linkedin',
       href: 'https://www.linkedin.com/in/sinoycs/',
     },
     {
-      icon: 'fa-brands:facebook-f',
+      icon: 'bi:facebook',
       iconBgClass: 'facebook',
       href: 'https://www.facebook.com/casiesyn',
     },
@@ -85,9 +85,9 @@ export const homePageData: HomePageData = {
   about: {
     imgSrc: '/images/banners/about-banner.png',
     miniTitle: 'Why Hire Me',
-    title: 'READY TO <span>ADD VALUE</span> TO YOUR PROJECT',
+    title: 'Ready to <span>add value</span> to your project',
     description:
-      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform (ONE Dashboard) and its public marketing site (realtyonegroup.ph) to production. Delivered 9 client WordPress projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce while at Simply Expanding and Falcon Media Australia, maintained 27+ client websites, and built my own platforms: a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase). I take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
+      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform and its public marketing site (realtyonegroup.ph) to production.\n\nDelivered 9 client WordPress projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce while at Simply Expanding and Falcon Media Australia, maintained 27+ client websites, and built my own platforms: a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase).\n\nI take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
     funfacts: [
@@ -113,7 +113,7 @@ export const homePageData: HomePageData = {
   personalProjects: {
     sectionHeading: {
       miniTitle: 'Personal Projects',
-      title: 'BUILT WITH <span>PASSION</span>',
+      title: 'Built with <span>passion</span>',
     },
     allProjects: [
       {
@@ -122,6 +122,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/lotatlasph.png',
         title: 'LotAtlasPH',
         tagline: "A Map-First Land Marketplace for the Philippines",
+        role: 'Solo developer: design, build and deployment',
         description:
           "Bumili ng lupa nang may tiwala — buy land with confidence. Buying land in the Philippines should be one of the proudest moments in a Filipino's life. Instead, it's one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups, in screenshots passed between relatives, in handwritten 'FOR SALE' tarpaulins along the highway. Prices are inconsistent. Boundaries are vague. Titles are sometimes fake.\n\nLotAtlasPH is a map-first marketplace in the Philippines focused exclusively on land — not houses, not condos — with the tools, transparency, and trust signals that land transactions actually need. Users explore land by panning and zooming a full-screen map. Every available lot appears as a price pin, with photos, price per sqm, area, classification, boundary overlays, and verification status in one glance.\n\nThe platform includes a 3-tier trust system (Unclaimed, Claimed, Verified), land intelligence layers (price comparison, flood awareness, elevation/terrain), and OFW-specific tools: a complete OFW Land Buying Guide, Special Power of Attorney templates modeled after Philippine consulate formats, and a 9-step Due Diligence Checklist covering typical Philippine land transaction steps. Built solo from General Santos City. Free for every Filipino who has ever asked, 'Saan ba talaga 'yan? Magkano kada square meter? Tunay ba 'tong nagbebenta?'",
         features: [
@@ -146,7 +147,7 @@ export const homePageData: HomePageData = {
         liveUrl: 'https://lotatlasph.com/',
         challenge: 'OFWs and ordinary Filipino land buyers have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, no boundaries, and limited verification. Buyers face risks like title disputes, pricing opacity, and unclear boundaries, and existing property portals are built for condos in Metro Manila, not land in the provinces.',
         approach: 'Built a map-first, land-only marketplace where sellers draw real lot boundaries during listing creation, buyers browse and inquire anonymously, and a 3-tier trust system (Unclaimed/Claimed/Verified) makes the verification level visible. Dedicated OFW tools include an SPA template library, a 9-step Due Diligence Checklist covering typical Philippine land transaction steps, and progress tracking per lot. Free for all — no listing fees, no subscriptions.',
-        impact: 'Live and fully functional end-to-end marketplace serving the SOCCSKSARGEN region (General Santos, Sarangani, South Cotabato) with organic growth already happening into Palawan, Bicol, Davao, and Batangas. Built solo, zero-peso budget, free-tier infrastructure. Featured by BetterGov.PH and gaining organic traction across Philippine developer and OFW communities, which has informed product direction. Mission: shift the information asymmetry back toward ordinary Filipino buyers and honest small sellers. Open for collaboration with LGUs, DRRM offices, academic researchers, brokers, legal professionals, and press.',
+        impact: 'Launched as a fully functional end-to-end marketplace serving the SOCCSKSARGEN region (General Santos, Sarangani, South Cotabato) with organic growth already happening into Palawan, Bicol, Davao, and Batangas. Built solo, zero-peso budget, free-tier infrastructure. Featured by BetterGov.PH and gaining organic traction across Philippine developer and OFW communities, which has informed product direction. Mission: shift the information asymmetry back toward ordinary Filipino buyers and honest small sellers. Open for collaboration with LGUs, DRRM offices, academic researchers, brokers, legal professionals, and press.',
         status: 'Offline',
         featured: true,
       },
@@ -156,6 +157,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/asfwatchph.png',
         title: 'ASFWatchPH',
         tagline: 'African Swine Fever Monitoring Dashboard for the Philippines',
+        role: 'Solo developer: design, build and deployment',
         description:
           'ASFWatchPH is a dashboard for monitoring African Swine Fever (ASF) in the Philippines, built from official DA-BAI figures: zoning by city and municipality, and active cases by barangay.\n\nIt centers on a zoning map — shown as a Leaflet map or a grid of tiles — with zone, island-group, and town search, a national summary, and a detail panel for each province. Supporting pages cover the numbers, pig counts and prices from the PSA, vaccination, history, official reports, what changed, and where the data comes from.',
         features: [
@@ -178,6 +180,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/kinlahi.png',
         title: 'KinLahi',
         tagline: 'The Digital Home for Filipino Families, Everywhere',
+        role: 'Solo developer: design, build and deployment',
         description:
           'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics or ancestry research in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy and family tracking app markets are projected to grow into multi-billion dollar categories over the coming years. The Philippines — with millions of OFWs sending billions in annual remittances — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where most Filipinos access the internet via smartphone.',
         features: [
@@ -204,6 +207,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/sahod-io-featured.png',
         title: 'Sahod.io',
         tagline: 'Philippine Salary Tracker & Financial Dashboard',
+        role: 'Solo developer: design, build and deployment',
         description:
           'I got sick of spreadsheets. Every payday I\'d manually compute my SSS, PhilHealth, and Pag-IBIG — formulas would break every time contribution tables changed, and I\'d lose track of where my money actually went. So I built the tool I wished existed.\n\nSahod.io auto-computes all government deductions using the latest official tables, tracks every cutoff, plans your budget with the 50/30/20 rule, projects your 13th month pay, and even tracks your investments — all in one free dashboard.\n\nNo spreadsheets, no premium tiers, no hidden fees. Just clarity on your sahod.',
         features: [
@@ -220,6 +224,7 @@ export const homePageData: HomePageData = {
         ],
         techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
         liveUrl: 'https://sahod-io.vercel.app',
+        githubUrl: 'https://github.com/CasieSyn/Sahod.oi',
         challenge: 'Every payday meant manually computing SSS, PhilHealth, and Pag-IBIG deductions in spreadsheets — formulas broke whenever contribution tables changed, and tracking where money actually went was a mess.',
         approach: 'Built a free, all-in-one salary dashboard that auto-computes government deductions using the latest official tables, tracks every cutoff, and plans budgets with the 50/30/20 rule.',
         impact: 'Free tool for Filipino employees — no premium tiers, no spreadsheet headaches. Solves a real problem that every salaried worker in the Philippines faces.',
@@ -231,6 +236,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/eatease-featured.png',
         title: 'EatEase',
         tagline: 'AI-Powered Ingredient Detection & Recipe Recommendation',
+        role: 'Solo developer: design, build and deployment',
         description:
           '"What do I cook with what I have?" — that one question wastes more time, food, and money than most people realize. This was the problem we identified for our Technopreneurship class project, where EatEase started as just documentation and a prototype. I decided to build it from scratch into a fully working app.\n\nEatEase is a full-stack cross-platform application that uses AI to identify ingredients from photos and recommend recipes based on what you have available. Simply snap a picture of your ingredients, and the app detects them using Google Cloud Vision API with 400+ trained label-to-ingredient mappings, then suggests recipes you can cook right away.\n\nWhat started as a school prototype is now a live, cross-platform app with real AI integration, a self-improving feedback system, and a full recipe management system — built end-to-end by me.',
         features: [
@@ -250,7 +256,7 @@ export const homePageData: HomePageData = {
         githubUrl: 'https://github.com/CasieSyn/EatEase',
         challenge: '"What do I cook with what I have?" — that question wastes more time, food, and money than most people realize. Started as a class prototype, I decided to build it from scratch into a fully working app.',
         approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, 400+ trained label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
-        impact: 'From school prototype to a cross-platform app with real AI integration, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expires March 12, 2026, after which the app will go offline.',
+        impact: 'From school prototype to a cross-platform app with real AI integration, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expired on March 12, 2026, and the app is now offline.',
         status: 'Offline',
       },
       {
@@ -258,6 +264,7 @@ export const homePageData: HomePageData = {
         thumbUrl: '/images/projects/ecj-featured.png',
         title: 'ECJ Sinoy Agri Venture',
         tagline: 'Farm-Fresh Livestock & Fruits, Direct to Your Table',
+        role: 'Solo developer: design, build and deployment',
         description:
           'A promotional website for ECJ Sinoy Agri Venture, a family-owned agricultural enterprise in Alegria, Alabel, Sarangani Province. Showcases farm-raised livestock, fresh tropical fruits, and artificial insemination services with direct-from-source pricing. Includes an admin dashboard for managing site content, products, and business information.',
         features: [
@@ -280,7 +287,7 @@ export const homePageData: HomePageData = {
   projects: {
     sectionHeading: {
       miniTitle: 'Live Client Work',
-      title: 'DELIVERED <span>PROJECTS</span>',
+      title: 'Delivered <span>projects</span>',
     },
     allProjects: [
       {
@@ -481,7 +488,7 @@ export const homePageData: HomePageData = {
   service: {
     sectionHeading: {
       miniTitle: 'What I Deliver',
-      title: 'SOLUTIONS THAT <span>DRIVE RESULTS</span>',
+      title: 'Solutions that <span>drive results</span>',
     },
     allService: [
       {
@@ -553,7 +560,7 @@ export const homePageData: HomePageData = {
         jobType: 'Full Time',
         companyTitle: 'Key Achievements & Responsibilities',
         companyDescription:
-          '• Sustained high-performance websites for more than 27 Australian businesses in varied industries—including digital services, nightlife & hospitality, travel/cruises, fitness & healthcare, childcare, legal practices, moving & relocation, property management, safety tools, productivity SaaS, and home buyer platforms—through regular updates, security monitoring, speed optimizations, content refreshes, and responsive troubleshooting to minimize downtime and maximize client results. Acted as bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinated remote team workflows across different time zones<br>• Technologies: WordPress, PHP, Tailwind CSS, JavaScript, SEO Tools',
+          '• Sustained high-performance websites for more than 27 Australian businesses through regular updates, security monitoring, speed optimizations, content refreshes, and responsive troubleshooting to minimize downtime and maximize client results<br>• Industries: digital services, nightlife & hospitality, travel/cruises, fitness & healthcare, childcare, legal practices, moving & relocation, property management, safety tools, productivity SaaS, and home buyer platforms<br>• Acted as bridge between Development & Growth departments for Australian digital media company<br>• <strong>Development:</strong> WordPress maintenance (updates, plugins, themes), site operations (uptime monitoring, security scans, backups), UI/design work, testing & QA, performance optimization (PageSpeed audits, image compression, caching)<br>• <strong>Technical SEO:</strong> Crawlability & indexing (robots.txt, XML sitemap, meta tags, noindex fixes), site speed optimization, mobile optimization, SSL/HTTPS status<br>• Coordinated remote team workflows across different time zones<br>• Technologies: WordPress, PHP, Tailwind CSS, JavaScript, SEO Tools',
       },
       {
         designation: 'Software Developer',
@@ -592,22 +599,22 @@ export const homePageData: HomePageData = {
         {
           title: 'Companies',
           logos: [
-            { src: '/images/logos/ROG.png', alt: 'Realty ONE Group Philippines', href: 'https://www.realtyonegroup.ph/' },
-            { src: '/images/logos/FM.png', alt: 'Falcon Media Australia', href: 'https://falconmedia.com.au/' },
-            { src: '/images/logos/SE.webp', alt: 'Simply Expanding Digital Marketing Services', href: 'https://simplyexpanding.com/' },
-            { src: '/images/logos/TSP.png', alt: 'TSP Marine Industries', href: 'https://tspmi.com.ph/' },
+            { src: '/images/logos/ROG.png', width: 500, height: 500, alt: 'Realty ONE Group Philippines', href: 'https://www.realtyonegroup.ph/' },
+            { src: '/images/logos/FM.png', width: 200, height: 200, alt: 'Falcon Media Australia', href: 'https://falconmedia.com.au/' },
+            { src: '/images/logos/SE.webp', width: 1500, height: 1500, alt: 'Simply Expanding Digital Marketing Services', href: 'https://simplyexpanding.com/' },
+            { src: '/images/logos/TSP.png', width: 600, height: 600, mono: true, alt: 'TSP Marine Industries', href: 'https://tspmi.com.ph/' },
           ],
         },
         {
           title: 'Conferences',
           marquee: true,
           logos: [
-            { src: '/images/logos/PIFT.png', alt: 'Philippine International Farm Tourism Conference' },
-            { src: '/images/logos/PIFT-ISST.png', alt: 'International School of Sustainable Tourism' },
-            { src: '/images/logos/MBC.jpg', alt: 'Mindanao Business Conference' },
-            { src: '/images/logos/NTC-24.png', alt: '24th National Tuna Congress' },
-            { src: '/images/logos/NTC-23.png', alt: '23rd National Tuna Congress' },
-            { src: '/images/logos/NTC-22.png', alt: '22nd National Tuna Congress' },
+            { src: '/images/logos/PIFT.png', width: 257, height: 227, alt: 'Philippine International Farm Tourism Conference' },
+            { src: '/images/logos/PIFT-ISST.png', width: 217, height: 205, alt: 'International School of Sustainable Tourism' },
+            { src: '/images/logos/MBC.jpg', width: 2048, height: 2048, alt: 'Mindanao Business Conference' },
+            { src: '/images/logos/NTC-24.png', width: 500, height: 500, alt: '24th National Tuna Congress' },
+            { src: '/images/logos/NTC-23.png', width: 500, height: 500, alt: '23rd National Tuna Congress' },
+            { src: '/images/logos/NTC-22.png', width: 539, height: 463, alt: '22nd National Tuna Congress' },
           ],
         },
       ],
@@ -694,7 +701,7 @@ export const homePageData: HomePageData = {
   },
   contact: {
     sectionHeading: {
-      title: 'Have a Project in Mind?',
+      title: 'Have a project <span>in mind?</span>',
       subTitle:
         'Open for freelance projects and contract work. I work remotely and can collaborate across time zones. Whether you need a web app, WordPress site, or custom solution — let\'s discuss your project. Response within 24 hours.',
     },

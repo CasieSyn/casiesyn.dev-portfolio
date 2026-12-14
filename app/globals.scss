@@ -3,40 +3,32 @@ Project: Casey Sinoy Portfolio - Next.js
 Version: 2.0
 -------------------------------------------------------------------*/
 
-@import "../styles/scss/variable";
-@import "../styles/scss/mixin";
-@import "../styles/scss/root";
-@import "../styles/scss/utilities";
-@import "../styles/scss/header";
-@import "../styles/scss/footer";
-@import "../styles/scss/button";
-@import "../styles/scss/base";
-@import "../styles/scss/style";
-
-/*------------------------------------------------------------------
-AOS Animation Optimization
-- Prevents content from being hidden before AOS initializes
-- Ensures immediate visibility on page load
--------------------------------------------------------------------*/
-
-// Override AOS default behavior to show content immediately
-// until AOS is fully initialized and ready to animate
-[data-aos] {
-  // Ensure elements are interactive even before animation
-  pointer-events: auto !important;
-}
-
-// Before AOS initializes, show content without animation
-html:not(.aos-animate) [data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-// Reduce default AOS animation duration globally
-[data-aos] {
-  transition-duration: 0.4s !important;
-}
+@use "../styles/scss/variable";
+@use "../styles/scss/mixin";
+@use "../styles/scss/root";
+@use "../styles/scss/utilities";
+@use "../styles/scss/header";
+@use "../styles/scss/footer";
+@use "../styles/scss/button";
+@use "../styles/scss/base";
+@use "../styles/scss/sections/hero";
+@use "../styles/scss/sections/skills";
+@use "../styles/scss/sections/projects-preview";
+@use "../styles/scss/sections/trusted-by";
+@use "../styles/scss/sections/experience-preview";
+@use "../styles/scss/sections/about";
+@use "../styles/scss/sections/testimonials";
+@use "../styles/scss/sections/services";
+@use "../styles/scss/sections/contact";
+@use "../styles/scss/sections/page-hero";
+@use "../styles/scss/sections/projects-grid";
+@use "../styles/scss/sections/project-detail";
+@use "../styles/scss/sections/experience";
+@use "../styles/scss/sections/education";
+@use "../styles/scss/sections/experience-logos";
+@use "../styles/scss/sections/github-activity";
+@use "../styles/scss/sections/blog";
+@use "../styles/scss/sections/cursor";
 
 /*------------------------------------------------------------------
 Reduced Motion Support
@@ -53,12 +45,4 @@ Reduced Motion Support
     scroll-behavior: auto !important;
   }
 
-  // Disable specific animated elements
-  .hero-glow,
-  .glow-ring,
-  .effect-1,
-  .effect-2,
-  .hero-status-badge .status-dot {
-    animation: none !important;
-  }
 }

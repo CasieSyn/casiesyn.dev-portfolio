@@ -1,0 +1,168 @@
+@use '../mixin' as *;
+
+/* Trusted By — Editorial inline lockup variant */
+.trusted-by-section {
+  position: relative;
+  z-index: 10;
+
+  .trusted-by-card {
+    @include plat;
+    display: grid;
+    grid-template-columns: auto 1px 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 28px 40px;
+  }
+
+  // the old glow layer is no longer drawn
+  .trusted-by-glow {
+    display: none;
+  }
+
+  .trusted-by-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .trusted-by-eyebrow {
+    @include mono-label(12px);
+    color: var(--accent-text);
+  }
+
+  .trusted-by-tagline {
+    max-width: 220px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+
+  .trusted-by-rule {
+    width: 1px;
+    height: 56px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
+  }
+
+  .trusted-by-logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    min-width: 0;
+
+    // one row from tablet up: the four logos share the space evenly
+    @media (min-width: 576px) {
+      flex-wrap: nowrap;
+    }
+  }
+
+  .trusted-by-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+    img {
+      filter: brightness(0) invert(1);
+      opacity: 0.7;
+      transition: filter 0.4s ease, opacity 0.4s ease;
+    }
+
+  }
+
+  a.trusted-by-logo {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+
+      img {
+        filter: grayscale(0%) brightness(1) contrast(1);
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--px-theme);
+      outline-offset: 4px;
+    }
+  }
+
+  .trusted-by-divider {
+    width: 1px;
+    height: 28px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    flex-shrink: 0;
+  }
+
+  /* Tablet and below: stack the lockup vertically */
+  @media (max-width: 991px) {
+    .trusted-by-card {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 32px 28px;
+      text-align: center;
+    }
+
+    .trusted-by-label {
+      align-items: center;
+    }
+
+    .trusted-by-rule {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent
+      );
+      justify-self: center;
+    }
+
+    .trusted-by-logos {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .trusted-by-card {
+      padding: 28px 20px;
+      border-radius: var(--radius);
+    }
+
+    .trusted-by-logos {
+      gap: 4px 16px;
+    }
+
+    .trusted-by-logo {
+      padding: 8px 10px;
+
+      img {
+        height: 40px;
+        width: auto;
+      }
+    }
+
+    .trusted-by-divider {
+      height: 22px;
+    }
+  }
+}
+

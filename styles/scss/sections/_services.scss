@@ -1,0 +1,108 @@
+@use '../mixin' as *;
+
+/* ----------------------
+*   Services: an indexed list. Each row is a button that opens the contact
+*   form with its subject filled in.
+---------------------------*/
+.services-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 48px 28px minmax(0, 260px) minmax(0, 1fr) 28px;
+  align-items: start;
+  gap: 8px 24px;
+  width: 100%;
+  padding: 26px 16px 26px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    padding var(--dur) var(--ease);
+
+  &:hover,
+  &:focus-visible {
+    padding-left: 16px;
+    background-color: var(--surface-1);
+
+    .service-arrow {
+      color: var(--accent-text);
+      transform: translateX(4px);
+    }
+
+    .service-icon {
+      color: var(--accent-text);
+    }
+  }
+
+  // pressed
+  &:active {
+    background-color: var(--surface-2);
+  }
+
+  @include down-md {
+    grid-template-columns: 40px minmax(0, 1fr) 24px;
+
+    .service-icon {
+      display: none;
+    }
+
+    .service-desc {
+      grid-column: 2 / -1;
+    }
+  }
+}
+
+.service-number {
+  @include mono-label(12px);
+  padding-top: 8px;
+  color: var(--accent-text);
+}
+
+.service-icon {
+  padding-top: 5px;
+  display: inline-flex;
+  font-size: 20px;
+  color: var(--text-3);
+  transition: color var(--dur) var(--ease);
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-1);
+}
+
+.service-desc {
+  max-width: 62ch;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.service-arrow {
+  align-self: center;
+  justify-self: end;
+  display: inline-flex;
+  font-size: 18px;
+  color: var(--text-3);
+  transition:
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+
+  @include down-md {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}
