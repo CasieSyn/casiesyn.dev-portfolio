@@ -55,7 +55,9 @@ export function normalizeClientProject(p: Project): UnifiedProject {
     id: p.id,
     thumbUrl: p.thumbUrl,
     title: p.title,
-    description: p.subTitle,
+    // subTitle holds the industry only. The country comes from its own field,
+    // and the status is shown as a badge, so neither is typed into the string.
+    description: details.country ? `${p.subTitle}, ${details.country}` : p.subTitle,
     fullDescription: details.description,
     category: 'Client Work',
     techStack,

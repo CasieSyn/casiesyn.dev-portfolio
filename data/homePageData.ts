@@ -84,27 +84,27 @@ export const homePageData: HomePageData = {
   ],
   about: {
     imgSrc: '/images/banners/about-banner.png',
-    miniTitle: 'Why Hire Me',
-    title: 'Ready to <span>add value</span> to your project',
+    miniTitle: 'About',
+    title: 'Who you\'d be working with',
     description:
-      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform and its public marketing site (realtyonegroup.ph) to production.\n\nDelivered 9 client WordPress projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce while at Simply Expanding and Falcon Media Australia, maintained 27+ client websites, and built my own platforms: a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase).\n\nI take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
+      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform and its public marketing site (realtyonegroup.ph) to production.\n\nDelivered 9 client WordPress projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce while at Simply Expanding and Falcon Media Australia, maintained more than 27 client websites, and built my own platforms: a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase).\n\nI take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
-      'I treat every client project like my own product — obsessing over performance, clean code, and the details users actually notice. I build for results first: if it doesn\'t help your business grow, it\'s not done.',
+      'I treat every client project like my own product, and I care about performance, clean code, and the details users notice. I count a project as done when it helps the business it was built for.',
+    // Exact counts, shown without a "+". Each one can be checked on this site:
+    // the client list on the Experience page, the Projects page, and the
+    // skills section (the page fills in "Technologies Used" from that list).
     funfacts: [
       {
-        title: 'Client Projects Delivered',
+        title: 'Client Projects',
         number: 9,
-        showPlus: true,
       },
       {
-        title: 'Years of Coding Experience',
-        number: 2,
-        showPlus: true,
+        title: 'Solo Side Projects',
+        number: 6,
       },
       {
         title: 'Technologies Used',
         number: 35,
-        showPlus: true,
       },
     ],
     btnText: 'Let\'s Talk',
@@ -113,7 +113,7 @@ export const homePageData: HomePageData = {
   personalProjects: {
     sectionHeading: {
       miniTitle: 'Personal Projects',
-      title: 'Built with <span>passion</span>',
+      title: 'Projects I built on my own',
     },
     allProjects: [
       {
@@ -124,7 +124,7 @@ export const homePageData: HomePageData = {
         tagline: "A Map-First Land Marketplace for the Philippines",
         role: 'Solo developer: design, build and deployment',
         description:
-          "Bumili ng lupa nang may tiwala — buy land with confidence. Buying land in the Philippines should be one of the proudest moments in a Filipino's life. Instead, it's one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups, in screenshots passed between relatives, in handwritten 'FOR SALE' tarpaulins along the highway. Prices are inconsistent. Boundaries are vague. Titles are sometimes fake.\n\nLotAtlasPH is a map-first marketplace in the Philippines focused exclusively on land — not houses, not condos — with the tools, transparency, and trust signals that land transactions actually need. Users explore land by panning and zooming a full-screen map. Every available lot appears as a price pin, with photos, price per sqm, area, classification, boundary overlays, and verification status in one glance.\n\nThe platform includes a 3-tier trust system (Unclaimed, Claimed, Verified), land intelligence layers (price comparison, flood awareness, elevation/terrain), and OFW-specific tools: a complete OFW Land Buying Guide, Special Power of Attorney templates modeled after Philippine consulate formats, and a 9-step Due Diligence Checklist covering typical Philippine land transaction steps. Built solo from General Santos City. Free for every Filipino who has ever asked, 'Saan ba talaga 'yan? Magkano kada square meter? Tunay ba 'tong nagbebenta?'",
+          "Bumili ng lupa nang may tiwala — buy land with confidence. Buying land in the Philippines should be one of the proudest moments in a Filipino's life. Instead, it's one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups, in screenshots passed between relatives, in handwritten 'FOR SALE' tarpaulins along the highway. Prices are inconsistent, boundaries are vague, and titles are sometimes fake.\n\nLotAtlasPH is a map-first marketplace in the Philippines focused exclusively on land — not houses, not condos — with the tools, transparency, and trust signals that land transactions need. Users explore land by panning and zooming a full-screen map. Every available lot appears as a price pin, with photos, price per sqm, area, classification, boundary overlays, and verification status in one glance.\n\nThe platform includes a 3-tier trust system (Unclaimed, Claimed, Verified), land intelligence layers (price comparison, flood awareness, elevation/terrain), and OFW-specific tools: a complete OFW Land Buying Guide, Special Power of Attorney templates modeled after Philippine consulate formats, and a 9-step Due Diligence Checklist covering typical Philippine land transaction steps. Built solo from General Santos City. Free for every Filipino who has ever asked, 'Saan ba talaga 'yan? Magkano kada square meter? Tunay ba 'tong nagbebenta?'",
         features: [
           'Full-screen map-first search — browse by panning and zooming, not scrolling through listing cards',
           'Visualized lot boundaries drawn directly on satellite imagery using GeoJSON polygons',
@@ -209,7 +209,7 @@ export const homePageData: HomePageData = {
         tagline: 'Philippine Salary Tracker & Financial Dashboard',
         role: 'Solo developer: design, build and deployment',
         description:
-          'I got sick of spreadsheets. Every payday I\'d manually compute my SSS, PhilHealth, and Pag-IBIG — formulas would break every time contribution tables changed, and I\'d lose track of where my money actually went. So I built the tool I wished existed.\n\nSahod.io auto-computes all government deductions using the latest official tables, tracks every cutoff, plans your budget with the 50/30/20 rule, projects your 13th month pay, and even tracks your investments — all in one free dashboard.\n\nNo spreadsheets, no premium tiers, no hidden fees. Just clarity on your sahod.',
+          'I got sick of spreadsheets. Every payday I\'d manually compute my SSS, PhilHealth, and Pag-IBIG — formulas would break every time contribution tables changed, and I\'d lose track of where my money went. So I built the tool I wished existed.\n\nSahod.io auto-computes all government deductions using the latest official tables, tracks every cutoff, plans your budget with the 50/30/20 rule, projects your 13th month pay, and even tracks your investments — all in one free dashboard.\n\nThere are no premium tiers and no hidden fees.',
         features: [
           'Auto-compute SSS, PhilHealth, and Pag-IBIG deductions using current government contribution tables',
           'Salary tracking per payroll cutoff — basic pay, overtime, holiday pay, and 13th month',
@@ -225,9 +225,9 @@ export const homePageData: HomePageData = {
         techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
         liveUrl: 'https://sahod-io.vercel.app',
         githubUrl: 'https://github.com/CasieSyn/Sahod.oi',
-        challenge: 'Every payday meant manually computing SSS, PhilHealth, and Pag-IBIG deductions in spreadsheets — formulas broke whenever contribution tables changed, and tracking where money actually went was a mess.',
+        challenge: 'Every payday meant manually computing SSS, PhilHealth, and Pag-IBIG deductions in spreadsheets — formulas broke whenever contribution tables changed, and tracking where money went was a mess.',
         approach: 'Built a free, all-in-one salary dashboard that auto-computes government deductions using the latest official tables, tracks every cutoff, and plans budgets with the 50/30/20 rule.',
-        impact: 'Free tool for Filipino employees — no premium tiers, no spreadsheet headaches. Solves a real problem that every salaried worker in the Philippines faces.',
+        impact: 'A free tool for Filipino employees, with no premium tiers. It replaces the payday spreadsheet that many salaried workers in the Philippines keep.',
         status: 'Live',
       },
       {
@@ -238,7 +238,7 @@ export const homePageData: HomePageData = {
         tagline: 'AI-Powered Ingredient Detection & Recipe Recommendation',
         role: 'Solo developer: design, build and deployment',
         description:
-          '"What do I cook with what I have?" — that one question wastes more time, food, and money than most people realize. This was the problem we identified for our Technopreneurship class project, where EatEase started as just documentation and a prototype. I decided to build it from scratch into a fully working app.\n\nEatEase is a full-stack cross-platform application that uses AI to identify ingredients from photos and recommend recipes based on what you have available. Simply snap a picture of your ingredients, and the app detects them using Google Cloud Vision API with 400+ trained label-to-ingredient mappings, then suggests recipes you can cook right away.\n\nWhat started as a school prototype is now a live, cross-platform app with real AI integration, a self-improving feedback system, and a full recipe management system — built end-to-end by me.',
+          '"What do I cook with what I have?" — that one question wastes more time, food, and money than most people realize. This was the problem we identified for our Technopreneurship class project, where EatEase started as just documentation and a prototype. I decided to build it from scratch into a fully working app.\n\nEatEase is a full-stack cross-platform application that uses AI to identify ingredients from photos and recommend recipes based on what you have available. Simply snap a picture of your ingredients, and the app detects them using Google Cloud Vision API with 400+ trained label-to-ingredient mappings, then suggests recipes you can cook right away.\n\nWhat started as a school prototype is now a live, cross-platform app with Google Cloud Vision ingredient detection, a self-improving feedback system, and a full recipe management system — built end-to-end by me.',
         features: [
           'Real-time ingredient detection via camera — live detection and photo scan using Google Cloud Vision API',
           'AI-powered label mapping with 400+ trained label-to-ingredient mappings',
@@ -256,7 +256,7 @@ export const homePageData: HomePageData = {
         githubUrl: 'https://github.com/CasieSyn/EatEase',
         challenge: '"What do I cook with what I have?" — that question wastes more time, food, and money than most people realize. Started as a class prototype, I decided to build it from scratch into a fully working app.',
         approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, 400+ trained label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
-        impact: 'From school prototype to a cross-platform app with real AI integration, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expired on March 12, 2026, and the app is now offline.',
+        impact: 'From school prototype to a cross-platform app with Google Cloud Vision ingredient detection, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expired on March 12, 2026, and the app is now offline.',
         status: 'Offline',
       },
       {
@@ -287,19 +287,19 @@ export const homePageData: HomePageData = {
   projects: {
     sectionHeading: {
       miniTitle: 'Live Client Work',
-      title: 'Delivered <span>projects</span>',
+      title: 'Delivered projects',
     },
     allProjects: [
       {
         id: 'carrier-street-chiropractic',
         thumbUrl: '/images/projects/carrier-street-chiropractic.png',
         title: 'Carrier Street Chiropractic',
-        subTitle: 'Healthcare • Australia • Live',
+        subTitle: 'Healthcare',
         status: 'Live',
         details: {
           title: 'Healthcare Website - Carrier Street Chiropractic',
           description:
-            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a new professional online presence to attract more patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully new look and responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages covering 10+ treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Built a professional chiropractic healthcare website for a trusted clinic with over 15 years of clinical expertise. The site highlights the practice\'s experience through polished visuals, service breakdowns, educational resources, and seamless online booking—helping establish credibility and drive new patient inquiries.',
+            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a new professional online presence to attract more patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully new look and responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages covering 10+ treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Built a professional chiropractic healthcare website for a trusted clinic with over 15 years of clinical expertise. The site highlights the practice\'s experience through polished visuals, service breakdowns, educational resources, and online booking—helping establish credibility and drive new patient inquiries.',
           type: 'International Client Website',
           languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
@@ -315,12 +315,12 @@ export const homePageData: HomePageData = {
         id: 'miranda-bar',
         thumbUrl: '/images/projects/miranda-bar.png',
         title: 'Miranda Bar',
-        subTitle: 'Tequila Bar • Melbourne • Live',
+        subTitle: 'Tequila Bar',
         status: 'Live',
         details: {
           title: 'Premium Tequila Bar Website - Miranda Bar',
           description:
-            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Launched a high-energy website for a premium Melbourne tequila bar with seamless event and booking integration.',
+            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Launched a high-energy website for a premium Melbourne tequila bar with event and booking integration.',
           type: 'Bar & Nightlife Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
@@ -328,7 +328,7 @@ export const homePageData: HomePageData = {
           url: 'mirandabar.com.au',
           challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences.',
           approach: 'Built a dynamic WordPress site with weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays), VIP booth booking, party packages, and happy hour promotions.',
-          impact: 'Launched a high-energy website with seamless event and booking integration for Melbourne\'s premium tequila bar.',
+          impact: 'Launched a high-energy website with event and booking integration for Melbourne\'s premium tequila bar.',
           role: 'Full Stack WordPress Developer',
         },
       },
@@ -336,12 +336,12 @@ export const homePageData: HomePageData = {
         id: 'matt-papa-coaching',
         thumbUrl: '/images/projects/matt-papa-coaching.png',
         title: 'Matt Papa Coaching',
-        subTitle: 'Fitness • Australia • Live',
+        subTitle: 'Fitness',
         status: 'Live',
         details: {
           title: 'Fitness Business Website - Matt Papa Coaching',
           description:
-            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with real testimonials and measurable results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that effectively converts visitors into coaching clients, showcasing real client transformations like transformation stories.',
+            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with client testimonials and results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that showcases client transformation stories and turns visitors into coaching enquiries.',
           type: 'Client Website',
           languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
@@ -349,7 +349,7 @@ export const homePageData: HomePageData = {
           url: 'mattpapacoaching.com.au',
           challenge: 'A certified personal trainer and 2x Pro Natural Bodybuilder needed a conversion-focused website to showcase his coaching packages and attract new clients in Australia.',
           approach: 'Developed a dynamic WordPress site with a client transformation gallery, tiered pricing for 4 coaching packages (Face to Face, Online, Couples, Competition Prep), and integrated inquiry forms for lead generation.',
-          impact: 'Professional fitness website showcasing real client transformations (transformation stories), effectively converting visitors into coaching clients.',
+          impact: 'Professional fitness website that showcases client transformation stories and turns visitors into coaching enquiries.',
           role: 'Full Stack WordPress Developer',
         },
       },
@@ -357,7 +357,7 @@ export const homePageData: HomePageData = {
         id: 'athru-creative',
         thumbUrl: '/images/projects/athru-creative.png',
         title: 'Athru Creative',
-        subTitle: 'Web Design Agency • Australia • Live',
+        subTitle: 'Web Design Agency',
         status: 'Live',
         details: {
           title: 'Athrú Creative',
@@ -378,7 +378,7 @@ export const homePageData: HomePageData = {
         id: 'touchpoint-massage',
         thumbUrl: '/images/projects/touch-point-massage.png',
         title: 'TouchPoint Massage',
-        subTitle: 'Massage & Wellness • Australia • Staging Phase',
+        subTitle: 'Massage & Wellness',
         status: 'Staging',
         details: {
           title: 'Wellness Website - TouchPoint Massage',
@@ -391,7 +391,7 @@ export const homePageData: HomePageData = {
           url: 'touchpointmassage.thefeatherapp.com.au',
           challenge: 'A massage therapy business in Australia needed a calming online presence to attract wellness clients and enable easy appointment booking.',
           approach: 'Built a WordPress site with service and pricing display, online booking integration, therapist profiles and qualifications, and client testimonials section.',
-          impact: 'Professional wellness website enabling seamless service discovery and client bookings.',
+          impact: 'Professional wellness website enabling service discovery and client bookings.',
           role: 'Full Stack WordPress Developer',
         },
       },
@@ -399,7 +399,7 @@ export const homePageData: HomePageData = {
         id: 'alpha-rides',
         thumbUrl: '/images/projects/alpha-rides.png',
         title: 'Alpha Rides',
-        subTitle: 'Scooter Rental • Australia • Mockup',
+        subTitle: 'Scooter Rental',
         status: 'Mockup',
         details: {
           title: 'Scooter Rental Platform - Alpha Rides',
@@ -419,7 +419,7 @@ export const homePageData: HomePageData = {
         id: 'aero-supplements',
         thumbUrl: '/images/projects/aero.png',
         title: 'Aero',
-        subTitle: 'Fitness Supplements • Australia • Mockup',
+        subTitle: 'Fitness Supplements',
         status: 'Mockup',
         details: {
           title: 'E-Commerce Website - Aero Supplements',
@@ -439,7 +439,7 @@ export const homePageData: HomePageData = {
         id: 'hope-valley-care',
         thumbUrl: '/images/projects/hopevalleycare.png',
         title: 'Hope Valley Care',
-        subTitle: 'Healthcare • Australia • Taken Over',
+        subTitle: 'Healthcare',
         status: 'Taken Over',
         details: {
           title: 'Nurse-Led Care Website - Hope Valley Care',
@@ -460,7 +460,7 @@ export const homePageData: HomePageData = {
         id: 'dazi-scoops',
         thumbUrl: '/images/projects/dazi-scoops.png',
         title: 'Dazi Scoops',
-        subTitle: 'Mystery Gift Box • Australia • Taken Over',
+        subTitle: 'Mystery Gift Box',
         status: 'Taken Over',
         details: {
           title: 'Single-Page Marketing Site - Dazi Scoops',
@@ -481,67 +481,62 @@ export const homePageData: HomePageData = {
   certificates: {
     sectionHeading: {
       miniTitle: 'Credentials',
-      title: 'Certifications & <span>Achievements</span>',
+      title: 'Certifications & Achievements',
     },
     allCertificates: [],
   },
   service: {
     sectionHeading: {
-      miniTitle: 'What I Deliver',
-      title: 'Solutions that <span>drive results</span>',
+      miniTitle: 'Services',
+      title: 'What I can build for you',
     },
     allService: [
       {
         imgUrl: '/images/service-01.jpg',
         title: 'WordPress Solutions',
         subTitle:
-          'Your website is the first thing customers see — if it looks outdated or loads slow, they leave. I build professional WordPress sites that convert visitors into paying customers.',
+          'Custom WordPress sites built with PHP and Tailwind CSS, with the booking, events, or pricing pages the business needs. I have built these for a clinic, a coach, a bar, and a design agency in Australia.',
         icon: 'bi:wordpress',
-        ratings: 5,
         subject: 'WordPress Solutions Inquiry',
       },
       {
         imgUrl: '/images/service-02.jpg',
         title: 'Custom Web Apps',
         subTitle:
-          'Off-the-shelf tools don\'t fit every business. I build custom web applications with React, Next.js, and Node.js — tailored to how your business actually works.',
+          'Web applications in React, Next.js, and Node.js for work a template or plugin cannot handle, such as dashboards, marketplaces, and internal tools.',
         icon: 'bi:code-square',
-        ratings: 5,
         subject: 'Custom Web App Inquiry',
       },
       {
         imgUrl: '/images/service-03.jpg',
         title: 'Speed & SEO',
         subTitle:
-          'A slow site costs you customers. A site nobody finds costs you even more. I optimize load times, fix technical SEO, and get you ranking where your customers are searching.',
+          'PageSpeed audits, image compression, and caching to cut load times, plus technical SEO: sitemaps, meta tags, schema markup, and indexing fixes.',
         icon: 'bi:speedometer2',
-        ratings: 5,
         subject: 'Speed & SEO Optimization Inquiry',
       },
       {
         imgUrl: '/images/service-04.jpg',
         title: 'Ongoing Support',
         subTitle:
-          'Broken plugins, security vulnerabilities, expired SSL — one neglected update can take your site down. I handle maintenance, monitoring, and backups so you never lose sleep over your website.',
+          'Plugin and theme updates, security scans, uptime monitoring, and backups. I handled this for more than 27 client websites at Falcon Media Australia.',
         icon: 'bi:tools',
-        ratings: 5,
         subject: 'Ongoing Support Inquiry',
       },
       {
         imgUrl: '/images/service-05.jpg',
-        title: 'Digital Transformation',
+        title: 'First Website',
         subTitle:
-          'Your competitors are online — your customers are searching for you there too. I help businesses go from zero digital presence to a professional platform that captures real leads.',
+          'For a business with no website yet: I plan the pages, build the site, and connect it to the channel customers already use to reach you, such as Messenger, Instagram, or phone.',
         icon: 'bi:globe',
-        ratings: 5,
-        subject: 'Digital Transformation Inquiry',
+        subject: 'First Website Inquiry',
       },
     ],
   },
   experience: {
     sectionHeading: {
       miniTitle: 'Experience',
-      title: 'Professional <span>Journey</span>',
+      title: 'Professional Journey',
     },
     allExperience: [
       {
@@ -593,7 +588,7 @@ export const homePageData: HomePageData = {
     logos: {
       sectionHeading: {
         miniTitle: 'Where I\'ve Worked',
-        title: 'Companies & <span>Conferences</span>',
+        title: 'Companies & Conferences',
       },
       groups: [
         {
@@ -623,7 +618,7 @@ export const homePageData: HomePageData = {
   education: {
     sectionHeading: {
       miniTitle: 'Education',
-      title: 'Education & <span>Certifications</span>',
+      title: 'Education & Certifications',
     },
     allEducation: [
       {
@@ -665,7 +660,7 @@ export const homePageData: HomePageData = {
   testimonial: {
     sectionHeading: {
       miniTitle: 'Testimonial',
-      title: 'Professional <span>Testimonials</span>',
+      title: 'Professional Testimonials',
     },
     allTestimonial: [
       // Hidden until real names/permission obtained:
@@ -701,7 +696,7 @@ export const homePageData: HomePageData = {
   },
   contact: {
     sectionHeading: {
-      title: 'Have a project <span>in mind?</span>',
+      title: 'Have a project in mind?',
       subTitle:
         'Open for freelance projects and contract work. I work remotely and can collaborate across time zones. Whether you need a web app, WordPress site, or custom solution — let\'s discuss your project. Response within 24 hours.',
     },

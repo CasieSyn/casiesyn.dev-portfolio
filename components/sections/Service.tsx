@@ -1,9 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback } from 'react'
 import { Icon } from '@iconify/react'
-import gsap from 'gsap'
-import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { ServiceData } from '@/types'
 
@@ -13,8 +11,6 @@ interface ServiceProps {
 
 export default function Service({ data }: ServiceProps) {
   const { sectionHeading, allService } = data
-  const sectionRef = useRef<HTMLElement>(null)
-  const listRef = useRef<HTMLUListElement>(null)
 
   // Jump to the contact form and prefill its subject with this service
   const handleCardClick = useCallback((subject?: string) => {
@@ -24,36 +20,11 @@ export default function Service({ data }: ServiceProps) {
     }
   }, [])
 
-  useEffect(() => {
-    const mm = gsap.matchMedia(sectionRef)
-    mm.add(MOTION_OK, () => {
-      if (!listRef.current) return
-      gsap.fromTo(
-        listRef.current.querySelectorAll('.service-row'),
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.07,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: listRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
-    })
-
-    return () => mm.revert()
-  }, [])
-
   return (
-    <section className="section services-section" id="services" ref={sectionRef}>
+    <section className="section services-section" id="services">
       <div className="container">
         <SectionHeading index="06" miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
-        <ul className="services-list" ref={listRef}>
+        <ul className="services-list">
           {allService?.map((item, index) => (
             <li key={index}>
               <button
@@ -62,9 +33,6 @@ export default function Service({ data }: ServiceProps) {
                 data-cursor-text="Inquire"
                 onClick={() => handleCardClick(item.subject)}
               >
-                <span className="service-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
                 <span className="service-icon" aria-hidden="true">
                   <Icon icon={item.icon} />
                 </span>

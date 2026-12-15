@@ -1,7 +1,7 @@
 @use '../mixin' as *;
 
 /* ----------------------
-*   Services: an indexed list. Each row is a button that opens the contact
+*   Services: a ruled list. Each row is a button that opens the contact
 *   form with its subject filled in.
 ---------------------------*/
 .services-list {
@@ -13,7 +13,7 @@
 
 .service-row {
   display: grid;
-  grid-template-columns: 48px 28px minmax(0, 260px) minmax(0, 1fr) 28px;
+  grid-template-columns: 28px minmax(0, 260px) minmax(0, 1fr) 28px;
   align-items: start;
   gap: 8px 24px;
   width: 100%;
@@ -49,22 +49,16 @@
   }
 
   @include down-md {
-    grid-template-columns: 40px minmax(0, 1fr) 24px;
+    grid-template-columns: minmax(0, 1fr) 24px;
 
     .service-icon {
       display: none;
     }
 
     .service-desc {
-      grid-column: 2 / -1;
+      grid-column: 1 / -1;
     }
   }
-}
-
-.service-number {
-  @include mono-label(12px);
-  padding-top: 8px;
-  color: var(--accent-text);
 }
 
 .service-icon {
@@ -103,6 +97,6 @@
 
   @include down-md {
     grid-row: 1;
-    grid-column: 3;
+    grid-column: 2;
   }
 }

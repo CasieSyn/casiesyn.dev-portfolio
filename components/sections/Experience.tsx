@@ -81,75 +81,15 @@ export default function Experience({ data, index }: ExperienceProps) {
           }
         )
 
-        // Animate each timeline item
+        // Fill each role's marker once the line has reached it. The cards
+        // themselves are not animated: the line is the only motion here.
         items.forEach((item) => {
-          const icon = item.querySelector('.timeline-icon')
-          const card = item.querySelector('.timeline-card')
-          const techTags = item.querySelectorAll('.tech-tag')
-
-          // Fill the role's marker once the line has reached it
           ScrollTrigger.create({
             trigger: item,
             start: 'top 60%',
             onEnter: () => item.classList.add('is-reached'),
             onLeaveBack: () => item.classList.remove('is-reached'),
           })
-
-          // Icon animation
-          gsap.fromTo(
-            icon,
-            { scale: 0, opacity: 0 },
-            {
-              scale: 1,
-              opacity: 1,
-              duration: 0.5,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 85%',
-                toggleActions: 'play none none none',
-              },
-            }
-          )
-
-          // Card animation
-          gsap.fromTo(
-            card,
-            { x: 50, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.6,
-              delay: 0.1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 85%',
-                toggleActions: 'play none none none',
-              },
-            }
-          )
-
-          // Tech tags stagger
-          if (techTags.length > 0) {
-            gsap.fromTo(
-              techTags,
-              { y: 10, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.3,
-                stagger: 0.05,
-                delay: 0.3,
-                ease: 'power2.out',
-                scrollTrigger: {
-                  trigger: item,
-                  start: 'top 85%',
-                  toggleActions: 'play none none none',
-                },
-              }
-            )
-          }
         })
 
         return () => items.forEach((item) => item.classList.remove('is-reached'))

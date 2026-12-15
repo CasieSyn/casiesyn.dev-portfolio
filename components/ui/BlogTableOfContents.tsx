@@ -126,13 +126,12 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
           </h3>
           {(!isMobile || isOpen) && (
             <ul className="blog-toc-list">
-              {items.map((item, idx) => (
+              {items.map((item) => (
                 <li
                   key={item.id}
                   className={`blog-toc-item${activeId === item.id ? ' active' : ''}`}
                 >
                   <a href={`#${item.id}`} onClick={(e) => handleClick(e, item.id)}>
-                    <span className="toc-number">{String(idx + 1).padStart(2, '0')}</span>
                     {item.title}
                   </a>
                 </li>

@@ -1,8 +1,3 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { SkillLogo } from '@/types'
 
@@ -11,34 +6,6 @@ interface BrandsProps {
 }
 
 export default function Brands({ data }: BrandsProps) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const mm = gsap.matchMedia(sectionRef)
-    mm.add(MOTION_OK, () => {
-      if (!gridRef.current) return
-      gsap.fromTo(
-        gridRef.current.querySelectorAll('.skill-category'),
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
-    })
-
-    return () => mm.revert()
-  }, [])
-
   // Group by category, keeping the order categories first appear in the data
   const categories = data.reduce<{ title: string; items: SkillLogo[] }[]>((groups, item) => {
     const group = groups.find((g) => g.title === item.category)
@@ -48,20 +15,20 @@ export default function Brands({ data }: BrandsProps) {
   }, [])
 
   return (
-    <section className="section brand-section" id="skills" ref={sectionRef}>
+    <section className="section brand-section" id="skills">
       <div className="container">
         <SectionHeading
           index="01"
           miniTitle="Technical Skills"
-          title="Technologies &amp; tools I <span>work with</span>"
+          title="Technologies &amp; tools I work with"
         />
-        <div className="skill-categories" ref={gridRef}>
+        <div className="skill-categories">
           {categories.map((category) => (
             <div className="skill-category" key={category.title}>
               <div className="skill-category-head">
                 <h3>{category.title}</h3>
                 <span className="skill-count" aria-label={`${category.items.length} items`}>
-                  {String(category.items.length).padStart(2, '0')}
+                  {category.items.length}
                 </span>
               </div>
               <ul className="skill-grid">

@@ -40,7 +40,6 @@ export interface SkillLogo extends Brand {
 export interface FunFact {
   title: string
   number: number | string
-  showPlus?: boolean
 }
 
 export interface AboutData {
@@ -155,7 +154,6 @@ export interface Service {
   title: string
   subTitle: string
   icon: string
-  ratings: number
   subject?: string
 }
 

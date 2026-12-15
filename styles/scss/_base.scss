@@ -190,7 +190,8 @@ section[id] {
   }
 }
 
-/* Section heading: "01 — Label ————" over a sentence-case title
+/* Section heading: "01 Label ————" over a sentence-case title. The label is
+   optional: a section whose title already names it shows the number alone.
 ---------------------*/
 .section-heading {
   position: relative;
@@ -226,16 +227,8 @@ section[id] {
     letter-spacing: -0.03em;
     line-height: 1.04;
     text-wrap: balance;
-
-    // the emphasised word: italic serif, the way maps label places
-    span {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-      color: var(--accent-text);
-      padding-right: 0.04em;
-    }
+    // Headings are set in one face. The italic serif is kept for names only
+    // (the hero surname and the footer), the way a map labels a place.
   }
 
   &.text-center {

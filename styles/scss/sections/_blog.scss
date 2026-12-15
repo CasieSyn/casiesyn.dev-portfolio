@@ -569,15 +569,6 @@
       border-left: 2px solid transparent;
     }
 
-    .toc-number {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-3); // was 40% blue: too faint to read against the dark panel
-      min-width: 20px;
-      margin-top: 1px;
-      transition: color 0.2s ease;
-    }
-
     &:hover a {
       color: var(--text-1);
       background: rgba($px-theme, 0.06);
@@ -587,10 +578,6 @@
       color: var(--text-1);
       background: rgba($px-theme, 0.08);
       border-left-color: var(--accent-text);
-    }
-
-    &.active .toc-number {
-      color: var(--accent-text);
     }
   }
 }

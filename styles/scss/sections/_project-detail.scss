@@ -135,11 +135,6 @@
       margin: 0 0 14px;
       color: var(--accent-text);
 
-      // Section number, as on the home page's headings
-      .section-index {
-        color: var(--text-3);
-      }
-
       // the short dimension line used by every section label
       &::after {
         content: '';
@@ -256,14 +251,12 @@
       }
     }
 
+    // Two rows under a ruled label, not a box
     .detail-meta {
-      @include plat;
-      padding: 6px 18px 10px;
-
       h3 {
         @include mono-label(12px);
         margin: 0;
-        padding: 12px 0;
+        padding: 0 0 12px;
         border-bottom: 1px solid var(--line);
         color: var(--text-3);
       }

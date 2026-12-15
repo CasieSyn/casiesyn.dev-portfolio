@@ -4,12 +4,11 @@
 *   Contact
 ---------------------------*/
 .contactus-section {
+  // No box around the section: the form and the aside sit on the page itself
   .contactus-box {
-    @include plat(14px);
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
     gap: clamp(28px, 5vw, 64px);
-    padding: clamp(24px, 4vw, 56px);
 
     @include down-md {
       grid-template-columns: 1fr;
@@ -57,14 +56,6 @@
       font-size: var(--step-4);
       letter-spacing: -0.03em;
       line-height: 1.04;
-
-      span {
-        font-family: var(--font-serif);
-        font-style: italic;
-        font-weight: 400;
-        letter-spacing: -0.01em;
-        color: var(--accent-text);
-      }
     }
 
     .contactus-sub {
