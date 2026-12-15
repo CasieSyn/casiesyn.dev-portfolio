@@ -1,11 +1,9 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { Icon } from '@iconify/react'
-import gsap from 'gsap'
-import { prefersReducedMotion } from '@/lib/motion'
 import type { UnifiedProject, ProjectCategory } from '@/types'
 
 interface ProjectExplorerProps {
@@ -16,7 +14,6 @@ type FilterType = 'all' | ProjectCategory
 
 export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
   const [activeFilter, setActiveFilter] = useState<FilterType>('all')
-  const gridRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
 
   const filteredProjects =
@@ -26,36 +23,6 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
 
   const sideProjectCount = projects.filter((p) => p.category === 'Side Project').length
   const clientWorkCount = projects.filter((p) => p.category === 'Client Work').length
-
-  // First load: the cards rise in one after another. After a filter change the
-  // new set settles quickly, because the visitor is waiting for an answer.
-  // (Before, both cases used the slow version: with 15 cards the last one
-  // took 1.5 s to show, and on first load it was started twice.)
-  const isFirstRun = useRef(true)
-
-  useEffect(() => {
-    const first = isFirstRun.current
-    isFirstRun.current = false
-    if (!gridRef.current || prefersReducedMotion()) return
-
-    const cards = gridRef.current.querySelectorAll('.project-grid-card')
-    const tween = gsap.fromTo(
-      cards,
-      { y: first ? 40 : 12, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: first ? 0.5 : 0.3,
-        stagger: first ? 0.08 : 0.025,
-        ease: 'power3.out',
-        // hand the transform back to the stylesheet, so hover and pressed states work
-        clearProps: 'transform',
-      }
-    )
-    return () => {
-      tween.kill()
-    }
-  }, [activeFilter])
 
   const handleFilterChange = (filter: FilterType) => {
     if (filter === activeFilter) return
@@ -92,7 +59,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
           </button>
         </div>
 
-        <div className="projects-grid" ref={gridRef}>
+        <div className="projects-grid">
           {filteredProjects.map((project, cardIndex) => (
             <div
               key={project.id}

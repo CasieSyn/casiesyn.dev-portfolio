@@ -80,19 +80,19 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
     <section className="home-section" id="home" data-scroll-index={0} ref={sectionRef}>
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-eyebrow hero-rise" style={{ '--i': 0 } as React.CSSProperties}>
+          <p className="hero-eyebrow">
             <span>Sheet 01</span>
             <span>06°N 125°E</span>
             {location && <span>{location}</span>}
           </p>
 
-          <h1 className="hero-name hero-rise" style={{ '--i': 1 } as React.CSSProperties}>
+          <h1 className="hero-name">
             <span className="hero-name-first">{firstName}</span>{' '}
             <span className="hero-name-last">{lastName}</span>
             <span className="sr-only"> &mdash; {heading}</span>
           </h1>
 
-          <p className="hero-role hero-rise" style={{ '--i': 2 } as React.CSSProperties}>
+          <p className="hero-role">
             <span className="hero-role-key" aria-hidden="true">
               Role
             </span>
@@ -101,11 +101,11 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
             <span className="role-text">{heading}</span>
           </p>
 
-          <p className="hero-lede hero-rise" style={{ '--i': 3 } as React.CSSProperties}>
+          <p className="hero-lede">
             {description}
           </p>
 
-          <div className="hero-actions hero-rise" style={{ '--i': 4 } as React.CSSProperties}>
+          <div className="hero-actions">
             {buttons?.map((button, index) => {
               const className = `px-btn ${button.type === 'secondary' ? 'px-btn-secondary' : ''}`
               if (button.isDownload) {
@@ -145,7 +145,7 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
             })}
           </div>
 
-          <div className="hero-social hero-rise" style={{ '--i': 5 } as React.CSSProperties}>
+          <div className="hero-social">
             <SocialBtns socialBtns={socialData} />
           </div>
         </div>
@@ -198,12 +198,9 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
               ))}
             </div>
 
-            {/* Title block, as on the corner of a survey plan */}
+            {/* Title block, as on the corner of a survey plan. The role is not
+                repeated here: it is already stated under the name. */}
             <dl className="title-block">
-              <div>
-                <dt>Role</dt>
-                <dd>{heading}</dd>
-              </div>
               {currentCompany && (
                 <div>
                   <dt>Currently</dt>

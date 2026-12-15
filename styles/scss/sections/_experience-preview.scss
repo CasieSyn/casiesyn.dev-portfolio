@@ -91,9 +91,10 @@
     text-transform: uppercase;
   }
 
+  // Sits beside the role list under the same top rule, not in a box
   .education-preview-card {
-    @include plat;
-    padding: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
 
     h3 {
       margin: 0 0 6px;

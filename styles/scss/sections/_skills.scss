@@ -7,22 +7,14 @@
   .skill-categories {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: clamp(28px, 4vw, 40px) clamp(32px, 5vw, 64px);
 
     @include down-md {
       grid-template-columns: 1fr;
     }
   }
 
-  .skill-category {
-    @include plat;
-    padding: 20px 20px 16px;
-
-    &:hover {
-      @include plat-active(18px);
-    }
-  }
-
+  // Each group is a ruled label over its logos, not a box
   .skill-category-head {
     display: flex;
     align-items: baseline;
@@ -30,7 +22,7 @@
     gap: 12px;
     padding-bottom: 12px;
     margin-bottom: 12px;
-    border-bottom: 1px dashed var(--line);
+    border-bottom: 1px solid var(--line);
 
     h3 {
       @include mono-label(12px);

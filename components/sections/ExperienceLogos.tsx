@@ -2,8 +2,6 @@
 
 import { Fragment, useEffect, useRef } from 'react'
 import Image from 'next/image'
-import gsap from 'gsap'
-import { MOTION_OK } from '@/lib/motion'
 import type { ExperienceLogo, ExperienceLogoGroup, SectionHeading } from '@/types'
 
 interface ExperienceLogosProps {
@@ -82,30 +80,6 @@ export default function ExperienceLogos({
   index,
 }: ExperienceLogosProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const mm = gsap.matchMedia(sectionRef)
-    mm.add(MOTION_OK, () => {
-      gsap.fromTo(
-        contentRef.current,
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
-    })
-
-    return () => mm.revert()
-  }, [])
 
   // Pause marquee animations when off-screen
   useEffect(() => {
@@ -131,9 +105,8 @@ export default function ExperienceLogos({
     const flatLogos = data.groups.flatMap((g) => g.logos)
     return (
       <section ref={sectionRef} className="trusted-by-section py-5">
-        <div ref={contentRef} className="container">
+        <div className="container">
           <div className="trusted-by-card">
-            <span className="trusted-by-glow" aria-hidden />
             <div className="trusted-by-label">
               <span className="trusted-by-eyebrow">{data.sectionHeading.miniTitle}</span>
               {inlineTagline && (
@@ -182,7 +155,7 @@ export default function ExperienceLogos({
 
   return (
     <div className="py-5 experience-logos-section" ref={sectionRef}>
-      <div ref={contentRef}>
+      <div>
         <div className="container">
           <div className="experience-logos-heading section-heading">
             <p className="mini-title">

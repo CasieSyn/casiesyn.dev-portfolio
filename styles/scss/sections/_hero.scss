@@ -31,25 +31,6 @@
   }
 }
 
-// Entrance: plain CSS, so nothing is hidden while JavaScript loads
-@media (prefers-reduced-motion: no-preference) {
-  .hero-rise {
-    animation: hero-rise 0.7s var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 70ms + 80ms);
-  }
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .hero-eyebrow {
   @include mono-label(12px);
   display: flex;

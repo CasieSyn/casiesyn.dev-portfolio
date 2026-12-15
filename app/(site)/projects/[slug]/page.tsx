@@ -10,7 +10,6 @@ import {
   getAllUnifiedProjects,
 } from '@/lib/normalizeProjects'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import Reveal from '@/components/ui/Reveal'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://caseysinoy.dev'
 
@@ -104,13 +103,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   const nextProject = allProjects[(position + 1) % allProjects.length]
 
   // Every project tells its story in the same order. A section with no data
-  // is left out, and the numbers follow what is actually shown.
+  // is left out.
   const sections: { title: string; body: React.ReactNode }[] = []
   sections.push({
     title: 'Overview',
     body: (
       <p className="section-text">
-        {project.description}. {cleanDescription}
+        {/* A side project opens with its tagline. Client work does not: its
+            short line is only "industry, country", which the page already shows. */}
+        {project.category === 'Side Project' ? `${project.description}. ` : ''}
+        {cleanDescription}
       </p>
     ),
   })
@@ -208,14 +210,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         <div className={`detail-content${hasSidebar ? '' : ' detail-content--single'}`}>
           <div className="detail-main">
-            {sections.map((section, idx) => (
-              <Reveal className="detail-section" key={section.title}>
-                <h2 className="section-title">
-                  <span className="section-index" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
-                  {section.title}
-                </h2>
+            {sections.map((section) => (
+              <div className="detail-section" key={section.title}>
+                <h2 className="section-title">{section.title}</h2>
                 {section.body}
-              </Reveal>
+              </div>
             ))}
           </div>
 

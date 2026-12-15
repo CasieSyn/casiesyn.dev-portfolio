@@ -1,11 +1,6 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Icon } from '@iconify/react'
-import gsap from 'gsap'
-import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { PersonalProjectsData } from '@/types'
 
@@ -17,8 +12,6 @@ interface PersonalProjectsPreviewProps {
 
 export default function PersonalProjectsPreview({ data, commitCounts = {} }: PersonalProjectsPreviewProps) {
   const { sectionHeading, allProjects } = data
-  const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
 
   // Same four projects as the data lists. The wide lead card goes to the first
   // one that is featured and still live, so the section never opens on an
@@ -27,41 +20,14 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
   const lead = homeProjects.find((p) => p.featured && p.status === 'Live') ?? homeProjects[0]
   const previewProjects = lead ? [lead, ...homeProjects.filter((p) => p !== lead)] : []
 
-  useEffect(() => {
-    const mm = gsap.matchMedia(sectionRef)
-    mm.add(MOTION_OK, () => {
-      if (gridRef.current) {
-        gsap.fromTo(
-          gridRef.current.querySelectorAll('.preview-project-card'),
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: gridRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none none',
-            },
-          }
-        )
-      }
-    })
-
-    return () => mm.revert()
-  }, [])
-
   return (
     <section
       className="section personal-projects-preview-section"
       id="personal-projects-preview"
-      ref={sectionRef}
     >
       <div className="container">
         <SectionHeading index="02" miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
-        <div className="preview-projects-grid" ref={gridRef}>
+        <div className="preview-projects-grid">
           {previewProjects.map((project, index) => {
             const isLead = index === 0
             const commits = project.githubRepo ? commitCounts[project.githubRepo] : 0
@@ -70,6 +36,7 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
             const statusClass = project.status
               ? ` status-${project.status.toLowerCase().replace(/\s+/g, '-')}`
               : ''
+            const hasMeta = Boolean(project.status || project.featured)
 
             return (
               <Link
@@ -95,16 +62,17 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
                   )}
                 </div>
                 <div className="preview-card-body">
-                  <p className="preview-card-meta">
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    {project.status && (
-                      <span className={`status-badge${statusClass}`}>
-                        <span className="status-dot" aria-hidden="true" />
-                        {project.status}
-                      </span>
-                    )}
-                    {project.featured && <span className="featured-badge">Featured</span>}
-                  </p>
+                  {hasMeta && (
+                    <p className="preview-card-meta">
+                      {project.status && (
+                        <span className={`status-badge${statusClass}`}>
+                          <span className="status-dot" aria-hidden="true" />
+                          {project.status}
+                        </span>
+                      )}
+                      {project.featured && <span className="featured-badge">Featured</span>}
+                    </p>
+                  )}
                   <h3 className="preview-card-title">{project.title}</h3>
                   <p className="preview-card-tagline">{project.tagline}</p>
                   {summary && <p className="preview-card-summary">{summary}</p>}

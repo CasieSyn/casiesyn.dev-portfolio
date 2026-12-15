@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
 import { Icon } from '@iconify/react'
-import { MOTION_OK } from '@/lib/motion'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { Testimonial as TestimonialItem, TestimonialData } from '@/types'
 
@@ -70,49 +68,17 @@ function TestimonialCard({ item, id, expanded, onToggle }: TestimonialCardProps)
 
 export default function Testimonial({ data }: TestimonialProps) {
   const { sectionHeading, allTestimonial } = data
-  const sectionRef = useRef<HTMLElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-
-  useEffect(() => {
-    const mm = gsap.matchMedia(sectionRef)
-    mm.add(MOTION_OK, () => {
-      if (!gridRef.current) return
-      const cards = gridRef.current.querySelectorAll('.testimonial-card')
-      gsap.fromTo(
-        cards,
-        { y: 24, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
-    })
-
-    return () => mm.revert()
-  }, [])
 
   const items = allTestimonial ?? []
 
   return (
-    <section className="section testimonials-section" id="testimonials" ref={sectionRef}>
+    <section className="section testimonials-section" id="testimonials">
       <div className="container">
-        <SectionHeading
-          miniTitle={sectionHeading.miniTitle}
-          title={sectionHeading.title}
-          index="05"
-        />
+        {/* No label beside the number: it would only repeat the title */}
+        <SectionHeading title={sectionHeading.title} index="05" />
         <div
           className={`testimonials-grid count-${items.length}${openIndex !== null ? ' has-expanded' : ''}`}
-          ref={gridRef}
         >
           {items.map((item, index) => (
             <TestimonialCard

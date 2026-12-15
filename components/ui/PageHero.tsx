@@ -1,9 +1,4 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import gsap from 'gsap'
-import { MOTION_OK } from '@/lib/motion'
 
 interface PageHeroProps {
   title: string
@@ -13,52 +8,16 @@ interface PageHeroProps {
 }
 
 export default function PageHero({ title, subtitle, projectCount, breadcrumbs }: PageHeroProps) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const breadcrumbsRef = useRef<HTMLElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const subtitleRef = useRef<HTMLParagraphElement>(null)
-  const countRef = useRef<HTMLDivElement>(null)
-  const lineRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const elements = [
-      breadcrumbsRef.current,
-      titleRef.current,
-      subtitleRef.current,
-      countRef.current,
-      lineRef.current,
-    ].filter(Boolean)
-
-    const mm = gsap.matchMedia(sectionRef)
-    mm.add(MOTION_OK, () => {
-      gsap.set(elements, { y: 24, opacity: 0 })
-
-      elements.forEach((el, i) => {
-        gsap.to(el, {
-          y: 0,
-          opacity: 1,
-          duration: 0.5,
-          ease: 'power3.out',
-          delay: 0.1 + i * 0.08,
-        })
-      })
-    })
-
-    return () => mm.revert()
-  }, [])
-
   return (
-    <section className="page-hero-section" ref={sectionRef}>
+    <section className="page-hero-section">
       <div className="container">
-        {breadcrumbs && <Breadcrumbs items={breadcrumbs} ref={breadcrumbsRef} />}
-        <h1 ref={titleRef}>{title}</h1>
-        {subtitle && <p ref={subtitleRef}>{subtitle}</p>}
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
+        <h1>{title}</h1>
+        {subtitle && <p>{subtitle}</p>}
         {projectCount !== undefined && (
-          <div className="page-hero-count" ref={countRef}>
-            {projectCount} Projects
-          </div>
+          <div className="page-hero-count">{projectCount} Projects</div>
         )}
-        <div className="page-hero-accent-line" ref={lineRef} />
+        <div className="page-hero-accent-line" />
       </div>
     </section>
   )

@@ -48,7 +48,7 @@ export default async function Home() {
       {experience.logos && (
         <ExperienceLogos
           variant="inline"
-          inlineTagline="Teams I've shipped real work for"
+          inlineTagline="Teams I've shipped work for"
           data={{
             sectionHeading: {
               miniTitle: 'Trusted By',

@@ -15,7 +15,8 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
   return (
     <section className="section experience-preview-section" id="experience-preview">
       <div className="container">
-        <SectionHeading index="03" miniTitle="Experience" title={"Where I've <span>worked</span>"} />
+        {/* No label beside the number: "Experience" would repeat the title */}
+        <SectionHeading index="03" title="Where I've worked" />
         <div className="experience-preview-grid">
         <ol className="experience-preview-list">
           {roles.map((role) => {
