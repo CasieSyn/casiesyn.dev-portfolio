@@ -101,17 +101,22 @@ export default function ContactForm({ fallbackEmail }: ContactFormProps) {
     setMounted(true)
   }, [])
 
-  // Service cards dispatch this event to pre-fill the subject.
+  // Service cards dispatch this event to pre-fill the subject. If the thank-you
+  // message is showing, bring the form back, or the new subject stays hidden.
   useEffect(() => {
     const handler = (e: Event) => {
       const subject = (e as CustomEvent<{ subject: string }>).detail.subject
-      if (subject) {
-        setValues((prev) => ({ ...prev, subject }))
+      if (!subject) return
+      setValues((prev) => ({ ...prev, subject }))
+      if (status === 'sent') {
+        setSentTo(null)
+        setBotcheck(false)
+        setStatus('idle')
       }
     }
     window.addEventListener('service-inquiry', handler)
     return () => window.removeEventListener('service-inquiry', handler)
-  }, [])
+  }, [status])
 
   // Move focus to the thank-you heading when it appears, and back to the
   // Name field after "Send another message".
