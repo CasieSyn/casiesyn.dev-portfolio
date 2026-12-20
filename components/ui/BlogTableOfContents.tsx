@@ -42,7 +42,10 @@ export default function BlogTableOfContents({ items }: BlogTableOfContentsProps)
       .map((item) => document.getElementById(item.id))
       .filter(Boolean) as HTMLElement[]
 
-    const scrollY = window.scrollY + 180
+    // A clicked heading stops 190px from the top: its 110px scroll-margin-top
+    // (_blog.scss) plus the 80px offset in AnimationProvider. This line must sit
+    // below that, or the item before the clicked one is highlighted.
+    const scrollY = window.scrollY + 200
 
     let current = ''
     for (const heading of headings) {
