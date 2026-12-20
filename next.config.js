@@ -21,6 +21,8 @@ const nextConfig = {
     return [
       { source: '/work', destination: '/projects', permanent: true },
       { source: '/work/:slug', destination: '/projects/:slug', permanent: true },
+      // An old Create React App template used to be served here as a blank page
+      { source: '/index.html', destination: '/', permanent: true },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.caseysinoy.dev' }],
