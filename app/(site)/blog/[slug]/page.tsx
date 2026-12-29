@@ -160,6 +160,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <blockquote key={idx}>
                       <Icon icon="bi:quote" className="quote-icon" />
                       <p>{section.content}</p>
+                      {section.attribution && <footer>{section.attribution}</footer>}
                     </blockquote>
                   )
                 case 'list':
@@ -192,7 +193,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <aside key={idx} className="blog-recognition">
                       <span className="blog-recognition-eyebrow">
                         <Icon icon="bi:star-fill" />
-                        Featured In
+                        {section.eyebrow || 'Featured In'}
                       </span>
                       {section.outlet && (
                         <h2 className="blog-recognition-outlet">{section.outlet}</h2>
@@ -221,7 +222,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {post.sourceUrl && (
               <div className="blog-detail-source">
                 <Icon icon="bi:link-45deg" />
-                <span>Originally featured on </span>
+                <span>{post.sourcePrefix || 'Originally featured on'} </span>
                 <a
                   href={post.sourceUrl}
                   target="_blank"

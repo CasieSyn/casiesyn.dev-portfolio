@@ -253,7 +253,7 @@ export function PersonalProjectsSchema() {
       '@id': `${baseUrl}/#asfwatchph`,
       name: 'ASFWatchPH',
       description:
-        'Dashboard for monitoring African Swine Fever (ASF) in the Philippines from official DA-BAI figures: zoning by city/municipality and active cases by barangay, with a zoning map, province detail panels, PSA pig and price data, vaccination, history, and official reports.',
+        'Independent website tracking African Swine Fever (ASF) in the Philippines from official DA-BAI reports, in English and Filipino: zones by city/municipality, active cases by barangay, an outbreak replay, a zone map with a timeline, 85 province pages, guidance by zone, and PSA pig and price data.',
       url: 'https://asfwatchph.com/',
       image: `${baseUrl}/images/projects/asfwatchph.png`,
       applicationCategory: 'ReferenceApplication',
@@ -267,7 +267,7 @@ export function PersonalProjectsSchema() {
         '@id': `${baseUrl}/#person`,
       },
       keywords:
-        'African Swine Fever Philippines, ASF zoning map, ASF cases by barangay, DA-BAI ASF data, hog prices Philippines',
+        'African Swine Fever Philippines, ASF zoning map, ASF cases by barangay, DA-BAI ASF data, hog prices Philippines, what to do about ASF, ASF vaccine Philippines',
     },
   ]
 }
