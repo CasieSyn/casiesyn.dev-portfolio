@@ -238,4 +238,161 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    id: 'asfwatch-ph-african-swine-fever-map-philippines',
+    title: 'ASFWatch PH: Turning African Swine Fever Reports into a Map Anyone Can Read',
+    slug: 'asfwatch-ph-african-swine-fever-map-philippines',
+    excerpt:
+      'The Philippines\' African Swine Fever data is public, but it is buried in PDFs. I am a hog raiser and a developer, so I built a site where you can search your town. Here is why I made it, how it works, and what happened after I shared it with the BetterGov.PH Community.',
+    coverImage: '/images/blog/blog_3.png',
+    date: '2026-12-29',
+    readTime: '5 min read',
+    category: 'Civic Tech',
+    tags: ['Civic Tech', 'Agriculture', 'Open Data', 'African Swine Fever', 'Philippines'],
+    sourceUrl: 'https://asfwatchph.com/',
+    sourcePrefix: 'Check your town on',
+    sourceLabel: 'asfwatchph.com',
+    content: [
+      {
+        type: 'paragraph',
+        content:
+          'I am a hog raiser from Alabel, Sarangani, and also a developer. This December, African Swine Fever (ASF) reached Tupi, South Cotabato, not far from us. When that happens, every hog raiser nearby has the same question: what zone is my town in now? The zone affects where you can move or sell your pigs.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The answer is public, but to find it you have to look through a PDF that lists 1,634 cities and municipalities. So I built ASFWatch PH, a free and independent website where you type your town and see its zone. It uses the official reports of the Department of Agriculture\'s Bureau of Animal Industry (DA-BAI), but it is not a government website.',
+      },
+      {
+        type: 'recognition',
+        eyebrow: 'My original post',
+        outlet: 'BetterGov.PH Community',
+        outletUrl: 'https://www.facebook.com/share/p/1A53GspfTP/',
+        ctaLabel: 'Join the discussion on Facebook',
+        content: 'The Philippines\' ASF data is public, but it\'s buried in PDFs. I made it searchable.',
+      },
+      {
+        type: 'heading',
+        content: 'The Problem: Public, but Hard to Use',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'DA-BAI publishes two kinds of ASF reports, each about every two weeks. One gives the zone of every city and municipality. The other covers active cases, counted by barangay. To follow one town over time, you would have to open each PDF, find the right row, and compare it with the last one.',
+      },
+      {
+        type: 'heading',
+        content: 'What You Can Do on ASFWatch PH',
+      },
+      {
+        type: 'list',
+        content: 'The site is in English and Filipino, and you do not need an account:',
+        items: [
+          'Search your province, city or town and see its zone: infected, buffer, surveillance, protected or free.',
+          'See which towns have active cases, and move a timeline to view the zones on past report dates.',
+          'Read what to do in each zone, with the Department of Agriculture circular behind each line.',
+          'Prepare a report about sick or dying pigs, then send it yourself to the right office. The site does not save or receive it.',
+          'Check pig numbers and pork prices from the Philippine Statistics Authority (PSA).',
+          'Follow changes in your province through a feed, or download the data as CSV files.',
+          'Install it on your phone and keep using it offline after the first visit.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        content:
+          'You can check everything yourself. Zones and cases link to the DA-BAI reports they came from, with copies of the original PDFs. What the site adds is free to reuse under CC BY 4.0. DA-BAI and PSA data keep their own terms, which are listed on the site.',
+      },
+      {
+        type: 'heading',
+        content: 'The Hard Part Was the PDFs',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The map is what people see, but much of the work is in reading the reports correctly. A PDF table is not really a table. It is pieces of text placed on a page, and my code has to work out which town belongs to which zone.',
+      },
+      {
+        type: 'list',
+        content: 'Some of the problems I ran into:',
+        items: [
+          'Some reports are scanned images with no text to read, so the parser refuses them instead of guessing.',
+          'Long lists of towns wrap over several lines, and one report wrapped the province name too, which made one row look like two.',
+          'Place names have typos or different spellings, so each one is matched to an official place code.',
+          'Sometimes two reports disagree. The site points that out instead of quietly choosing one.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        content:
+          'A wrong zone could lead someone to a bad decision, so I do not let the site update itself. A job checks for new reports every day, rebuilds the data, and runs the tests. Then it stops and waits for a person to compare the figures with the PDF. Nothing is published before that review.',
+      },
+      {
+        type: 'heading',
+        content: 'The Tech Behind It',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The site is built with Astro, React and TypeScript. Most pages are plain HTML made ahead of time, so there is little for a phone to load. Zod checks the data before every build, and a serious error stops the build. GitHub Actions runs the daily check, and the site is hosted on Vercel.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'The home page replays the outbreak since January 2025, with one dot for every town and city. I first used a map library, then replaced it with my own drawing code on an HTML canvas. The first version could freeze a slow phone while it loaded, so the map is now drawn in small steps that leave room for taps and scrolling.',
+      },
+      {
+        type: 'heading',
+        content: 'The Response',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'I started the project on September 28, 2026. Three months later, on December 28, I shared it in the BetterGov.PH Community group on Facebook. The post got more than 250 reactions within two days, along with thank-yous and ideas for making the map better. Thank you to everyone who reacted, shared it or sent an idea.',
+      },
+      {
+        // Quoted with her permission, full name included (December 29, 2026)
+        type: 'quote',
+        content:
+          'Easier to see the general and more specific ASF status of the provinces and municipalities!',
+        attribution: 'Diosamia Mallari Sevilla, BetterGov.PH Community',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Two civic tech teams also featured it that same week. BetterGov.PH introduced it on its own page as a tool for hog raisers and local communities. CivicTech Journal published an explainer about the zones, the guides, the report builder and the open data.',
+      },
+      {
+        type: 'recognition',
+        outlet: 'BetterGov.PH',
+        outletUrl: 'https://www.facebook.com/share/p/1A9fbumpFq/',
+        ctaLabel: 'Read the BetterGov.PH feature',
+        content: 'turn public data into practical tools that address real-world problems',
+      },
+      {
+        type: 'recognition',
+        outlet: 'CivicTech Journal',
+        outletUrl: 'https://civictech.ph/article/asfwatch-ph-african-swine-fever-zoning-map-explainer',
+        ctaLabel: 'Read the CivicTech Journal article',
+        content: '',
+      },
+      {
+        type: 'heading',
+        content: 'Before You Rely on It',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'ASFWatch PH can only be as current as the latest DA-BAI report, and each page shows the date of its figures. Before you move or sell pigs, confirm the rules with your city, municipal or provincial veterinary office. If your pigs look sick, report it to them right away.',
+      },
+      {
+        type: 'heading',
+        content: 'Tell Me What Is Missing',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'I am still asking the question I ended my post with: what other data should ASFWatch PH include, and how could it be more useful to LGUs and hog raisers? If you have an idea, send me a message. And if you know someone who raises pigs, please share the site with them.',
+      },
+    ],
+  },
 ]

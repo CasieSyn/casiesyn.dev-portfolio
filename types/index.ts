@@ -280,6 +280,8 @@ export interface BlogPost {
   tags: string[]
   content: BlogSection[]
   sourceUrl?: string
+  // Words before the source link; "Originally featured on" when left out
+  sourcePrefix?: string
   sourceLabel?: string
 }
 
@@ -288,6 +290,10 @@ export interface BlogSection {
   content: string
   items?: string[]
   alt?: string
+  // Who said a quote. Name a person only with their permission.
+  attribution?: string
+  // Small label on a recognition card; "Featured In" when left out
+  eyebrow?: string
   outlet?: string
   outletUrl?: string
   outletDate?: string

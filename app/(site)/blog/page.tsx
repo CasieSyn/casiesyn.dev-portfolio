@@ -27,6 +27,10 @@ function formatDate(dateStr: string) {
 }
 
 export default function BlogPage() {
+  // Newest first. Dates are YYYY-MM-DD, so comparing them as text sorts them
+  // by time. The copy ([...]) keeps the shared list in its own order.
+  const posts = [...blogPosts].sort((a, b) => b.date.localeCompare(a.date))
+
   return (
     <>
       <PageHero
@@ -37,7 +41,7 @@ export default function BlogPage() {
       <section className="blog-section">
         <div className="container">
           <div className="blog-grid">
-            {blogPosts.map((post, index) => (
+            {posts.map((post, index) => (
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
