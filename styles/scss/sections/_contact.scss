@@ -38,19 +38,6 @@
   .contactus-title {
     margin-bottom: 32px;
 
-    .mini-title {
-      @include mono-label(12px);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 18px;
-      color: var(--text-3);
-
-      .mini-index {
-        color: var(--accent-text);
-      }
-    }
-
     h2 {
       margin: 0 0 16px;
       font-size: var(--step-4);
@@ -259,16 +246,10 @@
     .contact-success {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 48px 32px;
-      border-radius: var(--radius);
-      border: 1px solid rgba(var(--px-theme-rgb), 0.25);
-      background: rgba(var(--px-theme-rgb), 0.06);
-
-      @include down-sm {
-        padding: 36px 20px;
-      }
+      align-items: flex-start;
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
 
       .contact-success-icon {
         width: 48px;

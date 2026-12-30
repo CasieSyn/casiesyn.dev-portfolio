@@ -151,31 +151,6 @@
       padding: 5px 8px;
       border-radius: var(--radius);
       color: var(--text-1);
-
-      .status-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #4ade80;
-        animation: pulse 2s ease-in-out infinite;
-      }
-
-      // Only Live pulses; other statuses get a still, coloured dot
-      &.status-staging .status-dot {
-        background: #f59e0b;
-        animation: none;
-      }
-
-      &.status-mockup .status-dot {
-        background: #3b82f6;
-        animation: none;
-      }
-
-      &.status-taken-over .status-dot,
-      &.status-offline .status-dot {
-        background: #9ca3af;
-        animation: none;
-      }
     }
   }
 
@@ -224,17 +199,9 @@
     border-top: 1px dashed var(--line);
 
     .view-details-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       color: var(--accent-text);
       font-size: 14px;
       font-weight: 600;
-      transition: gap 0.2s ease;
-
-      svg {
-        font-size: 14px;
-      }
     }
 
     .quick-action-link {
@@ -251,12 +218,6 @@
       &:hover {
         color: var(--px-theme);
       }
-    }
-  }
-
-  @media (hover: hover) {
-    &:hover .view-details-link {
-      gap: 10px;
     }
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bricolage_Grotesque, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import AnimationProvider from '@/components/providers/AnimationProvider'
@@ -13,15 +13,6 @@ const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   axes: ['opsz'],
   variable: '--font-bricolage',
-  display: 'swap',
-})
-
-// Accent: only the italic, used for the emphasised word in headings
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: 'italic',
-  variable: '--font-instrument-serif',
   display: 'swap',
 })
 
@@ -149,7 +140,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd />
       </head>

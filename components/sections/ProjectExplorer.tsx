@@ -121,9 +121,7 @@ export default function ProjectExplorer({ projects }: ProjectExplorerProps) {
                 </div>
 
                 <div className="project-card-footer">
-                  <span className="view-details-link">
-                    View Details <Icon icon="bi:arrow-right" />
-                  </span>
+                  <span className="view-details-link">View Details</span>
                   {project.liveUrl && project.status !== 'Offline' && (
                     <a
                       href={project.liveUrl}

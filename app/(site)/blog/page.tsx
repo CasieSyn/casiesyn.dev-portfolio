@@ -81,9 +81,7 @@ export default function BlogPage() {
                       <span key={tag} className="blog-tag">{tag}</span>
                     ))}
                   </div>
-                  <span className="blog-read-more">
-                    Read Article <Icon icon="bi:arrow-right" />
-                  </span>
+                  <span className="blog-read-more">Read Article</span>
                 </div>
               </Link>
             ))}

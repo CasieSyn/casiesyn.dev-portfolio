@@ -29,10 +29,10 @@ export default function ExperiencePage() {
         subtitle="My professional journey and academic background."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Experience' }]}
       />
-      <Experience data={experience} index="01" />
-      {experience.logos && <ExperienceLogos data={experience.logos} index="02" />}
-      <GithubActivity username="CasieSyn" index="03" />
-      <Education data={education} index="04" />
+      <Experience data={experience} />
+      {experience.logos && <ExperienceLogos data={experience.logos} />}
+      <GithubActivity username="CasieSyn" />
+      <Education data={education} />
     </>
   )
 }

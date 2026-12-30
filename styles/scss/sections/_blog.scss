@@ -33,7 +33,6 @@
     }
 
     .blog-read-more {
-      gap: 10px;
       color: var(--accent-text);
     }
   }
@@ -136,18 +135,11 @@
   }
 
   .blog-read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
     font-size: 14px;
     font-weight: 600;
     color: var(--text-2);
-    transition: gap 0.3s ease, color 0.3s ease;
+    transition: color 0.3s ease;
     margin-top: auto;
-
-    svg {
-      font-size: 14px;
-    }
   }
 }
 
@@ -175,13 +167,6 @@
 
   .blog-detail-header {
     margin-bottom: 48px;
-
-    .blog-detail-category {
-      @include mono-label(11px);
-      display: inline-block;
-      margin-bottom: 16px;
-      color: var(--accent-text);
-    }
 
     h1 {
       max-width: 22ch;
@@ -257,28 +242,24 @@
     }
 
     blockquote {
-      position: relative;
+      // Larger type and space set a quote apart; no box or side rule
       margin: 40px 0;
-      padding: 32px 32px 32px 40px;
-      max-width: 68ch;
-      background: var(--surface-1);
-      border-left: 2px solid var(--accent);
-
-      .quote-icon {
-        position: absolute;
-        top: 16px;
-        left: 12px;
-        font-size: 20px;
-        color: var(--accent-text);
-        opacity: 0.6;
-      }
+      max-width: 52ch;
 
       p {
-        font-size: 18px;
-        font-style: italic;
+        font-size: var(--step-2);
+        font-weight: 500;
         color: var(--text-1);
-        line-height: 1.7;
+        line-height: 1.4;
         margin: 0;
+
+        &::before {
+          content: '\201C';
+        }
+
+        &::after {
+          content: '\201D';
+        }
       }
 
       footer {
@@ -341,11 +322,7 @@
     align-items: center;
     gap: 6px;
     margin-top: 48px;
-    padding: 16px 20px;
-    background: rgba($px-theme, 0.06);
-    border-radius: var(--radius);
-    border: 1px solid rgba($px-theme, 0.12);
-    font-size: 14px;
+    font-size: 15px;
     color: var(--text-2);
 
     svg {
@@ -367,45 +344,15 @@
 
   // Press / recognition callout (e.g. BetterGov.PH feature)
   .blog-recognition {
-    position: relative;
-    display: block;
     margin: 32px 0 40px;
-    padding: 28px 28px 24px;
-    background:
-      linear-gradient(
-        135deg,
-        rgba($px-theme, 0.12) 0%,
-        rgba($px-theme, 0.04) 60%,
-        rgba($px-theme, 0.08) 100%
-      );
-    border: 1px solid rgba($px-theme, 0.22);
-    border-radius: var(--radius);
-    overflow: hidden;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, $px-theme 0%, rgba($px-theme, 0.4) 100%);
-    }
-
-    .blog-recognition-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: var(--accent-text);
-      margin-bottom: 10px;
-
-      svg {
-        font-size: 13px;
-      }
+    // Two in a row share one line
+    + .blog-recognition {
+      margin-top: -40px;
+      border-top: 0;
     }
 
     .blog-recognition-outlet {
@@ -420,7 +367,6 @@
 
     .blog-recognition-quote {
       font-size: 16px;
-      font-style: italic;
       line-height: 1.7;
       color: rgba($px-white, 0.88);
       margin: 0 0 18px;
@@ -434,30 +380,19 @@
       font-weight: 600;
       color: var(--accent-text);
       text-decoration: none;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: rgba($px-theme, 0.1);
-      border: 1px solid rgba($px-theme, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 
       svg {
         font-size: 14px;
-        transition: transform 0.2s ease;
       }
 
       &:hover {
-        background: rgba($px-theme, 0.18);
-        border-color: rgba($px-theme, 0.5);
-        transform: translateY(-1px);
-
-        svg {
-          transform: translate(2px, -2px);
-        }
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
     }
 
     @media (max-width: $px-media-md) {
-      padding: 22px 20px 20px;
+      padding: 20px 0;
       margin: 24px 0 32px;
 
       .blog-recognition-outlet {
@@ -517,10 +452,8 @@
   }
 
   .blog-toc-inner {
-    padding: 24px;
-    background: rgba($px-theme, 0.04);
-    border: 1px solid rgba($px-theme, 0.12);
-    border-radius: var(--radius);
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
   }
 
   .blog-toc-title {
@@ -773,14 +706,6 @@
 
     .related-card-body {
       padding: 18px 20px;
-    }
-
-    .related-card-category {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-text);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
 
     h4 {

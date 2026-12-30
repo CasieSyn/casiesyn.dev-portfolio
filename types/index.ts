@@ -44,7 +44,6 @@ export interface FunFact {
 
 export interface AboutData {
   imgSrc: string
-  miniTitle: string
   title: string
   description: string
   philosophy?: string
@@ -198,7 +197,6 @@ export interface ExperienceData {
 
 // Education Types
 export interface Education {
-  icon?: string
   degree: string
   school: string
   location?: string
@@ -247,7 +245,6 @@ export interface ContactData {
 
 // Common Types
 export interface SectionHeading {
-  miniTitle: string
   title: string
 }
 
@@ -292,8 +289,8 @@ export interface BlogSection {
   alt?: string
   // Who said a quote. Name a person only with their permission.
   attribution?: string
-  // Small label on a recognition card; "Featured In" when left out
-  eyebrow?: string
+  // Words before the outlet name on a recognition card; "Featured in" when left out
+  outletPrefix?: string
   outlet?: string
   outletUrl?: string
   outletDate?: string

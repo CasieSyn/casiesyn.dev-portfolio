@@ -10,10 +10,6 @@
     .section-heading {
       margin-bottom: 16px;
     }
-
-
-
-
   }
 
   .github-activity-caption {
@@ -38,10 +34,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 36px 32px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: rgba(0, 0, 0, 0.25);
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     overflow-x: auto;
 
     // Override react-github-calendar text colors
@@ -80,7 +75,8 @@
 
   @media (max-width: 767px) {
     .github-activity-card {
-      padding: 24px 16px;
+      padding: 24px 0;
+      justify-content: flex-start;
     }
 
     .github-activity-heading h3 {

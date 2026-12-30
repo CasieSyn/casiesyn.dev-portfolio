@@ -11,8 +11,6 @@ import type { ExperienceData } from '@/types'
 
 interface ExperienceProps {
   data: ExperienceData
-  // Two-digit section number for the heading, e.g. "01"
-  index?: string
 }
 
 // A role with more points than this starts folded to its first few
@@ -31,7 +29,7 @@ function toBullets(description: string): string[] {
     .map((part) => part.replace(/^([A-Z][^:<]{1,40}:)(\s)/, '<strong>$1</strong>$2'))
 }
 
-export default function Experience({ data, index }: ExperienceProps) {
+export default function Experience({ data }: ExperienceProps) {
   const { sectionHeading, allExperience } = data
   const sectionRef = useRef<HTMLElement>(null)
   const timelineRef = useRef<HTMLDivElement>(null)
@@ -102,11 +100,7 @@ export default function Experience({ data, index }: ExperienceProps) {
   return (
     <section className="section" id="experience" ref={sectionRef}>
       <div className="container">
-        <SectionHeading
-          index={index}
-          miniTitle={sectionHeading.miniTitle}
-          title={sectionHeading.title}
-        />
+        <SectionHeading title={sectionHeading.title} />
         <div className="experience-timeline" ref={timelineRef}>
           <span className="timeline-progress" aria-hidden="true" />
           {allExperience?.map((item, roleIndex) => {
@@ -118,9 +112,7 @@ export default function Experience({ data, index }: ExperienceProps) {
 
             return (
             <div className="timeline-item" key={roleIndex}>
-              <div className="timeline-icon" aria-hidden="true">
-                <Icon icon="bi:briefcase" />
-              </div>
+              <div className="timeline-icon" aria-hidden="true" />
               <div className="timeline-card">
                 <div className="timeline-card-header">
                   <div className="timeline-card-title">

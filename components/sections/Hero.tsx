@@ -80,12 +80,6 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
     <section className="home-section" id="home" data-scroll-index={0} ref={sectionRef}>
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-eyebrow">
-            <span>Sheet 01</span>
-            <span>06°N 125°E</span>
-            {location && <span>{location}</span>}
-          </p>
-
           <h1 className="hero-name">
             <span className="hero-name-first">{firstName}</span>{' '}
             <span className="hero-name-last">{lastName}</span>
@@ -122,9 +116,6 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
                 return (
                   <Link key={index} href={button.url} className={className} data-cursor-text="View">
                     <span>{button.text}</span>
-                    <i>
-                      <Icon icon="bi:arrow-right" aria-hidden="true" />
-                    </i>
                   </Link>
                 )
               }
@@ -137,9 +128,6 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
                   data-cursor-text="View"
                 >
                   <span>{button.text}</span>
-                  <i>
-                    <Icon icon="bi:arrow-right" aria-hidden="true" />
-                  </i>
                 </button>
               )
             })}
@@ -213,6 +201,10 @@ export default function Hero({ data, socialData, currentCompany }: HeroProps) {
                   <dd>{location}</dd>
                 </div>
               )}
+              <div>
+                <dt>Position</dt>
+                <dd>06°N 125°E</dd>
+              </div>
               {statusBadge && (
                 <div>
                   <dt>Status</dt>

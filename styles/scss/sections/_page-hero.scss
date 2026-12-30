@@ -101,12 +101,6 @@
   margin: 0 auto;
   padding: clamp(20px, 4vw, 32px);
 
-  .not-found-label {
-    @include mono-label(12px);
-    margin: 0;
-    color: var(--accent-text);
-  }
-
   h1 {
     margin: 0;
     font-size: var(--step-5);

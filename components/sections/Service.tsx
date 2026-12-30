@@ -23,7 +23,7 @@ export default function Service({ data }: ServiceProps) {
   return (
     <section className="section services-section" id="services">
       <div className="container">
-        <SectionHeading index="06" miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
+        <SectionHeading title={sectionHeading.title} />
         <ul className="services-list">
           {allService?.map((item, index) => (
             <li key={index}>
@@ -38,10 +38,7 @@ export default function Service({ data }: ServiceProps) {
                 </span>
                 <span className="service-title">{item.title}</span>
                 <span className="service-desc">{item.subTitle}</span>
-                <span className="service-arrow">
-                  <span className="sr-only">Ask about {item.title}</span>
-                  <Icon icon="bi:arrow-right" aria-hidden="true" />
-                </span>
+                <span className="service-ask">Ask about this</span>
               </button>
             </li>
           ))}

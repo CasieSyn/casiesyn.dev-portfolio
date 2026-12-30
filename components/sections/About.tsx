@@ -1,6 +1,5 @@
 'use client'
 
-import { Icon } from '@iconify/react'
 import Image from 'next/image'
 import SectionHeading from '@/components/ui/SectionHeading'
 import LotFrame from '@/components/ui/LotFrame'
@@ -12,7 +11,7 @@ interface AboutProps {
 }
 
 export default function About({ data, techCount }: AboutProps) {
-  const { imgSrc, miniTitle, title, description, philosophy, funfacts, btnText, btnUrl } = data
+  const { imgSrc, title, description, philosophy, funfacts, btnText, btnUrl } = data
 
   // "Technologies Used" follows the number of logos in the skills section
   const stats = funfacts.map((item) =>
@@ -51,7 +50,7 @@ export default function About({ data, techCount }: AboutProps) {
           </div>
           <div className="about-content-col">
             <div className="about-text">
-              <SectionHeading index="04" miniTitle={miniTitle} title={title} />
+              <SectionHeading title={title} />
               {/* A blank line in the data starts a new paragraph, so the text
                   reads as short chunks and not as one block. */}
               {description.split(/\n{2,}/).map((paragraph, idx) => (
@@ -70,9 +69,6 @@ export default function About({ data, techCount }: AboutProps) {
                   data-cursor-text="View"
                 >
                   <span>{btnText}</span>
-                  <i>
-                    <Icon icon="bi:arrow-right" aria-hidden="true" />
-                  </i>
                 </button>
               </div>
             </div>

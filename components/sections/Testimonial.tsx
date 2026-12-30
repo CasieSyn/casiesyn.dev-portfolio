@@ -38,13 +38,12 @@ function TestimonialCard({ item, id, expanded, onToggle }: TestimonialCardProps)
 
   return (
     <figure className="testimonial-card">
-      <div className="testimonial-quote-icon" aria-hidden="true">&ldquo;</div>
       <blockquote
         id={id}
         ref={textRef}
         className={`t-text${expanded ? '' : ' is-clamped'}${showToggle ? ' has-toggle' : ''}`}
       >
-        {item.reviewText}
+        &ldquo;{item.reviewText}&rdquo;
       </blockquote>
       {showToggle && (
         <button
@@ -75,8 +74,7 @@ export default function Testimonial({ data }: TestimonialProps) {
   return (
     <section className="section testimonials-section" id="testimonials">
       <div className="container">
-        {/* No label beside the number: it would only repeat the title */}
-        <SectionHeading title={sectionHeading.title} index="05" />
+        <SectionHeading title={sectionHeading.title} />
         <div
           className={`testimonials-grid count-${items.length}${openIndex !== null ? ' has-expanded' : ''}`}
         >

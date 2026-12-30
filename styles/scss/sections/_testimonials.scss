@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
-  gap: 16px;
+  gap: 40px clamp(32px, 5vw, 64px);
 
   // Single testimonial: keep the line length readable
   &.count-1 {
@@ -26,21 +26,11 @@
 }
 
 .testimonial-card {
-  @include plat;
   margin: 0; // <figure> comes with a default bottom margin
   display: flex;
   flex-direction: column;
-  padding: clamp(24px, 3vw, 40px);
-
-  .testimonial-quote-icon {
-    height: 40px;
-    margin-bottom: 12px;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 84px;
-    line-height: 1;
-    color: var(--accent-text);
-  }
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 
   .t-text {
     flex: 1;
@@ -104,8 +94,6 @@
 
   .t-person {
     margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px dashed var(--line);
 
     .t-name {
       margin: 0 0 4px;

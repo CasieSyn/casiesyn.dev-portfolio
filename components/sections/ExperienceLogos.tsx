@@ -11,9 +11,6 @@ interface ExperienceLogosProps {
   }
   hideGroupTitles?: boolean
   variant?: 'default' | 'inline'
-  inlineTagline?: string
-  // Two-digit section number for the heading, e.g. "02"
-  index?: string
 }
 
 // Width and height props for a logo shown at a fixed height. They follow the
@@ -76,8 +73,6 @@ export default function ExperienceLogos({
   data,
   hideGroupTitles,
   variant = 'default',
-  inlineTagline,
-  index,
 }: ExperienceLogosProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
 
@@ -107,12 +102,7 @@ export default function ExperienceLogos({
       <section ref={sectionRef} className="trusted-by-section py-5">
         <div className="container">
           <div className="trusted-by-card">
-            <div className="trusted-by-label">
-              <span className="trusted-by-eyebrow">{data.sectionHeading.miniTitle}</span>
-              {inlineTagline && (
-                <span className="trusted-by-tagline">{inlineTagline}</span>
-              )}
-            </div>
+            <h2 className="trusted-by-title">{data.sectionHeading.title}</h2>
             <div className="trusted-by-rule" aria-hidden />
             <div className="trusted-by-logos">
               {flatLogos.map((logo, idx) => (
@@ -158,10 +148,6 @@ export default function ExperienceLogos({
       <div>
         <div className="container">
           <div className="experience-logos-heading section-heading">
-            <p className="mini-title">
-              {index && <span className="mini-index">{index}</span>}
-              <span>{data.sectionHeading.miniTitle}</span>
-            </p>
             <h2 dangerouslySetInnerHTML={{ __html: data.sectionHeading.title }} />
           </div>
         </div>

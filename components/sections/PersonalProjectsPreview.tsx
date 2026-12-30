@@ -26,7 +26,7 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
       id="personal-projects-preview"
     >
       <div className="container">
-        <SectionHeading index="02" miniTitle={sectionHeading.miniTitle} title={sectionHeading.title} />
+        <SectionHeading title={sectionHeading.title} />
         <div className="preview-projects-grid">
           {previewProjects.map((project, index) => {
             const isLead = index === 0
@@ -84,9 +84,7 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
                     ))}
                   </div>
                   <div className="preview-card-foot">
-                    <span className="preview-card-link">
-                      View details <Icon icon="bi:arrow-right" aria-hidden="true" />
-                    </span>
+                    <span className="preview-card-link">View details</span>
                     {commits > 0 && (
                       <span className="preview-card-commits">
                         <Icon icon="bi:git" aria-hidden="true" />
@@ -102,9 +100,6 @@ export default function PersonalProjectsPreview({ data, commitCounts = {} }: Per
         <div className="preview-view-all">
           <Link href="/projects" className="px-btn px-btn-secondary">
             <span>View all projects</span>
-            <i>
-              <Icon icon="bi:arrow-right" aria-hidden="true" />
-            </i>
           </Link>
         </div>
       </div>

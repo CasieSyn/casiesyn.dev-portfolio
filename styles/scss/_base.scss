@@ -8,7 +8,7 @@
 }
 
 html {
-  // The ink colour sits on <html> so the fixed texture layers on <body> can
+  // The ink colour sits on <html> so the fixed contour layer on <body> can
   // sit between it and the page content.
   background: var(--bg-0);
 }
@@ -32,31 +32,14 @@ body {
   background: transparent;
 }
 
-// Depth layer 1: ambient light over the ink
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(60vw 55vh at 10% -8%, rgba(var(--accent-rgb), 0.22), transparent 70%),
-    radial-gradient(45vw 50vh at 104% 38%, rgba(var(--accent-rgb), 0.09), transparent 70%),
-    linear-gradient(180deg, var(--bg-1), var(--bg-0) 55%);
-}
-
-// Depth layer 2: contour lines and fine grain
+// Contour lines over flat ink: the only texture on the site
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .11 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    url('/images/texture/contours.svg');
-  background-size: 180px 180px, cover;
-  background-position: 0 0, center;
+  background: url('/images/texture/contours.svg') center / cover;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -175,49 +158,31 @@ section[id] {
   position: relative;
 }
 
-// Accent word. Kept under its old class name; no longer a gradient.
-.gradient-text {
-  color: var(--text-1);
+// Status marks, read like a map legend: filled = live or open, outlined = not
+// launched (staging, mockup), crossed = offline or taken over by another team.
+.status-dot {
+  @include pin(8px);
+
+  .status-staging &,
+  .status-mockup & {
+    border: 1.5px solid var(--warn);
+    background: transparent;
+  }
+
+  .status-offline &,
+  .status-taken-over & {
+    border-radius: 0;
+    background:
+      linear-gradient(45deg, transparent 42%, var(--idle) 42% 58%, transparent 58%),
+      linear-gradient(-45deg, transparent 42%, var(--idle) 42% 58%, transparent 58%);
+  }
 }
 
-// Shared status-dot pulse
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-
-/* Section heading: "01 Label ————" over a sentence-case title. The label is
-   optional: a section whose title already names it shows the number alone.
+/* Section heading
 ---------------------*/
 .section-heading {
   position: relative;
   margin-bottom: clamp(32px, 5vw, 56px);
-
-  .mini-title {
-    @include mono-label(12px);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 18px;
-    color: var(--text-3);
-
-    .mini-index {
-      color: var(--accent-text);
-    }
-
-    // hairline that runs out to the right, like a dimension line
-    &::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      max-width: 220px;
-      background: linear-gradient(90deg, var(--line-strong), transparent);
-    }
-  }
 
   h2 {
     margin: 0;
@@ -227,27 +192,6 @@ section[id] {
     letter-spacing: -0.03em;
     line-height: 1.04;
     text-wrap: balance;
-    // Headings are set in one face. The italic serif is kept for names only
-    // (the hero surname and the footer), the way a map labels a place.
-  }
-
-  &.text-center {
-    .mini-title {
-      justify-content: center;
-
-      &::before {
-        content: '';
-        flex: 1;
-        height: 1px;
-        max-width: 220px;
-        background: linear-gradient(270deg, var(--line-strong), transparent);
-      }
-    }
-
-    h2 {
-      margin-left: auto;
-      margin-right: auto;
-    }
   }
 }
 
