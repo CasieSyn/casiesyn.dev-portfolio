@@ -52,12 +52,6 @@
       border-radius: var(--radius);
       color: var(--text-1);
       white-space: nowrap;
-
-      &::before {
-        @include pin(6px);
-        content: '';
-        --pin: var(--accent-text);
-      }
     }
   }
 
@@ -125,24 +119,12 @@
   }
 
   .detail-section {
-    margin-bottom: 28px;
+    margin-bottom: 40px;
 
     .section-title {
-      @include mono-label(12px);
-      display: flex;
-      align-items: center;
-      gap: 12px;
       margin: 0 0 14px;
-      color: var(--accent-text);
-
-      // the short dimension line used by every section label
-      &::after {
-        content: '';
-        flex: 1;
-        max-width: 160px;
-        height: 1px;
-        background: linear-gradient(90deg, var(--line-strong), transparent);
-      }
+      font-size: var(--step-2);
+      letter-spacing: -0.02em;
     }
 
     .section-text {
@@ -336,12 +318,6 @@
     }
   }
 
-  .detail-next-label {
-    @include mono-label(11px);
-    grid-column: 1;
-    color: var(--accent-text);
-  }
-
   .detail-next-title {
     grid-column: 1;
     font-family: var(--font-display);
@@ -359,7 +335,7 @@
 
   .detail-next-arrow {
     grid-column: 2;
-    grid-row: 1 / span 3;
+    grid-row: 1 / span 2;
     align-self: center;
     font-size: 22px;
     color: var(--text-3);

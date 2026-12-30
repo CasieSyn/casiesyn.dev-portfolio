@@ -41,7 +41,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'One of the most rewarding parts of my career so far has been collaborating with fellow STI graduates on real-world projects. It\'s been a great experience. Even though we\'re from different courses, we already know how to work together. We use the same teamwork and values we learned at STI to help each other out. It\'s rewarding to learn as a team and see our work really help our clients.',
+          'One of the most rewarding parts of my career so far has been collaborating with fellow STI graduates on client projects. It\'s been a great experience. Even though we\'re from different courses, we already know how to work together. We use the same teamwork and values we learned at STI to help each other out. It\'s rewarding to learn as a team and see our work really help our clients.',
       },
       {
         type: 'paragraph',
@@ -71,7 +71,7 @@ export const blogPosts: BlogPost[] = [
         content: 'Lessons from being a woman developer in the industry:',
         items: [
           'Your perspective is a strength, not a limitation — different viewpoints build better technology.',
-          'Focus on building tools that solve real problems. That\'s what earns respect.',
+          'Build tools that solve problems people actually have. That\'s what earns respect.',
           'Never stop learning. The tech stack evolves, and so should you.',
           'The teamwork and values you build in school carry directly into the industry.',
           'We need more women\'s voices to create better technology for everyone.',
@@ -103,23 +103,24 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Being featured by STI College reminded me that visibility matters. If a young woman in a CS program sees my story and thinks "maybe I can do that too" — then everything is worth it. The tech industry grows stronger when more women step forward with confidence. Don\'t wait for an invitation. Write your own story in code.',
+          'Being featured by STI College reminded me that visibility matters. If a young woman in a CS program sees my story and thinks "maybe I can do that too" — then everything is worth it. The tech industry grows stronger when more women step forward with confidence. You don\'t need an invitation to start writing your own story in code.',
       },
     ],
   },
   {
     id: 'lotatlasph-building-philippines-first-map-first-land-marketplace',
-    title: "LotAtlasPH: Building the Philippines' First Map-First Land Marketplace",
+    title: "LotAtlasPH: Building a Map-First Land Marketplace for the Philippines",
     slug: 'lotatlasph-building-philippines-first-map-first-land-marketplace',
     excerpt:
-      'Bumili ng lupa nang may tiwala — buy land with confidence. LotAtlasPH is a map-first marketplace in the Philippines built exclusively for land, with boundary visualization, price intelligence, flood awareness, and OFW-ready due diligence tools. Built solo, built free, built for every Filipino dreaming of their own lupa.',
+      'Bumili ng lupa nang may tiwala — buy land with confidence. LotAtlasPH is a map-first marketplace in the Philippines built exclusively for land, with boundary visualization, price intelligence, flood awareness, and OFW-ready due diligence tools. I built it alone, and it is free for anyone looking to buy their own lupa.',
     coverImage: '/images/blog/blog_2.png',
     date: '2026-04-17',
     readTime: '5 min read',
     category: 'PropTech',
     tags: ['Philippines', 'PropTech', 'Land', 'GIS', 'OFW', 'Filipino'],
     sourceUrl: 'https://lotatlasph.com/',
-    sourceLabel: 'Try LotAtlasPH — Early Access',
+    sourcePrefix: 'Project site:',
+    sourceLabel: 'lotatlasph.com',
     content: [
       {
         type: 'quote',
@@ -146,7 +147,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'Buying land in the Philippines should be one of the proudest moments in a Filipino\'s life — the first family farm, the retirement lot for an OFW, the small parcel a young couple can finally call their own. Instead, it is one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups. Prices are inconsistent. Boundaries are vague. For OFWs sending money home, the risk multiplies — they buy land they cannot physically see, from sellers they cannot physically meet.',
+          'Buying land in the Philippines should be one of the proudest moments in a Filipino\'s life — the first family farm, the retirement lot for an OFW, the small parcel a young couple can finally call their own. Instead, it is one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings are scattered across Facebook groups, sellers price similar lots very differently, and boundaries are described only in words. For OFWs sending money home, the risk multiplies — they buy land they cannot physically see, from sellers they cannot physically meet.',
       },
       {
         type: 'list',
@@ -167,7 +168,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'LotAtlasPH is a map-first marketplace focused exclusively on land — not houses, not condos. Users explore by panning and zooming the map. Every available lot appears as a price pin with photos, price per sqm, area, classification, boundary overlays, and verification status. Core capabilities:',
+          'LotAtlasPH is a map-first marketplace that lists only land. Users explore by panning and zooming the map. Every available lot appears as a price pin with photos, price per sqm, area, classification, boundary overlays, and verification status. Core capabilities:',
       },
       {
         type: 'list',
@@ -177,7 +178,7 @@ export const blogPosts: BlogPost[] = [
           'Land intelligence layers — price comparison per sqm, flood hazard overlay, elevation and terrain context, and land-type guidance (DAR notes for agri, coastal reminders for beach lots).',
           '3-tier trust system — Unclaimed, Claimed, Verified. The goal is not to guarantee every title, but to make the trust level visible so buyers adjust their due diligence accordingly.',
           'OFW-specific tools — an OFW Land Buying Guide, SPA templates modeled after Philippine consulate formats, a 9-step Due Diligence Checklist covering typical Philippine land transaction steps (informational only, not legal advice), and per-lot progress tracking.',
-          'Currently 100% free for the core experience — no listing fees, no subscriptions, no hidden costs.',
+          'Free core features: buyers and sellers pay no listing or subscription fees.',
         ],
       },
       {
@@ -210,7 +211,7 @@ export const blogPosts: BlogPost[] = [
       {
         type: 'paragraph',
         content:
-          'The platform is live and serving SOCCSKSARGEN (General Santos, Sarangani, South Cotabato), with organic growth into Palawan, Bicol, Davao, and Batangas. Next phases: wider coverage across Mindanao then nationally, improved flood and hazard intelligence with possible academic partnerships, 3D terrain visualization for farm lots, deeper buyer-seller communication, and government/LGU map dashboards.',
+          'The platform launched in SOCCSKSARGEN (General Santos, Sarangani, South Cotabato), with organic growth into Palawan, Bicol, Davao, and Batangas. Next phases: wider coverage across Mindanao then nationally, improved flood and hazard intelligence with possible academic partnerships, 3D terrain visualization for farm lots, deeper buyer-seller communication, and government/LGU map dashboards.',
       },
       {
         type: 'paragraph',
@@ -265,7 +266,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'recognition',
-        eyebrow: 'My original post',
+        outletPrefix: 'My original post in',
         outlet: 'BetterGov.PH Community',
         outletUrl: 'https://www.facebook.com/share/p/1A53GspfTP/',
         ctaLabel: 'Join the discussion on Facebook',

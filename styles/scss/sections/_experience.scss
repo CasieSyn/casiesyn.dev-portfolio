@@ -51,12 +51,11 @@
   }
 }
 
-// Station mark on the line. The briefcase icon inside is hidden; the square
-// marker is the same one used on the home page experience list.
+// Station mark on the line: the same square used on the home page list.
 .timeline-icon {
   position: absolute;
   left: -36px;
-  top: 30px;
+  top: 10px;
   z-index: 3;
   width: 11px;
   height: 11px;
@@ -65,10 +64,6 @@
   transition:
     background-color var(--dur) var(--ease),
     border-color var(--dur) var(--ease);
-
-  svg {
-    display: none;
-  }
 
   @media (max-width: 768px) {
     left: -26px;
@@ -87,13 +82,9 @@
   background: var(--accent);
 }
 
+// Entries hang off the timeline itself; the line groups them, so no box
 .timeline-card {
-  @include plat;
-  padding: clamp(20px, 3vw, 32px);
-
-  &:hover {
-    @include plat-active;
-  }
+  padding-bottom: 16px;
 
   .timeline-card-header {
     display: flex;
@@ -280,57 +271,3 @@
     transform: translateY(6px);
   }
 }
-
-// Keep old style for reference
-.ex-box {
-  background: rgba(var(--px-theme-rgb), 0.1);
-  padding: 25px;
-  border-radius: var(--radius);
-  .ex-left {
-    padding: 20px;
-    border-radius: var(--radius-sm);
-    background: var(--px-theme);
-    h4 {
-      margin: 0 0 8px;
-      font-weight: 700;
-    }
-    span {
-      font-weight: 400;
-      font-size: 14px;
-      text-transform: uppercase;
-      color: var(--px-white);
-      opacity: 0.8;
-    }
-    p {
-      font-weight: 400;
-      font-size: 16px;
-      color: var(--px-white);
-      text-transform: uppercase;
-      margin: 0 0 15px;
-    }
-    label {
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--px-white);
-      color: var(--px-black);
-      font-size: 12px;
-      text-transform: uppercase;
-      line-height: 1;
-      font-weight: 600;
-    }
-  }
-  .ex-right {
-    h5 {
-      font-weight: 700;
-      font-size: 32px;
-      @include down-sm {
-        font-size: 28px;
-      }
-    }
-    p {
-      color: var(--px-white);
-      opacity: 0.8;
-    }
-  }
-}
-

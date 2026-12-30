@@ -11,8 +11,6 @@ const GitHubCalendar = dynamic(
 
 interface GithubActivityProps {
   username: string
-  // Two-digit section number for the heading, e.g. "03"
-  index?: string
 }
 
 // Brand-blue theme matching the site's --px-theme accents
@@ -22,16 +20,12 @@ const theme = {
   dark: ['#1a2942', '#0e4a7a', '#1878c4', '#3ba9ff', '#7fd4ff'],
 }
 
-export default function GithubActivity({ username, index }: GithubActivityProps) {
+export default function GithubActivity({ username }: GithubActivityProps) {
   return (
     <div className="py-5 github-activity-section">
       <div className="container">
         <div className="github-activity-heading">
           <div className="section-heading">
-            <p className="mini-title">
-              {index && <span className="mini-index">{index}</span>}
-              <span>Open Source</span>
-            </p>
             <h2>Code activity</h2>
           </div>
           <p className="github-activity-caption">

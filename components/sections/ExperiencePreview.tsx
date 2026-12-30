@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Icon } from '@iconify/react'
 import SectionHeading from '@/components/ui/SectionHeading'
 import type { Education, Experience } from '@/types'
 
@@ -15,8 +14,7 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
   return (
     <section className="section experience-preview-section" id="experience-preview">
       <div className="container">
-        {/* No label beside the number: "Experience" would repeat the title */}
-        <SectionHeading index="03" title="Where I've worked" />
+        <SectionHeading title="Where I've worked" />
         <div className="experience-preview-grid">
         <ol className="experience-preview-list">
           {roles.map((role) => {
@@ -37,14 +35,10 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
 
         {education && (
           <div className="education-preview-card">
-            <p className="education-preview-kicker">
-              <Icon icon="bi:mortarboard" className="education-preview-icon" aria-hidden="true" />
-              Education
-            </p>
             <div>
               <h3>{education.degree}</h3>
               <p>
-                {education.school} · {education.duration}
+                {education.school}, {education.duration}
               </p>
               <div className="education-preview-tags">
                 {education.honors && <span>{education.honors}</span>}
@@ -58,9 +52,6 @@ export default function ExperiencePreview({ experience, education }: ExperienceP
         <div className="preview-view-all">
           <Link href="/experience" className="px-btn px-btn-secondary">
             <span>View full experience</span>
-            <i>
-              <Icon icon="bi:arrow-right" aria-hidden="true" />
-            </i>
           </Link>
         </div>
       </div>

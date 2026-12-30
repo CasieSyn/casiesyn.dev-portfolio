@@ -17,11 +17,7 @@ export default function Brands({ data }: BrandsProps) {
   return (
     <section className="section brand-section" id="skills">
       <div className="container">
-        <SectionHeading
-          index="01"
-          miniTitle="Technical Skills"
-          title="Technologies &amp; tools I work with"
-        />
+        <SectionHeading title="Technologies &amp; tools I work with" />
         <div className="skill-categories">
           {categories.map((category) => (
             <div className="skill-category" key={category.title}>

@@ -189,7 +189,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
         <div className="detail-header">
           <h1>{project.title}</h1>
-          <span className="detail-status-badge">
+          <span
+            className={`detail-status-badge${
+              project.status ? ` status-${project.status.toLowerCase().replace(/\s+/g, '-')}` : ''
+            }`}
+          >
+            <span className="status-dot" aria-hidden="true" />
             {project.status || project.category}
           </span>
         </div>
@@ -273,8 +278,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         {/* The page used to stop after the last section. This gives a next step. */}
         <nav className="detail-next" aria-label="More projects">
           <Link href={`/projects/${nextProject.id}`} className="detail-next-link">
-            <span className="detail-next-label">Next project</span>
-            <span className="detail-next-title">{nextProject.title}</span>
+            <span className="detail-next-title">Next: {nextProject.title}</span>
             <span className="detail-next-desc">{nextProject.description}</span>
             <Icon icon="bi:arrow-right" className="detail-next-arrow" aria-hidden="true" />
           </Link>

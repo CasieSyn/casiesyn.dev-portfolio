@@ -30,10 +30,6 @@
       .preview-card-image img {
         transform: scale(1.03);
       }
-
-      .preview-card-link svg {
-        transform: translateX(4px);
-      }
     }
 
     // pressed: the lifted card settles back and its edge brightens
@@ -118,20 +114,6 @@
     align-items: center;
     gap: 7px;
     color: var(--text-2);
-
-    .status-dot {
-      @include pin(6px);
-      --pin: var(--warn);
-    }
-
-    &.status-live .status-dot {
-      --pin: var(--ok);
-      animation: pulse 2.4s ease-in-out infinite;
-    }
-
-    &.status-offline .status-dot {
-      --pin: var(--idle);
-    }
   }
 
   .featured-badge {
@@ -181,16 +163,9 @@
   }
 
   .preview-card-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     font-size: 14px;
     font-weight: 600;
     color: var(--accent-text);
-
-    svg {
-      transition: transform var(--dur) var(--ease);
-    }
   }
 
   .preview-card-commits {

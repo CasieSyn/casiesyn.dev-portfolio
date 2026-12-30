@@ -84,10 +84,9 @@ export const homePageData: HomePageData = {
   ],
   about: {
     imgSrc: '/images/banners/about-banner.png',
-    miniTitle: 'About',
     title: 'Who you\'d be working with',
     description:
-      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform and its public marketing site (realtyonegroup.ph) to production.\n\nDelivered 9 client WordPress projects for Australian businesses across healthcare, fitness, hospitality, wellness, and e-commerce while at Simply Expanding and Falcon Media Australia, maintained more than 27 client websites, and built my own platforms: a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase).\n\nI take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
+      'Cum Laude Computer Science graduate and Full Stack Developer specializing in modern web platforms with Next.js, React, and TypeScript. At Realty ONE Group Philippines, I helped ship both the company\'s internal platform and its public marketing site (realtyonegroup.ph) to production.\n\nAt Simply Expanding and Falcon Media Australia, I worked on 9 client projects for Australian businesses: 6 WordPress sites, 1 static marketing site, and 2 design mockups. I also maintained more than 27 client websites. My own projects include a map-first land marketplace (LotAtlasPH), an African Swine Fever monitoring dashboard (ASFWatchPH), and an AI-powered recipe app (EatEase).\n\nI take on freelance and contract work during off-hours — delivering quality without compromising deadlines.',
     philosophy:
       'I treat every client project like my own product, and I care about performance, clean code, and the details users notice. I count a project as done when it helps the business it was built for.',
     // Exact counts, shown without a "+". Each one can be checked on this site:
@@ -112,7 +111,6 @@ export const homePageData: HomePageData = {
   },
   personalProjects: {
     sectionHeading: {
-      miniTitle: 'Personal Projects',
       title: 'Projects I built on my own',
     },
     allProjects: [
@@ -152,7 +150,7 @@ export const homePageData: HomePageData = {
         tagline: "A Map-First Land Marketplace for the Philippines",
         role: 'Solo developer: design, build and deployment',
         description:
-          "Bumili ng lupa nang may tiwala — buy land with confidence. Buying land in the Philippines should be one of the proudest moments in a Filipino's life. Instead, it's one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups, in screenshots passed between relatives, in handwritten 'FOR SALE' tarpaulins along the highway. Prices are inconsistent, boundaries are vague, and titles are sometimes fake.\n\nLotAtlasPH is a map-first marketplace in the Philippines focused exclusively on land — not houses, not condos — with the tools, transparency, and trust signals that land transactions need. Users explore land by panning and zooming a full-screen map. Every available lot appears as a price pin, with photos, price per sqm, area, classification, boundary overlays, and verification status in one glance.\n\nThe platform includes a 3-tier trust system (Unclaimed, Claimed, Verified), land intelligence layers (price comparison, flood awareness, elevation/terrain), and OFW-specific tools: a complete OFW Land Buying Guide, Special Power of Attorney templates modeled after Philippine consulate formats, and a 9-step Due Diligence Checklist covering typical Philippine land transaction steps. Built solo from General Santos City. Free for every Filipino who has ever asked, 'Saan ba talaga 'yan? Magkano kada square meter? Tunay ba 'tong nagbebenta?'",
+          "Bumili ng lupa nang may tiwala — buy land with confidence. Buying land in the Philippines should be one of the proudest moments in a Filipino's life. Instead, it's one of the most stressful and risky transactions an ordinary Filipino will ever go through. Listings live in scattered Facebook groups, in screenshots passed between relatives, in handwritten 'FOR SALE' tarpaulins along the highway. Sellers price similar lots very differently, describe boundaries only in words, and sometimes offer fake titles.\n\nLotAtlasPH is a map-first marketplace in the Philippines that lists only land, with the tools, transparency, and trust signals that land transactions need. Users explore land by panning and zooming a full-screen map. Every available lot appears as a price pin, with photos, price per sqm, area, classification, boundary overlays, and verification status in one glance.\n\nThe platform includes a 3-tier trust system (Unclaimed, Claimed, Verified), land intelligence layers (price comparison, flood awareness, elevation/terrain), and OFW-specific tools: a complete OFW Land Buying Guide, Special Power of Attorney templates modeled after Philippine consulate formats, and a 9-step Due Diligence Checklist covering typical Philippine land transaction steps. I built it alone in General Santos City, and it is free for any Filipino who has asked, 'Saan ba talaga 'yan? Magkano kada square meter? Tunay ba 'tong nagbebenta?'",
         features: [
           'Full-screen map-first search — browse by panning and zooming, not scrolling through listing cards',
           'Visualized lot boundaries drawn directly on satellite imagery using GeoJSON polygons',
@@ -168,14 +166,14 @@ export const homePageData: HomePageData = {
           'Anonymous buyer browsing — save favorites and send inquiries without an account',
           'Lot claim system for rightful owners to verify identity and take ownership of existing listings',
           'Admin panel for verification, duplicate detection, user management, and platform-wide stats',
-          'Fully free for core experience — no listing fees, no subscriptions, no hidden costs',
+          'Free core features: buyers and sellers pay no listing or subscription fees',
           'Mobile-first PWA installable on Android/iOS with offline support via Workbox',
         ],
         techStack: ['React 19', 'TypeScript', 'Vite', 'React Router v7', 'Leaflet', 'Supabase', 'Node.js', 'Express', 'PostgreSQL', 'Vercel', 'PWA'],
         liveUrl: 'https://lotatlasph.com/',
         challenge: 'OFWs and ordinary Filipino land buyers have no reliable way to verify lots remotely — listings are scattered across Facebook with vague descriptions, no maps, no boundaries, and limited verification. Buyers face risks like title disputes, pricing opacity, and unclear boundaries, and existing property portals are built for condos in Metro Manila, not land in the provinces.',
-        approach: 'Built a map-first, land-only marketplace where sellers draw real lot boundaries during listing creation, buyers browse and inquire anonymously, and a 3-tier trust system (Unclaimed/Claimed/Verified) makes the verification level visible. Dedicated OFW tools include an SPA template library, a 9-step Due Diligence Checklist covering typical Philippine land transaction steps, and progress tracking per lot. Free for all — no listing fees, no subscriptions.',
-        impact: 'Launched as a fully functional end-to-end marketplace serving the SOCCSKSARGEN region (General Santos, Sarangani, South Cotabato) with organic growth already happening into Palawan, Bicol, Davao, and Batangas. Built solo, zero-peso budget, free-tier infrastructure. Featured by BetterGov.PH and gaining organic traction across Philippine developer and OFW communities, which has informed product direction. Mission: shift the information asymmetry back toward ordinary Filipino buyers and honest small sellers. Open for collaboration with LGUs, DRRM offices, academic researchers, brokers, legal professionals, and press.',
+        approach: 'Built a map-first, land-only marketplace where sellers draw real lot boundaries during listing creation, buyers browse and inquire anonymously, and a 3-tier trust system (Unclaimed/Claimed/Verified) makes the verification level visible. Dedicated OFW tools include an SPA template library, a 9-step Due Diligence Checklist covering typical Philippine land transaction steps, and progress tracking per lot. It is free for buyers and sellers.',
+        impact: 'Launched as a fully functional end-to-end marketplace serving the SOCCSKSARGEN region (General Santos, Sarangani, South Cotabato) with organic growth already happening into Palawan, Bicol, Davao, and Batangas. I built it alone on free-tier hosting, with no budget. Featured by BetterGov.PH and gaining organic traction across Philippine developer and OFW communities, which has informed product direction. Mission: shift the information asymmetry back toward ordinary Filipino buyers and honest small sellers. Open for collaboration with LGUs, DRRM offices, academic researchers, brokers, legal professionals, and press.',
         status: 'Offline',
         featured: true,
       },
@@ -186,7 +184,7 @@ export const homePageData: HomePageData = {
         tagline: 'The Digital Home for Filipino Families, Everywhere',
         role: 'Solo developer: design, build and deployment',
         description:
-          'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics or ancestry research in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nThe global genealogy and family tracking app markets are projected to grow into multi-billion dollar categories over the coming years. The Philippines — with millions of OFWs sending billions in annual remittances — is the primary target market, yet no dedicated family coordination platform serves this deeply family-oriented, mobile-first population.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where most Filipinos access the internet via smartphone.',
+          'KinLahi is a private, invite-only digital platform that unifies every dimension of extended family life — genealogy, event coordination, memory preservation, fundraising, and daily communication — into a single secure hub. Unlike existing tools that serve either nuclear-household logistics or ancestry research in isolation, KinLahi merges both with OFW-ready tools built specifically for the Filipino diaspora context.\n\nIt is built first for Filipino families with members working overseas, who plan reunions, share photos and raise funds from different countries and time zones.\n\nKinLahi\'s freemium model keeps adoption friction-free, with premium subscriptions unlocking advanced legacy tools, extended storage, and fundraising features. Architected mobile-first for a country where most Filipinos access the internet via smartphone.',
         features: [
           'Private, invite-only family hub — every clan is its own secure space',
           'Interactive family tree and genealogy tools for multi-generational lineage',
@@ -218,13 +216,13 @@ export const homePageData: HomePageData = {
           'Auto-compute SSS, PhilHealth, and Pag-IBIG deductions using current government contribution tables',
           'Salary tracking per payroll cutoff — basic pay, overtime, holiday pay, and 13th month',
           'Budget planning with the 50/30/20 rule and custom expense categories',
-          'Real-time tracking of actual spending against budgeted amounts',
+          'Tracking of actual spending against budgeted amounts',
           'Financial dashboard with net pay summaries, savings rate, and monthly income trends',
           '13th month pay projection based on historical salary data',
           'Investment portfolio tracking for stocks, mutual funds, crypto and real estate',
           'Recurring reminders for contribution deadlines, bill payments, and salary dates',
           'Dark mode support with fully mobile-responsive design',
-          'Currently free — no premium tiers, no credit card required',
+          'Free to use, with no credit card needed',
         ],
         techStack: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
         liveUrl: 'https://sahod-io.vercel.app',
@@ -242,10 +240,10 @@ export const homePageData: HomePageData = {
         tagline: 'AI-Powered Ingredient Detection & Recipe Recommendation',
         role: 'Solo developer: design, build and deployment',
         description:
-          '"What do I cook with what I have?" — that one question wastes more time, food, and money than most people realize. This was the problem we identified for our Technopreneurship class project, where EatEase started as just documentation and a prototype. I decided to build it from scratch into a fully working app.\n\nEatEase is a full-stack cross-platform application that uses AI to identify ingredients from photos and recommend recipes based on what you have available. Simply snap a picture of your ingredients, and the app detects them using Google Cloud Vision API with 400+ trained label-to-ingredient mappings, then suggests recipes you can cook right away.\n\nWhat started as a school prototype is now a live, cross-platform app with Google Cloud Vision ingredient detection, a self-improving feedback system, and a full recipe management system — built end-to-end by me.',
+          '"What do I cook with what I have?" — that one question wastes more time, food, and money than most people realize. This was the problem we identified for our Technopreneurship class project, where EatEase started as just documentation and a prototype. I decided to build it from scratch into a fully working app.\n\nEatEase is a full-stack cross-platform application that uses AI to identify ingredients from photos and recommend recipes based on what you have available. Simply snap a picture of your ingredients, and the app detects them using Google Cloud Vision API with almost 400 label-to-ingredient mappings, then suggests recipes you can cook right away.\n\nWhat started as a school prototype became a cross-platform app with Google Cloud Vision ingredient detection, a self-improving feedback system, and a full recipe management system — built end-to-end by me.',
         features: [
           'Real-time ingredient detection via camera — live detection and photo scan using Google Cloud Vision API',
-          'AI-powered label mapping with 400+ trained label-to-ingredient mappings',
+          'Label mapping with almost 400 label-to-ingredient mappings',
           'Self-improving feedback system — user corrections are learned and applied to future detections with growing confidence',
           'Smart recipe recommendations based on detected and pantry ingredients',
           'Pantry management to track ingredients you have on hand',
@@ -259,7 +257,7 @@ export const homePageData: HomePageData = {
         liveUrl: 'https://casiesyn.github.io/EatEase/',
         githubUrl: 'https://github.com/CasieSyn/EatEase',
         challenge: '"What do I cook with what I have?" — that question wastes more time, food, and money than most people realize. Started as a class prototype, I decided to build it from scratch into a fully working app.',
-        approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, 400+ trained label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
+        approach: 'Built a full-stack cross-platform app using Flutter + Flask with Google Cloud Vision API, almost 400 label-to-ingredient mappings, a self-improving feedback system, and 33 automated tests.',
         impact: 'From school prototype to a cross-platform app with Google Cloud Vision ingredient detection, built end-to-end as a solo developer. Hosted on Render\'s free tier — the database expired on March 12, 2026, and the app is now offline.',
         status: 'Offline',
       },
@@ -290,7 +288,6 @@ export const homePageData: HomePageData = {
   },
   projects: {
     sectionHeading: {
-      miniTitle: 'Live Client Work',
       title: 'Delivered projects',
     },
     allProjects: [
@@ -303,14 +300,14 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Healthcare Website - Carrier Street Chiropractic',
           description:
-            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a new professional online presence to attract more patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully new look and responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages covering 10+ treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Built a professional chiropractic healthcare website for a trusted clinic with over 15 years of clinical expertise. The site highlights the practice\'s experience through polished visuals, service breakdowns, educational resources, and online booking—helping establish credibility and drive new patient inquiries.',
+            '<strong>Client:</strong> Family chiropractic practice in Benalla, Victoria, Australia<br><strong>Challenge:</strong> Create a new professional online presence to attract more patients and showcase their Advanced Biostructural Correction (ABC) methodology<br><br><strong>Solution Delivered:</strong><br>• Built a fully new look and responsive WordPress website with custom Tailwind CSS<br>• Implemented SEO-optimized service pages for its treatment areas<br>• Created intuitive booking integration for patient appointments<br>• Designed team profiles and patient testimonials for trust building<br>• Built life-stage care pages for babies, pregnancy, aging & sports<br><br><strong>Result:</strong> Built a professional chiropractic healthcare website for an established clinic. The site highlights the practice\'s experience through polished visuals, service breakdowns, educational resources, and online booking—helping establish credibility and drive new patient inquiries.',
           type: 'International Client Website',
           languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
           country: 'Australia',
           url: 'www.carrierstreetchiro.com.au',
-          challenge: 'A family chiropractic practice with 15+ years of expertise needed a new professional web presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology in Benalla, Victoria.',
-          approach: 'Built a fully responsive WordPress site with custom Tailwind CSS, SEO-optimized service pages covering 10+ treatment areas, intuitive booking integration, and life-stage care pages for babies, pregnancy, aging, and sports.',
+          challenge: 'A family chiropractic practice needed a new professional web presence to attract new patients and showcase their Advanced Biostructural Correction (ABC) methodology in Benalla, Victoria.',
+          approach: 'Built a fully responsive WordPress site with custom Tailwind CSS, SEO-optimized service pages for its treatment areas, intuitive booking integration, and life-stage care pages for babies, pregnancy, aging, and sports.',
           impact: 'Delivered a professional healthcare website that establishes online credibility and supports patient inquiries in the local market.',
           role: 'Full Stack WordPress Developer',
         },
@@ -324,13 +321,13 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Premium Tequila Bar Website - Miranda Bar',
           description:
-            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Launched a high-energy website for a premium Melbourne tequila bar with event and booking integration.',
+            '<strong>Client:</strong> Premium tequila bar on Flinders Lane, Melbourne CBD<br><strong>Challenge:</strong> Create a vibrant online presence to showcase its tequila selection, weekly events, and VIP experiences<br><br><strong>Solution Delivered:</strong><br>• Built a dynamic WordPress site capturing the venue\'s Latin nightlife energy<br>• Implemented weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays)<br>• Created VIP booth booking and party package pages (birthdays, hens & bucks from $80pp)<br>• Designed happy hour promotions and bottle service showcases<br>• Mobile-responsive design for on-the-go nightlife discovery<br><br><strong>Result:</strong> Launched a high-energy website for a premium Melbourne tequila bar with event and booking integration.',
           type: 'Bar & Nightlife Website',
           languages: 'PHP, HTML, Tailwind CSS, JS',
           platform: 'WordPress',
           country: 'Australia',
           url: 'mirandabar.com.au',
-          challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase 100+ tequila selections, weekly events, and VIP experiences.',
+          challenge: 'A premium tequila bar on Flinders Lane, Melbourne CBD needed a vibrant online presence to showcase its tequila selection, weekly events, and VIP experiences.',
           approach: 'Built a dynamic WordPress site with weekly events calendar (Comedy Tuesdays, Latin Fridays, Social Saturdays), VIP booth booking, party packages, and happy hour promotions.',
           impact: 'Launched a high-energy website with event and booking integration for Melbourne\'s premium tequila bar.',
           role: 'Full Stack WordPress Developer',
@@ -345,13 +342,13 @@ export const homePageData: HomePageData = {
         details: {
           title: 'Fitness Business Website - Matt Papa Coaching',
           description:
-            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & 2x Pro Natural Bodybuilder in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with client testimonials and results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that showcases client transformation stories and turns visitors into coaching enquiries.',
+            '<strong>Client:</strong> Personal fitness coaching business by a certified trainer & Pro Natural Bodybuilder (2x Pro Card Holder) in Australia<br><strong>Challenge:</strong> Build a conversion-focused website to showcase coaching packages and attract new clients<br><br><strong>Solution Delivered:</strong><br>• Developed a dynamic WordPress site highlighting trainer credentials and pro bodybuilding background<br>• Built client transformation gallery with client testimonials and results<br>• Created tiered pricing pages for 4 coaching packages (Face to Face, Online, Couples, Competition Prep)<br>• Integrated call-to-action elements and inquiry forms for lead generation<br><br><strong>Result:</strong> Delivered a professional fitness website that showcases client transformation stories and turns visitors into coaching enquiries.',
           type: 'Client Website',
           languages: 'PHP, Tailwind CSS, JavaScript',
           platform: 'WordPress',
           country: 'Australia',
           url: 'mattpapacoaching.com.au',
-          challenge: 'A certified personal trainer and 2x Pro Natural Bodybuilder needed a conversion-focused website to showcase his coaching packages and attract new clients in Australia.',
+          challenge: 'A certified personal trainer and Pro Natural Bodybuilder (2x Pro Card Holder) needed a conversion-focused website to showcase his coaching packages and attract new clients in Australia.',
           approach: 'Developed a dynamic WordPress site with a client transformation gallery, tiered pricing for 4 coaching packages (Face to Face, Online, Couples, Competition Prep), and integrated inquiry forms for lead generation.',
           impact: 'Professional fitness website that showcases client transformation stories and turns visitors into coaching enquiries.',
           role: 'Full Stack WordPress Developer',
@@ -484,14 +481,12 @@ export const homePageData: HomePageData = {
   },
   certificates: {
     sectionHeading: {
-      miniTitle: 'Credentials',
       title: 'Certifications & Achievements',
     },
     allCertificates: [],
   },
   service: {
     sectionHeading: {
-      miniTitle: 'Services',
       title: 'What I can build for you',
     },
     allService: [
@@ -539,7 +534,6 @@ export const homePageData: HomePageData = {
   },
   experience: {
     sectionHeading: {
-      miniTitle: 'Experience',
       title: 'Professional Journey',
     },
     allExperience: [
@@ -591,7 +585,6 @@ export const homePageData: HomePageData = {
     ],
     logos: {
       sectionHeading: {
-        miniTitle: 'Where I\'ve Worked',
         title: 'Companies & Conferences',
       },
       groups: [
@@ -621,7 +614,6 @@ export const homePageData: HomePageData = {
   },
   education: {
     sectionHeading: {
-      miniTitle: 'Education',
       title: 'Education & Certifications',
     },
     allEducation: [
@@ -644,7 +636,6 @@ export const homePageData: HomePageData = {
         description: 'Senior High School track focused on mobile and web development technologies.',
       },
       {
-        icon: 'bi:patch-check-fill',
         degree: 'DICT General Virtual Assistant 2.0',
         school: 'Dept. of Information & Communications Technology, PH',
         location: 'Onsite & Online Workshop',
@@ -653,7 +644,6 @@ export const homePageData: HomePageData = {
         description: 'A Paradigm Shift in AI-Powered Interaction — completed a month-long hybrid workshop with onsite and online sessions.',
       },
       {
-        icon: 'bi:patch-check-fill',
         degree: 'Presidential Decree No. 907 — Honor Graduate Eligibility',
         school: 'Civil Service Commission, Philippines',
         duration: 'May 30, 2025',
@@ -663,7 +653,6 @@ export const homePageData: HomePageData = {
   },
   testimonial: {
     sectionHeading: {
-      miniTitle: 'Testimonial',
       title: 'Professional Testimonials',
     },
     allTestimonial: [

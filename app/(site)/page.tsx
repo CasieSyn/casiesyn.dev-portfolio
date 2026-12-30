@@ -48,11 +48,9 @@ export default async function Home() {
       {experience.logos && (
         <ExperienceLogos
           variant="inline"
-          inlineTagline="Teams I've shipped work for"
           data={{
             sectionHeading: {
-              miniTitle: 'Trusted By',
-              title: '',
+              title: "Teams I've shipped work for",
             },
             groups: experience.logos.groups.filter((g) => g.title === 'Companies'),
           }}

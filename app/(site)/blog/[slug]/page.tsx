@@ -124,9 +124,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         )}
 
         <header className="blog-detail-header">
-          <span className="blog-detail-category">{post.category}</span>
           <h1>{post.title}</h1>
           <div className="blog-detail-meta">
+            <span>{post.category}</span>
             <span>
               <Icon icon="bi:calendar3" />
               {formatDate(post.date)}
@@ -158,7 +158,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 case 'quote':
                   return (
                     <blockquote key={idx}>
-                      <Icon icon="bi:quote" className="quote-icon" />
                       <p>{section.content}</p>
                       {section.attribution && <footer>{section.attribution}</footer>}
                     </blockquote>
@@ -191,12 +190,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 case 'recognition':
                   return (
                     <aside key={idx} className="blog-recognition">
-                      <span className="blog-recognition-eyebrow">
-                        <Icon icon="bi:star-fill" />
-                        {section.eyebrow || 'Featured In'}
-                      </span>
                       {section.outlet && (
-                        <h2 className="blog-recognition-outlet">{section.outlet}</h2>
+                        <h2 className="blog-recognition-outlet">
+                          {section.outletPrefix || 'Featured in'} {section.outlet}
+                        </h2>
                       )}
                       {section.content && (
                         <p className="blog-recognition-quote">&ldquo;{section.content}&rdquo;</p>
@@ -296,9 +293,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     )}
                   </div>
                   <div className="related-card-body">
-                    <span className="related-card-category">{related.category}</span>
                     <h4>{related.title}</h4>
                     <div className="related-card-meta">
+                      <span>{related.category}</span>
                       <span>{formatDate(related.date)}</span>
                       <span>{related.readTime}</span>
                     </div>

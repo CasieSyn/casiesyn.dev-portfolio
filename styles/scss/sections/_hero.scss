@@ -31,33 +31,6 @@
   }
 }
 
-.hero-eyebrow {
-  @include mono-label(12px);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-  margin: 0 0 clamp(20px, 3vw, 32px);
-  color: var(--text-3);
-
-  span + span {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-
-    &::before {
-      content: '';
-      width: 18px;
-      height: 1px;
-      background: var(--line-strong);
-    }
-  }
-
-  span:first-child {
-    color: var(--accent-text);
-  }
-}
-
 .hero-name {
   margin: 0 0 clamp(18px, 2.4vw, 28px);
   font-size: var(--step-5);
@@ -71,14 +44,7 @@
     display: block;
   }
 
-  // Surname in the italic serif: the same accent every section heading uses
   .hero-name-last {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 0.95;
-    color: var(--accent-text);
     padding-left: 0.42em;
   }
 }
@@ -290,10 +256,5 @@
     display: flex;
     align-items: center;
     gap: 8px;
-
-    .status-dot {
-      @include pin;
-      animation: pulse 2.4s ease-in-out infinite;
-    }
   }
 }

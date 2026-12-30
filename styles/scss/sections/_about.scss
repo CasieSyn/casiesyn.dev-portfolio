@@ -85,15 +85,12 @@
     }
   }
 
-  // Her working philosophy, set as a pull quote
+  // Her working philosophy: larger type sets it apart, no rule or indent
   .about-philosophy {
     max-width: 30ch;
     margin: 32px 0;
-    padding: 0 0 0 20px;
-    border-left: 1px solid var(--accent-text);
-    font-family: var(--font-serif);
-    font-style: italic;
     font-size: var(--step-2);
+    font-weight: 500;
     line-height: 1.35;
     color: var(--text-1);
 

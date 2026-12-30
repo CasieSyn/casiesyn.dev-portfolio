@@ -237,7 +237,7 @@ export function PersonalProjectsSchema() {
       '@id': `${baseUrl}/#eatease`,
       name: 'EatEase',
       description:
-        'AI-powered ingredient detection and recipe recommendation app. Uses Google Cloud Vision API with 400+ trained label-to-ingredient mappings to identify ingredients from photos, recommends recipes based on detected and pantry ingredients, and features a self-improving feedback system.',
+        'AI-powered ingredient detection and recipe recommendation app. Uses Google Cloud Vision API with almost 400 label-to-ingredient mappings to identify ingredients from photos, recommends recipes based on detected and pantry ingredients, and features a self-improving feedback system.',
       url: 'https://casiesyn.github.io/EatEase/',
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'Android, iOS, Web',
@@ -292,7 +292,7 @@ export function ClientProjectsSchema() {
       '@id': `${baseUrl}/#matt-papa-coaching`,
       name: 'Matt Papa Coaching - Fitness Business Website',
       description:
-        'Conversion-focused WordPress website for a certified personal trainer and 2x Pro Natural Bodybuilder in Australia. Client transformation gallery, tiered coaching packages, and lead generation.',
+        'Conversion-focused WordPress website for a certified personal trainer and Pro Natural Bodybuilder (2x Pro Card Holder) in Australia. Client transformation gallery, tiered coaching packages, and lead generation.',
       url: 'https://mattpapacoaching.com.au',
       image: `${baseUrl}/images/projects/matt-papa-coaching.png`,
       author: { '@id': `${baseUrl}/#person` },

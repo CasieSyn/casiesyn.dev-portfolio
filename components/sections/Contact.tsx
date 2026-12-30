@@ -42,10 +42,6 @@ export default function Contact({ data, socialData }: ContactProps) {
           </div>
           <div className="contactus-main">
             <div className="contactus-title">
-              {/* Number only: a "Contact" label would repeat the title */}
-              <p className="mini-title">
-                <span className="mini-index">07</span>
-              </p>
               <h2>{parser(sectionHeading.title)}</h2>
               <p className="contactus-sub">{sectionHeading.subTitle}</p>
             </div>
